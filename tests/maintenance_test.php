@@ -136,6 +136,13 @@ $after = get_option('sv_vader_options');
 check($after['cache_salt'] !== '1', 'clearing the cache rotates the salt');
 check($after['default_ort'] === 'Kiruna' && $after['prov_fmi'] === 1 && $after['prov_metno_nowcast'] === 1 && $after['map_default'] === 1, 'clearing the cache does not switch off providers or the map default missing from an older stored option');
 
+// --- "Recent updates" age uses the same clock as the stored time ------------
+// Lookups store time() (UTC). Comparing with current_time('timestamp') made
+// every entry look hours old on sites outside UTC.
+$perf = file_get_contents(dirname(__DIR__) . '/admin/page-performance.php');
+check(strpos($perf, "human_time_diff( (int) \$row['time'], time() )") !== false, 'recent updates age compares UTC with UTC');
+check(strpos($perf, "current_time( 'timestamp' )") === false, 'performance page does not mix local and UTC timestamps');
+
 if ($failures) {
 	echo "$failures maintenance check(s) failed.\n";
 	exit(1);

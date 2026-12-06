@@ -27,7 +27,9 @@ if ( ! function_exists( 'sv_vader_render_alerts_page' ) ) {
 		// Resolve units for labels
 		$units = sv_vader_resolve_units($opts);
 		$t_unit = $units['temp'] === 'F' ? '°F' : '°C';
-		$w_unit = $units['wind'];
+		// Show the unit symbol (m/s, km/h, kn), not the internal code (ms, kmh, knt).
+		$w_labels = array( 'ms' => 'm/s', 'kmh' => 'km/h', 'mph' => 'mph', 'knt' => 'kn', 'kn' => 'kn' );
+		$w_unit   = $w_labels[ $units['wind'] ] ?? $units['wind'];
 		$p_unit = $units['precip'];
 
 		// Get current weather for default location to show active alerts

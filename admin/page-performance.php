@@ -129,7 +129,7 @@ if ( ! function_exists( 'sv_vader_render_performance_page' ) ) {
 										<strong><?php echo esc_html( $row['place'] ?: __( 'Unknown', 'spelhubben-weather' ) ); ?></strong>
 										<small><?php echo esc_html( $row['lat'] . ', ' . $row['lon'] ); ?></small>
 										<?php /* translators: %s: human-readable time difference, e.g. "2 hours" */ ?>
-										<span><?php echo esc_html( sprintf( __( '%s ago', 'spelhubben-weather' ), human_time_diff( (int) $row['time'], current_time( 'timestamp' ) ) ) ); ?></span>
+										<span><?php echo esc_html( sprintf( __( '%s ago', 'spelhubben-weather' ), human_time_diff( (int) $row['time'], time() ) ) ); ?></span>
 									</li>
 								<?php endforeach; ?>
 							</ul>
