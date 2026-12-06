@@ -157,5 +157,6 @@ approval first.
 6. #34, #35, #36, #41: title prefix 2.3.0 → 2.4.0, milestone 2.4.0, Target version 2.4.0, comment with the reason. #41 also got a status comment (items done in 2.3.0, screenshots scheduled).
 7. #42 "2.3.0 Rename to Lumiri Weather": milestone 2.3.0, board status In Progress, Target version 2.3.0.
 8. Local remote: `https://github.com/K3NT4/lumiri-weather.git`.
+9. Labels on all open roadmap issues (#33–#42) from the existing label set; new label `Branding` for the rename (#42, PR #43). The draft item "better weather tracker" cannot carry labels until it is converted to an issue.
 
 Still manual: social preview upload (web UI), environment protection for `wordpress-org`.
