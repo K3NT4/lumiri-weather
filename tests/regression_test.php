@@ -698,7 +698,7 @@ $wporg_slug_tmp = tempnam(sys_get_temp_dir(), 'svv-wporg-slug-');
 file_put_contents($wporg_slug_tmp, $wporg_slug_script);
 $wporg_slug = trim((string) shell_exec(escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg($wporg_slug_tmp)));
 @unlink($wporg_slug_tmp);
-assert_true($wporg_slug === 'spelhubben-weather', 'WP.org plugin showcase resolves current plugin slug from stable plugin file constant');
+assert_true($wporg_slug === 'spelhubben-weather', 'WP.org plugin showcase uses the stable WordPress.org slug, whatever the checkout folder is called');
 
 assert_true(file_exists(__DIR__ . '/../blocks/spelhubben-weather/index.asset.php'), 'block editor script declares WordPress dependencies');
 

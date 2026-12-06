@@ -526,15 +526,13 @@ if ( ! class_exists( 'SV_Vader_WPOrg_Plugins' ) ) {
 
 		/**
 		 * Get current plugin slug to exclude from showcase.
+		 *
+		 * Uses the stable WordPress.org slug, not the installation folder: a
+		 * GitHub download or a renamed checkout (e.g. "lumiri-weather-main")
+		 * would otherwise list this plugin as one of the "more plugins".
 		 */
 		private function get_current_plugin_slug() {
-			// Get the current plugin's file path (spelhubben-weather.php)
-			if ( defined( 'SV_VADER_FILE' ) ) {
-				return basename( dirname( SV_VADER_FILE ) );
-			}
-
-			// Fallback when this class is loaded in isolation from includes/.
-			return basename( dirname( dirname( __FILE__ ) ) );
+			return sv_vader_wporg_slug();
 		}
 	}
 }

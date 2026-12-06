@@ -29,6 +29,18 @@ if ( ! function_exists( 'sv_vader_shortcode_tags' ) ) {
 	}
 }
 
+if ( ! function_exists( 'sv_vader_wporg_slug' ) ) {
+	/**
+	 * The plugin's WordPress.org slug. Stable since the first release and
+	 * independent of the folder the plugin is installed in or the product name.
+	 *
+	 * @return string
+	 */
+	function sv_vader_wporg_slug() {
+		return defined( 'SV_VADER_SLUG' ) ? SV_VADER_SLUG : 'spelhubben-weather';
+	}
+}
+
 if ( ! function_exists( 'sv_vader_user_agent' ) ) {
 	/**
 	 * Identifying User-Agent for outbound requests, e.g.
