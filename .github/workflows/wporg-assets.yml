@@ -2,22 +2,66 @@ name: Update WordPress.org assets (no release)
 
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - main
-    paths:
-      - ".wordpress-org/**"
-      - "readme.txt"
+    inputs:
+      confirm_slug:
+        description: Type spelhubben-weather to publish readme and assets
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wordpress-org
+  cancel-in-progress: false
 
 jobs:
-  assets:
+  preflight:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v6
+      - name: Confirm target
+        env:
+          CONFIRM_SLUG: ${{ inputs.confirm_slug }}
+        run: test "$CONFIRM_SLUG" = spelhubben-weather
+
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Require an existing release offered by WordPress.org
+        run: |
+          stable="$(sed -n 's/^Stable tag:[[:space:]]*//p' readme.txt | tr -d '\r')"
+          [[ "$stable" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          if ! git merge-base --is-ancestor "refs/tags/v${stable}^{commit}" HEAD; then
+            echo "::error::Stable tag does not match a release in main's history"
+            exit 1
+          fi
+          plugin='spelhubben-weather/spelhubben-weather.php'
+          request="$(jq -cn --arg plugin "$plugin" '{plugins:{($plugin):{Name:"Lumiri Weather",Version:"0.0.0"}},active:[$plugin]}')"
+          offered="$(curl --fail --silent --show-error --max-time 30 \
+            -H 'User-Agent: WordPress/7.1.5; https://example.org' \
+            --data-urlencode "plugins=$request" --data-urlencode 'all=true' \
+            https://api.wordpress.org/plugins/update-check/1.1/ |
+            jq -er --arg plugin "$plugin" '.plugins[$plugin].new_version')"
+          if [[ "$offered" != "$stable" ]]; then
+            echo "::error::WordPress.org does not yet offer the Stable tag in this readme"
+            exit 1
+          fi
+
+  assets:
+    needs: preflight
+    runs-on: ubuntu-latest
+    environment: wordpress-org
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
 
       - name: Update assets and readme on WordPress.org
-        uses: 10up/action-wordpress-plugin-asset-update@stable
+        uses: 10up/action-wordpress-plugin-asset-update@2480306f6f693672726d08b5917ea114cb2825f7 # stable
         env:
           SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
           SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
