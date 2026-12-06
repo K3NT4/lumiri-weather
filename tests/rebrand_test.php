@@ -144,8 +144,12 @@ svv_rebrand_check(strpos($all_php, 'Spelhubben-Weather/') === false, 'no hard-co
 $deploy = $read('.github/workflows/deploy-wporg.yml');
 $assets_wf = $read('.github/workflows/wporg-assets.yml');
 svv_rebrand_check(strpos($deploy, 'SLUG: spelhubben-weather') !== false, 'release deploy targets slug spelhubben-weather');
-svv_rebrand_check(strpos($assets_wf, 'SLUG: spelhubben-weather') !== false, 'asset update targets slug spelhubben-weather');
-svv_rebrand_check(preg_match('/^\s*push:/m', $assets_wf) !== 1, 'asset/readme update never runs automatically on push');
-svv_rebrand_check(strpos($deploy, "- '*'") === false && strpos($deploy, '- "*"') === false, 'release deploy does not run for arbitrary tags');
+svv_rebrand_check(strpos($assets_wf, 'spelhubben-weather/spelhubben-weather.php') !== false, 'asset check queries the existing plugin');
+svv_rebrand_check(strpos($assets_wf, 'environment:') === false && strpos($assets_wf, 'SVN_PASSWORD') === false && strpos($assets_wf, 'action-wordpress-plugin-asset-update') === false, 'asset check has no publication path or credentials');
+foreach ([$deploy, $assets_wf] as $workflow) {
+	svv_rebrand_check(strpos($workflow, 'workflow_dispatch:') !== false && preg_match('/^\s*push:/m', $workflow) !== 1, 'WordPress.org workflow must be started manually');
+	svv_rebrand_check(strpos($workflow, "github.ref == 'refs/heads/main'") !== false, 'WordPress.org workflow only runs from main');
+}
+svv_rebrand_check(strpos($deploy, 'check-wporg-release-tag.sh') !== false && strpos($deploy, 'quality.yml/runs') !== false && strpos($deploy, 'needs: preflight') !== false && strpos($deploy, 'environment: wordpress-org') !== false, 'release deploy requires tag and CI checks before environment approval');
 
 echo "Rebrand compatibility checks passed.\n";
