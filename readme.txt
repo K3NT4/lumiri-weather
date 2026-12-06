@@ -56,6 +56,8 @@ This plugin displays current weather and an optional forecast. It can aggregate 
 - Kept: The WordPress.org listing, plugin folder, text domain, settings, the `[spelhubben_weather]` shortcode, the block, the widget, block patterns, the `spelhubben` style preset and all hooks are unchanged. No settings are migrated and no content needs to be edited.
 - Added: `[lumiri_weather]` shortcode, equivalent to `[spelhubben_weather]`. `style_preset="lumiri"` selects the brand style (stored as `spelhubben`). The block can be found by searching for "Lumiri" or "Spelhubben".
 - Changed: Weather providers and the WordPress.org plugin list receive one identifying User-Agent, `Lumiri-Weather/<version>`. The plugin list request no longer includes the site address.
+- Security: Exported settings files no longer contain API keys, the custom tide endpoint or the MET Norway contact unless you tick "Include API keys, tokens and contact details" for that export. Importing a file keeps the API keys already saved on the site when the file does not contain them, and never imports the internal cache version. Files exported by earlier versions still import. If you have shared an exported settings file, consider renewing the API keys it contained.
+- Security: Import error notices only show fixed messages.
 - Fixed: The Norwegian translation of the icon style hint was in Swedish.
 - Fixed: The shortcode preview no longer accepts the `[sv_vader]` tag that was removed in 1.8.0.
 - Translations: Swedish and Norwegian Bokmål updated. The product name is no longer translated.
@@ -521,7 +523,7 @@ Existing screenshots show earlier interfaces under the former name Spelhubben We
 
 == Upgrade Notice ==
 = 2.3.0 =
-Spelhubben Weather is now Lumiri Weather. Same plugin and same settings: shortcodes, blocks and widgets keep working, and no action is needed. Clear page caches after updating.
+Spelhubben Weather is now Lumiri Weather. Same plugin and same settings. Security: settings exports no longer include API keys by default. Clear page caches after updating.
 = 2.2.5 =
 Maintenance release: restores SMHI weather data, makes the documented unit/format shortcode attributes work, fixes daily forecast dates outside Sweden and admin readability in dark mode. Tested with WordPress 7.2 and PHP 8.6. Clear page caches after updating.
 = 2.2.0 =
