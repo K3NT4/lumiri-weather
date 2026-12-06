@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name: Lumiri Weather
- * Description: Multiple sources. One weather experience. Current weather and forecasts with smart maps, sun and moon information, forecast insights, layouts and style presets. Supports shortcodes, Gutenberg blocks and patterns, and classic widgets.
+ * Description: Current weather and forecasts with smart maps, sun and moon information, forecast insights, layouts and style presets. Supports shortcodes, Gutenberg blocks and patterns, and classic widgets.
  * Version: 2.2.5
  * Author: Lumiri
  * Text Domain: spelhubben-weather
