@@ -13,6 +13,8 @@ Add current conditions, hourly and daily forecasts, and weather maps to WordPres
 
 == Description ==
 
+**Multiple sources. One weather experience.**
+
 Give readers the weather for the places they care about. Add a compact forecast to an article, put current conditions in a sidebar, or build a weather page with a map and several locations. Lumiri Weather is the new name for Spelhubben Weather.
 
 = Weather that fits your site =
@@ -21,6 +23,16 @@ Give readers the weather for the places they care about. Add a compact forecast 
 - **Flexible placement.** Add a block to a post, page or block theme template. Use a classic widget in a theme sidebar, or paste a shortcode wherever your site supports shortcodes.
 - **Layouts for different spaces.** Choose an inline reading, a compact card or a detailed forecast. Light, dark and Lumiri styles are available per card.
 - **Maps and forecast insights.** Add an interactive OpenStreetMap map or optional summaries of upcoming rain and wind. You can also show sunrise, sunset and moon information.
+
+= Tools for site owners =
+
+- Set your own temperature, wind and rainfall thresholds for weather alerts.
+- Build a shortcode and preview the card live before adding it to a page.
+- Choose from five weather icon themes.
+- Export and import settings when moving your setup between sites.
+- Use Performance to check cache activity, recent weather requests and map status.
+
+Swedish and Norwegian Bokmål translations are built in.
 
 = Where it works well =
 
@@ -37,9 +49,17 @@ Open-Meteo, SMHI, Yr (MET Norway), MET Norway Nowcast and FMI work without API k
 
 = Privacy and external services =
 
-Weather requests come from your server. It sends the requested location to the selected providers and sends place names to Open-Meteo when looking up coordinates. If you enter an email address or website URL for MET Norway, it is included with those requests. Your site caches responses to reduce repeat requests.
+Your server sends the selected location to the weather providers and caches responses. Lumiri Weather sets no cookies and adds no analytics.
 
-When you enable an interactive map, the visitor's browser requests tiles from OpenStreetMap. Lumiri Weather itself sets no cookies and adds no analytics. See the [external services and data use documentation](https://github.com/K3NT4/lumiri-weather/blob/main/Docs/CONSENT_API_AUDIT.md) for provider links and details.
+- **Open-Meteo** receives place names for location lookup and coordinates for hourly and daily forecasts. When enabled for current conditions, it also receives coordinates for that request. The public API used by this plugin is for non-commercial use. [Terms and privacy](https://open-meteo.com/en/terms)
+- **SMHI and FMI** receive coordinates or a search area when selected for current conditions. [SMHI terms](https://www.smhi.se/data/om-smhis-data/villkor-for-anvandning) · [FMI licence](https://en.ilmatieteenlaitos.fi/open-data-licence)
+- **MET Norway** receives coordinates for Yr and Nowcast. Requests include the contact email or URL if you configure one. [Terms](https://docs.api.met.no/doc/TermsOfService.html) · [Privacy](https://www.met.no/en/About-us/Privacy)
+- **OpenWeatherMap and WeatherAPI.com** receive coordinates and the provider key if you enable them. [OpenWeather terms](https://openweathermap.org/guide) · [WeatherAPI terms](https://www.weatherapi.com/terms)
+- **OpenStreetMap** receives tile requests directly from visitors’ browsers when an interactive map loads. Requests include tile coordinates and can expose the visitor’s IP address and referrer. [Tile policy](https://operations.osmfoundation.org/policies/tiles/) · [Privacy](https://osmfoundation.org/wiki/Privacy_Policy)
+- **Optional tides** send coordinates and a key to WorldTides or your configured endpoint where applicable. NOAA receives the search area and station and date details. [WorldTides terms](https://www.worldtides.info/terms) · [NOAA privacy](https://tidesandcurrents.noaa.gov/privacy.html)
+- **WordPress.org** receives a plugin directory query for the recommendations on the settings page. [Privacy](https://wordpress.org/about/privacy/)
+
+See the [external services reference](https://github.com/K3NT4/lumiri-weather/blob/main/Docs/EXTERNAL-SERVICES.md) for all provider policies and request details.
 
 == Installation ==
 
