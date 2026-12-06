@@ -61,6 +61,9 @@ This plugin displays current weather and an optional forecast. It can aggregate 
 - Fixed: The Norwegian translation of the icon style hint was in Swedish.
 - Fixed: The shortcode preview no longer accepts the `[sv_vader]` tag that was removed in 1.8.0.
 - Fixed: NOAA tide predictions (experimental) work again. NOAA now requires a tidal datum; the plugin requests MLLW.
+- Fixed: In the block editor the weather card was shown in dark colours with the light "Modern" admin colour scheme, the default in WordPress 7.
+- Fixed: "Recent updates" on the Performance page showed the wrong age on sites whose timezone is not UTC.
+- Improved: Admin pages: notices appear below the page header, icons in buttons are aligned, settings fields fit their content, better text contrast, the shortcode live preview fits its content, and alert thresholds show wind units as m/s, km/h or kn.
 - Translations: Swedish and Norwegian Bokmål updated. The product name is no longer translated.
 
 = 2.2.5 =
