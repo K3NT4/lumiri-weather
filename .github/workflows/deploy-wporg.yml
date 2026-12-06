@@ -42,6 +42,9 @@ jobs:
     name: Check tagged main commit and run release checks
     if: github.ref == 'refs/heads/main' && inputs.mode == 'publish'
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
     outputs:
       version: ${{ steps.tag.outputs.version }}
     steps:
@@ -55,6 +58,19 @@ jobs:
         env:
           RELEASE_TAG: ${{ inputs.tag }}
         run: bash scripts/check-wporg-release-tag.sh "$RELEASE_TAG" "$GITHUB_SHA"
+
+      - name: Require successful Quality checks for this exact main commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          runs="$(gh api --method GET "repos/$GITHUB_REPOSITORY/actions/workflows/quality.yml/runs" \
+            -f head_sha="$GITHUB_SHA" -f branch=main -f event=push -f per_page=1)"
+          passed="$(jq -r --arg sha "$GITHUB_SHA" \
+            '.workflow_runs[0] | .head_sha == $sha and .conclusion == "success"' <<< "$runs")"
+          if [[ "$passed" != true ]]; then
+            echo "::error::The latest Quality checks run for this exact main commit must pass"
+            exit 1
+          fi
 
       - uses: shivammathur/setup-php@v2
         with:

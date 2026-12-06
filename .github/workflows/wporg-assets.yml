@@ -1,30 +1,17 @@
-name: Update WordPress.org assets (no release)
+name: Check WordPress.org assets (read-only)
 
+# Asset changes are published only by deploy-wporg.yml with a full release.
 on:
   workflow_dispatch:
-    inputs:
-      confirm_slug:
-        description: Type spelhubben-weather to publish readme and assets
-        required: true
-        type: string
 
 permissions:
   contents: read
-
-concurrency:
-  group: wordpress-org
-  cancel-in-progress: false
 
 jobs:
   preflight:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
-      - name: Confirm target
-        env:
-          CONFIRM_SLUG: ${{ inputs.confirm_slug }}
-        run: test "$CONFIRM_SLUG" = spelhubben-weather
-
       - uses: actions/checkout@v6
         with:
           fetch-depth: 0
@@ -46,26 +33,6 @@ jobs:
             https://api.wordpress.org/plugins/update-check/1.1/ |
             jq -er --arg plugin "$plugin" '.plugins[$plugin].new_version')"
           if [[ "$offered" != "$stable" ]]; then
-            echo "::error::WordPress.org does not yet offer the Stable tag in this readme"
+            echo "::error::WordPress.org does not offer the Stable tag in this readme"
             exit 1
           fi
-
-  assets:
-    needs: preflight
-    runs-on: ubuntu-latest
-    environment: wordpress-org
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          ref: ${{ github.sha }}
-          persist-credentials: false
-
-      - name: Update assets and readme on WordPress.org
-        uses: 10up/action-wordpress-plugin-asset-update@2480306f6f693672726d08b5917ea114cb2825f7 # stable
-        env:
-          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
-          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
-          SLUG: spelhubben-weather
-          ASSETS_DIR: .wordpress-org
-          README_NAME: readme.txt
-          IGNORE_OTHER_FILES: true
