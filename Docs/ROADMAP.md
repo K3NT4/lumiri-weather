@@ -37,45 +37,16 @@ change.
 All of the above were checked against the code on 2.2.5: each feature is present and covered
 by `tests/` (regression, astro, insights, presets, map diagnostics, map runtime, maintenance).
 
-### 2.3.0 – Rename to Lumiri Weather (this branch, not released)
+### 2.3.0 – Lumiri Weather (release candidate)
 
-Done on `chore/rebrand-lumiri-weather`, see [rebranding-lumiri-weather.md](rebranding-lumiri-weather.md).
+- [x] New identity, [WordPress.org documentation](../readme.txt) and [brand assets](BRAND.md).
+- [x] Existing installations retain the WordPress.org slug, settings, blocks, widgets and previous shortcode. New examples use `[lumiri_weather]`.
+- [x] 13 approved screenshots, including the dark Lumiri preset, and a reproducible capture workflow. [Screenshot gallery](SCREENSHOTS.md)
+- [x] Compatibility, package and regression checks completed. The release workflow and environment approval were verified with a run that did not publish.
+- [ ] Publish the approved candidate through the [release runbook](RELEASING.md) and verify that WordPress.org offers the update.
+- [ ] Confirm the published assets, publish the GitHub release notes and close issue #42 and its milestone.
 
-- [x] New public name, author, admin header, block/widget/pattern names, readme and docs
-- [x] New graphics: WordPress.org banners and icons, admin icon, README logo (light/dark), GitHub social preview file
-- [x] Backward compatibility: slug, text domain, block, shortcode, options, hooks unchanged; aliases `[lumiri_weather]`, `style_preset="lumiri"`, block keywords
-- [x] Swedish and Norwegian catalogs updated
-- [x] One User-Agent for all requests (from #41)
-- [x] Shortcode preview no longer accepts `[sv_vader]` (from #41)
-- [x] WordPress.org publishing only from release tags; manual asset update guarded
-- [x] `tests/rebrand_test.php`
-- [x] GitHub: repository renamed to `K3NT4/lumiri-weather`, description, homepage, topics, project title, milestones, issue #42
-- [ ] GitHub social preview (web UI only)
-
-- [x] Manual tests on LocalWP: upgrade from 2.2.5, fresh install, Plugin Check, logs (results in the rebranding document, section 3.1)
-- [x] New WordPress.org screenshots (see "2.3.0: screenshots" below) and minor admin polish
-
-Not part of the 2.3.0 release: a redesign of the admin interface (see "Later: admin interface
-modernization").
-
-Acceptance: all CI jobs green; upgrade from 2.2.5 keeps the plugin active and all settings;
-pages with the block, `[spelhubben_weather]` and the widget render unchanged; no
-"unsupported block" in the editor; WordPress.org listing still at `spelhubben-weather`.
-
-### 2.3.0: screenshots (done)
-
-First planned for after 2.3.0 (low priority); done during the 2.3.0 LocalWP tests instead.
-
-- 12 screenshots in `.wordpress-org/` from the "Lumiri Weather – Clean Install" LocalWP site
-  running the 2.3.0 release candidate with live weather data: front end (detailed card, map,
-  sidebar, alert, provider comparison, phone), block editor, shortcode builder, settings,
-  providers, alerts and performance pages. Captions in `readme.txt` and `README.md`.
-- Reproducible with `scripts/screenshots/` (Playwright, demo site setup, lossless optimisation).
-  `tests/rebrand_test.php` checks that captions and files match.
-- Published by the 2.3.0 release deploy together with the readme.
-- Issue: the #41 item "Update screenshots and usage examples for the 2.2 features" (done).
-- Minor admin polish found while taking them: notices below the header, button icons,
-  field widths, text contrast, sticky toolbar, live preview font and height, wind units.
+The 2.3.0 feature freeze remains in effect. New functionality belongs to 2.4.0 or later.
 
 ### Later: admin interface modernization (separate, future version)
 
