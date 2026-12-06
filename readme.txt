@@ -60,6 +60,7 @@ This plugin displays current weather and an optional forecast. It can aggregate 
 - Security: Import error notices only show fixed messages.
 - Fixed: The Norwegian translation of the icon style hint was in Swedish.
 - Fixed: The shortcode preview no longer accepts the `[sv_vader]` tag that was removed in 1.8.0.
+- Fixed: NOAA tide predictions (experimental) work again. NOAA now requires a tidal datum; the plugin requests MLLW.
 - Translations: Swedish and Norwegian Bokmål updated. The product name is no longer translated.
 
 = 2.2.5 =
