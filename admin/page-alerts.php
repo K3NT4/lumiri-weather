@@ -27,7 +27,9 @@ if ( ! function_exists( 'sv_vader_render_alerts_page' ) ) {
 		// Resolve units for labels
 		$units = sv_vader_resolve_units($opts);
 		$t_unit = $units['temp'] === 'F' ? '°F' : '°C';
-		$w_unit = $units['wind'];
+		// Show the unit symbol (m/s, km/h, kn), not the internal code (ms, kmh, knt).
+		$w_labels = array( 'ms' => 'm/s', 'kmh' => 'km/h', 'mph' => 'mph', 'knt' => 'kn', 'kn' => 'kn' );
+		$w_unit   = $w_labels[ $units['wind'] ] ?? $units['wind'];
 		$p_unit = $units['precip'];
 
 		// Get current weather for default location to show active alerts
@@ -35,8 +37,8 @@ if ( ! function_exists( 'sv_vader_render_alerts_page' ) ) {
 		$alerts  = is_wp_error( $weather ) ? [] : sv_vader_get_alerts( $weather );
 		?>
 		<div class="wrap svv-admin-wrap">
-			<h1 class="svv-page-title"><?php esc_html_e( 'Spelhubben Weather – Alerts', 'spelhubben-weather' ); ?></h1>
-			<p class="svv-subheader"><?php esc_html_e( 'Extreme weather warnings and smart recommendations.', 'spelhubben-weather' ); ?></p>
+			<?php sv_vader_render_admin_header( __( 'Lumiri Weather – Alerts', 'spelhubben-weather' ) ); ?>
+			<p class="svv-subheader"><?php esc_html_e( 'Lumiri Weather generates alerts from weather data and the thresholds below. Check your local weather authority for official warnings.', 'spelhubben-weather' ); ?></p>
 
 			<div class="svv-grid">
 				<div class="svv-col">
@@ -52,7 +54,7 @@ if ( ! function_exists( 'sv_vader_render_alerts_page' ) ) {
 						<?php if ( empty( $alerts ) ) : ?>
 							<div class="svv-alert-empty">
 								<span class="dashicons dashicons-smiley"></span>
-								<p><?php esc_html_e( 'No extreme weather detected right now. Everything looks normal!', 'spelhubben-weather' ); ?></p>
+								<p><?php esc_html_e( 'No threshold alerts for this location.', 'spelhubben-weather' ); ?></p>
 							</div>
 						<?php else : ?>
 							<div class="svv-alerts-list">
@@ -76,7 +78,7 @@ if ( ! function_exists( 'sv_vader_render_alerts_page' ) ) {
 							<span class="dashicons dashicons-info"></span>
 							<?php esc_html_e( 'How it works', 'spelhubben-weather' ); ?>
 						</h2>
-						<p><?php esc_html_e( 'The system monitors temperature, wind speed, and precipitation. If any value exceeds safety thresholds, an alert is triggered with a helpful recommendation.', 'spelhubben-weather' ); ?></p>
+						<p><?php esc_html_e( 'An alert appears when temperature, wind speed, or precipitation crosses a configured threshold.', 'spelhubben-weather' ); ?></p>
                             <ul class="ul-disc" style="margin-left:20px;">
                             	<li><strong><?php esc_html_e( 'Extreme Cold:', 'spelhubben-weather' ); ?></strong> <?php /* translators: %s: temperature with unit, e.g. "-20°C" */ printf( esc_html__( 'Below %s', 'spelhubben-weather' ), esc_html( $opts['alert_cold_extreme'] . $t_unit ) ); ?></li>
                             	<li><strong><?php esc_html_e( 'Freezing:', 'spelhubben-weather' ); ?></strong> <?php /* translators: %s: temperature with unit, e.g. "0°C" */ printf( esc_html__( 'Below %s', 'spelhubben-weather' ), esc_html( $opts['alert_cold_freezing'] . $t_unit ) ); ?></li>
@@ -155,7 +157,7 @@ if ( ! function_exists( 'sv_vader_render_alerts_page' ) ) {
 						<div class="svv-alert-preview">
 							<div class="svv-alert-item is-danger" style="margin-bottom:10px;">
 								<div class="svv-alert-content">
-									<strong><?php esc_html_e( 'Storm Warning', 'spelhubben-weather' ); ?></strong>
+									<strong><?php esc_html_e( 'Wind above storm threshold', 'spelhubben-weather' ); ?></strong>
 									<p style="font-size:12px; margin:4px 0;"><?php esc_html_e( 'Storm force winds detected! Stay indoors if possible and secure loose objects.', 'spelhubben-weather' ); ?></p>
 								</div>
 							</div>

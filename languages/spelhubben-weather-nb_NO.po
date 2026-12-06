@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Spelhubben Weather\n"
+"Project-Id-Version: Lumiri Weather\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/spelhubben-weather\n"
 "POT-Creation-Date: 2026-08-13T14:41:30+00:00\n"
 "PO-Revision-Date: 2026-05-03 10:28+0200\n"
@@ -24,13 +24,13 @@ msgstr ""
 #: spelhubben-weather.php admin/admin.php:276 admin/admin.php:277
 #: includes/class-block.php:115 includes/integrations/vc.php:9
 #: includes/Widget/class-widget.php:19
-msgid "Spelhubben Weather"
-msgstr "Spelhubben Været"
+msgid "Lumiri Weather"
+msgstr "Lumiri Weather"
 
 #. Author of the plugin
 #: spelhubben-weather.php
-msgid "Spelhubben"
-msgstr "Spelhubben"
+msgid "Lumiri"
+msgstr "Lumiri"
 
 #: admin/admin.php:68
 msgid "Copied!"
@@ -422,12 +422,12 @@ msgid "Alert settings saved."
 msgstr "Varselinnstillingene er lagret."
 
 #: admin/page-alerts.php:38
-msgid "Spelhubben Weather – Alerts"
-msgstr "Spelhubben Vær – Varsler"
+msgid "Lumiri Weather – Alerts"
+msgstr "Lumiri Weather – Varsler"
 
 #: admin/page-alerts.php:39
-msgid "Extreme weather warnings and smart recommendations."
-msgstr "Ekstreme værvarsler og smarte anbefalinger."
+msgid "Lumiri Weather generates alerts from weather data and the thresholds below. Check your local weather authority for official warnings."
+msgstr "Lumiri Weather lager varsler basert på værdata og tersklene nedenfor. Se din lokale værmyndighet for offisielle varsler."
 
 #. translators: %s: place name, e.g. "Stockholm"
 #: admin/page-alerts.php:48
@@ -436,16 +436,16 @@ msgid "Current Alerts for %s"
 msgstr "Gjeldende varsler for %s"
 
 #: admin/page-alerts.php:55
-msgid "No extreme weather detected right now. Everything looks normal!"
-msgstr "Ingen ekstremvær registrert akkurat nå. Alt ser normalt ut!"
+msgid "No threshold alerts for this location."
+msgstr "Ingen terskelbaserte varsler for dette stedet."
 
 #: admin/page-alerts.php:77
 msgid "How it works"
 msgstr "Hvordan det fungerer"
 
 #: admin/page-alerts.php:79
-msgid "The system monitors temperature, wind speed, and precipitation. If any value exceeds safety thresholds, an alert is triggered with a helpful recommendation."
-msgstr "Systemet overvåker temperatur, vindhastighet og nedbør. Hvis noen verdier overstiger sikkerhetsgrensene, utløses et varsel med en nyttig anbefaling."
+msgid "An alert appears when temperature, wind speed, or precipitation crosses a configured threshold."
+msgstr "Et varsel vises når temperaturen, vindhastigheten eller nedbøren passerer en angitt terskel."
 
 #: admin/page-alerts.php:81
 msgid "Extreme Cold:"
@@ -554,8 +554,8 @@ msgid "Here are some examples of messages that can appear:"
 msgstr "Her er noen eksempler på meldinger som kan vises:"
 
 #: admin/page-alerts.php:158 includes/format.php:293
-msgid "Storm Warning"
-msgstr "Stormvarsel"
+msgid "Wind above storm threshold"
+msgstr "Vind over stormterskelen"
 
 #: admin/page-alerts.php:159 includes/format.php:294
 msgid "Storm force winds detected! Stay indoors if possible and secure loose objects."
@@ -610,8 +610,8 @@ msgid "Statistics cleared."
 msgstr "Statistikken er ryddet."
 
 #: admin/page-performance.php:54
-msgid "Spelhubben Weather – Performance"
-msgstr "Spelhubben Vær – Ytelse"
+msgid "Lumiri Weather – Performance"
+msgstr "Lumiri Weather – Ytelse"
 
 #: admin/page-performance.php:55
 msgid "Cache efficiency, API usage and recent updates."
@@ -678,8 +678,8 @@ msgid "Leaflet legacy assets"
 msgstr "Eldre Leaflet-ressurser"
 
 #: admin/page-performance.php:107
-msgid "If a cache or optimization plugin delays scripts, set the map engine to Static fallback temporarily or exclude Spelhubben Weather map assets from delay/defer rules."
-msgstr "Hvis en hurtigbuffer eller optimaliseringsplugin forsinker skript, sett kartmotoren midlertidig til statisk reserve eller ekskluder Spelhubben Weather-kartressurser fra forsinkelses-/utsettelsesregler."
+msgid "If a cache or optimization plugin delays scripts, set the map engine to Static fallback temporarily or exclude Lumiri Weather map assets from delay/defer rules."
+msgstr "Hvis en hurtigbuffer eller optimaliseringsplugin forsinker skript, sett kartmotoren midlertidig til statisk reserve eller ekskluder Lumiri Weather-kartressurser fra forsinkelses-/utsettelsesregler."
 
 #: admin/page-performance.php:113
 msgid "Recent updates"
@@ -713,8 +713,8 @@ msgid "Settings reset to defaults."
 msgstr "Innstillingene tilbakestilles til standardinnstillinger."
 
 #: admin/page-settings.php:33
-msgid "Spelhubben Weather – Settings"
-msgstr "Spelhubben Vær – Innstillinger"
+msgid "Lumiri Weather – Settings"
+msgstr "Lumiri Weather – Innstillinger"
 
 #: admin/page-settings.php:34
 msgid "Tune defaults, providers and formatting. Shortcodes now live on their own page."
@@ -807,8 +807,8 @@ msgid "Smart map"
 msgstr "Smartkart"
 
 #: admin/page-settings.php:151
-msgid "Change icon style in Settings → Spelhubben Weather → Icon style to try different themes."
-msgstr "Ändra ikonstil i Inställningar → Spelhubben Väder → Ikonstil för att prova olika teman."
+msgid "Change icon style in Settings → Lumiri Weather → Icon style to try different themes."
+msgstr "Endre ikonstil i Innstillinger → Lumiri Weather → Ikonstil for å prøve ulike temaer."
 
 #: admin/page-settings.php:152
 msgid "Enable the smart map to use OpenLayers first, Leaflet legacy when selected, or a static fallback if scripts are blocked."
@@ -819,8 +819,8 @@ msgid "Shortcodes support a `layout` attribute to switch between compact and det
 msgstr "Kortkoder stöder attributet `layout` för att växla mellan kompakta och detaljerade vyer."
 
 #: admin/page-settings.php:175
-msgid "Loading other Spelhubben plugins…"
-msgstr "Laster inn andre Spelhubben-pluginer …"
+msgid "Loading more plugins by Lumiri…"
+msgstr "Laster inn flere programtillegg fra Lumiri …"
 
 #: admin/page-settings.php:196
 msgid "Could not load plugin showcase."
@@ -899,8 +899,8 @@ msgid "Tide events (experimental)"
 msgstr "Tidevannshendelser (eksperimentelle)"
 
 #: admin/page-shortcodes.php:66
-msgid "Spelhubben Weather – Shortcodes"
-msgstr "Spelhubben Vær – Kortkoder"
+msgid "Lumiri Weather – Shortcodes"
+msgstr "Lumiri Weather – Kortkoder"
 
 #: admin/page-shortcodes.php:67
 msgid "Copy & paste ready-made snippets. Click “Copy” to put a shortcode on your clipboard."
@@ -911,8 +911,8 @@ msgid "Tide data (experimental)"
 msgstr "Tidevannsdata (eksperimentell)"
 
 #: admin/page-shortcodes.php:72
-msgid "Tide support is experimental. Enable and configure under Settings → Spelhubben Weather → Tide provider. Use extras=\"tides\" or tides=\"1\" in shortcodes to display tide events."
-msgstr "Støtte for tidevann er eksperimentell. Aktiver og konfigurer under Innstillinger → Spelhubben Vær → Tidevannsleverandør. Bruk extras=\"tides\" eller tides=\"1\" i kortkoder for å vise tidevannshendelser."
+msgid "Tide support is experimental. Enable and configure under Settings → Lumiri Weather → Tide provider. Use extras=\"tides\" or tides=\"1\" in shortcodes to display tide events."
+msgstr "Støtte for tidevann er eksperimentell. Aktiver og konfigurer under Innstillinger → Lumiri Weather → Tidevannsleverandør. Bruk extras=\"tides\" eller tides=\"1\" i kortkoder for å vise tidevannshendelser."
 
 #: admin/page-shortcodes.php:80 admin/page-shortcodes.php:335
 msgid "Back to Settings"
@@ -1056,8 +1056,8 @@ msgid "Attributes – overview"
 msgstr "Attributter – oversikt"
 
 #: admin/page-shortcodes.php:274
-msgid "Enable tide data in Settings → Spelhubben Weather. Supported providers: WorldTides (global), NOAA (US only) or a custom endpoint."
-msgstr "Aktiver tidevannsdata i Innstillinger → Spelhubben Vær. Støttede leverandører: WorldTides (global), NOAA (kun USA) eller et tilpasset endepunkt."
+msgid "Enable tide data in Settings → Lumiri Weather. Supported providers: WorldTides (global), NOAA (US only) or a custom endpoint."
+msgstr "Aktiver tidevannsdata i Innstillinger → Lumiri Weather. Støttede leverandører: WorldTides (global), NOAA (kun USA) eller et tilpasset endepunkt."
 
 #: admin/page-shortcodes.php:275
 msgid "Shortcode examples:"
@@ -1190,8 +1190,8 @@ msgid "Legacy boolean to show moon in meta area (1/0). Use extras=\"moon\" inste
 msgstr "Eldre boolsk verdi for å vise månen i metaområdet (1/0). Bruk extras=\"moon\" i stedet."
 
 #: includes/class-block.php:97
-msgid "Spelhubben Weather (legacy)"
-msgstr "Spelhubben Vær (arv)"
+msgid "Lumiri Weather (legacy)"
+msgstr "Lumiri Weather (arv)"
 
 #: includes/class-block.php:128
 msgid "Weather + Map"
@@ -1319,8 +1319,8 @@ msgid "No other plugins found."
 msgstr "Ingen andre programtillegg funnet."
 
 #: includes/class-wporg-plugins.php:227
-msgid "Other plugins by Spelhubben:"
-msgstr "Andre programtillegg fra Spelhubben:"
+msgid "More plugins by Lumiri:"
+msgstr "Flere programtillegg fra Lumiri:"
 
 #: includes/class-wporg-plugins.php:285
 msgid "Details"
@@ -1863,8 +1863,8 @@ msgid "Show tides (tidvatten)"
 msgstr "Vis tidevann"
 
 #: blocks/spelhubben-weather/index.js:154
-msgid "Requires tide support enabled in plugin settings. Provider and API key are configured under Settings → Spelhubben Weather."
-msgstr "Krever at tidevannsstøtte er aktivert i plugin-innstillingene. Leverandør og API-nøkkel konfigureres under Innstillinger → Spelhubben Vær."
+msgid "Requires tide support enabled in plugin settings. Provider and API key are configured under Settings → Lumiri Weather."
+msgstr "Krever at tidevannsstøtte er aktivert i plugin-innstillingene. Leverandør og API-nøkkel konfigureres under Innstillinger → Lumiri Weather."
 
 #: blocks/spelhubben-weather/index.js:176
 msgid "Date format (PHP date)"
@@ -1887,13 +1887,13 @@ msgid "Days"
 msgstr "Dager"
 
 #: blocks/spelhubben-weather/index.js:221
-msgid "Spelhubben Weather preview (ServerSideRender unavailable). Save/update to view."
-msgstr "Forhåndsvisning av Spelhubben-vær (ServerSideRender utilgjengelig). Lagre/oppdater for visning."
+msgid "Lumiri Weather preview (ServerSideRender unavailable). Save/update to view."
+msgstr "Forhåndsvisning av Lumiri Weather (ServerSideRender utilgjengelig). Lagre/oppdater for visning."
 
 #: blocks/spelhubben-weather/block.json
 msgctxt "block title"
-msgid "Spelhubben Weather"
-msgstr "Spelhubben Weather"
+msgid "Lumiri Weather"
+msgstr "Lumiri Weather"
 
 #: blocks/spelhubben-weather/block.json
 msgctxt "block description"
@@ -2100,8 +2100,8 @@ msgid "Share your experience"
 msgstr "Del din opplevelse"
 
 #: includes/reviews.php admin/page-settings.php
-msgid "Have you tried Spelhubben Weather? We would appreciate an honest rating or review on WordPress.org. Your feedback helps us improve the plugin."
-msgstr "Har du prøvd Spelhubben Weather? Vi setter pris på en ærlig vurdering eller omtale på WordPress.org. Tilbakemeldingen din hjelper oss å forbedre utvidelsen."
+msgid "Have you tried Lumiri Weather? We would appreciate an honest rating or review on WordPress.org. Your feedback helps us improve the plugin."
+msgstr "Har du prøvd Lumiri Weather? Vi setter pris på en ærlig vurdering eller omtale på WordPress.org. Tilbakemeldingen din hjelper oss å forbedre utvidelsen."
 
 #: includes/reviews.php admin/page-settings.php
 msgid "Leave a review"
@@ -2114,6 +2114,31 @@ msgstr "Nei takk – ikke vis igjen"
 #: includes/reviews.php admin/page-settings.php
 msgid "You do not have permission to dismiss this notice."
 msgstr "Du har ikke tilgang til å lukke denne meldingen."
+
+msgctxt "block keyword"
+msgid "lumiri"
+msgstr "lumiri"
+
+msgctxt "block keyword"
+msgid "spelhubben"
+msgstr "spelhubben"
+
+#. translators: %s: former plugin name, "Spelhubben Weather".
+#, php-format
+msgid "Formerly %s"
+msgstr "Tidligere %s"
+
+#: admin/admin.php
+msgid "The file is not a settings export."
+msgstr "Filen er ikke en innstillingseksport."
+
+#: admin/page-settings.php
+msgid "Include API keys, tokens and contact details"
+msgstr "Inkluder API-nøkler, tokener og kontaktinformasjon"
+
+#: admin/page-settings.php
+msgid "Only for moving settings to a site you control. Anyone who gets the file can use your API keys. Importing keeps the API keys already saved on a site when the file does not contain them."
+msgstr "Bare for å flytte innstillinger til et nettsted du selv kontrollerer. Alle som får filen, kan bruke API-nøklene dine. Ved import beholdes API-nøkler som allerede er lagret på nettstedet, hvis filen ikke inneholder dem."
 
 #~ msgid "Enable the Leaflet map to show station locations and interactive maps."
 #~ msgstr "Aktivera broschyrkartan för att visa stationsplatser och interaktiva kartor."
@@ -2160,8 +2185,8 @@ msgid "At least one weather provider is enabled"
 msgstr "Minst én værleverandør er aktivert"
 
 #: admin/page-setup.php
-msgid "Block: edit a page, click Add block and search for \"Spelhubben Weather\"."
-msgstr "Blokk: rediger en side, klikk på Legg til blokk og søk etter «Spelhubben Weather»."
+msgid "Block: edit a page, click Add block and search for \"Lumiri Weather\"."
+msgstr "Blokk: rediger en side, klikk på Legg til blokk og søk etter «Lumiri Weather»."
 
 #: admin/page-setup.php
 msgid "Contact for Yr / MET Norway is empty"
@@ -2228,16 +2253,16 @@ msgid "Set a default place, or always give place or lat/lon in the block, shortc
 msgstr "Angi et standardsted, eller oppgi alltid sted eller lat/lon i blokken, kortkoden eller widgeten."
 
 #: admin/page-setup.php
-msgid "Shortcode: paste <code>[spelhubben_weather place=\"Stockholm\"]</code> in a page, post or text widget."
-msgstr "Kortkode: lim inn <code>[spelhubben_weather place=\"Stockholm\"]</code> på en side, i et innlegg eller i en tekstwidget."
+msgid "Shortcode: paste <code>[lumiri_weather place=\"Stockholm\"]</code> in a page, post or text widget."
+msgstr "Kortkode: lim inn <code>[lumiri_weather place=\"Stockholm\"]</code> på en side, i et innlegg eller i en tekstwidget."
 
 #: admin/page-setup.php
 msgid "Show the weather on your site"
 msgstr "Vis været på nettstedet ditt"
 
 #: admin/page-setup.php
-msgid "Spelhubben Weather is installed."
-msgstr "Spelhubben Weather er installert."
+msgid "Lumiri Weather is installed."
+msgstr "Lumiri Weather er installert."
 
 #: admin/page-setup.php
 msgid "The plugin requires PHP 7.4 or newer. Ask your host to upgrade PHP."
@@ -2260,9 +2285,17 @@ msgid "Weather data is fetched from your server, so it needs outgoing HTTPS acce
 msgstr "Værdata hentes fra serveren din, som derfor trenger utgående HTTPS-tilgang (brannmurer kan blokkere den)."
 
 #: admin/page-setup.php
-msgid "Widget: go to Appearance → Widgets and add \"Spelhubben Weather\" to a sidebar."
-msgstr "Widget: gå til Utseende → Widgeter og legg til «Spelhubben Weather» i et sidefelt."
+msgid "Widget: go to Appearance → Widgets and add \"Lumiri Weather\" to a sidebar."
+msgstr "Widget: gå til Utseende → Widgeter og legg til «Lumiri Weather» i et sidefelt."
 
 #: admin/page-setup.php
 msgid "WordPress %s"
 msgstr "WordPress %s"
+
+#: includes/class-renderer.php:222
+msgid "Lumiri Weather threshold alert"
+msgstr "Terskelvarsel fra Lumiri Weather"
+
+#: includes/class-renderer.php
+msgid "Swipe or scroll for more hours"
+msgstr "Sveip eller rull for flere timer"

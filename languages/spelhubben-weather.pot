@@ -2,7 +2,7 @@
 # This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Spelhubben Weather 2.1.6\n"
+"Project-Id-Version: Lumiri Weather 2.1.6\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/spelhubben-weather\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -21,7 +21,7 @@ msgstr ""
 #: includes/class-block.php:115
 #: includes/integrations/vc.php:9
 #: includes/Widget/class-widget.php:19
-msgid "Spelhubben Weather"
+msgid "Lumiri Weather"
 msgstr ""
 
 #. Description of the plugin
@@ -31,7 +31,7 @@ msgstr ""
 
 #. Author of the plugin
 #: spelhubben-weather.php
-msgid "Spelhubben"
+msgid "Lumiri"
 msgstr ""
 
 #: admin/admin.php:68
@@ -209,10 +209,6 @@ msgstr ""
 
 #: admin/admin.php:353
 msgid "Yr contact/UA"
-msgstr ""
-
-#: admin/admin.php:355
-msgid "Tides (tidvatten)"
 msgstr ""
 
 #: admin/admin.php:358
@@ -459,11 +455,11 @@ msgid "Alert settings saved."
 msgstr ""
 
 #: admin/page-alerts.php:38
-msgid "Spelhubben Weather – Alerts"
+msgid "Lumiri Weather – Alerts"
 msgstr ""
 
 #: admin/page-alerts.php:39
-msgid "Extreme weather warnings and smart recommendations."
+msgid "Lumiri Weather generates alerts from weather data and the thresholds below. Check your local weather authority for official warnings."
 msgstr ""
 
 #. translators: %s: place name, e.g. "Stockholm"
@@ -473,7 +469,7 @@ msgid "Current Alerts for %s"
 msgstr ""
 
 #: admin/page-alerts.php:55
-msgid "No extreme weather detected right now. Everything looks normal!"
+msgid "No threshold alerts for this location."
 msgstr ""
 
 #: admin/page-alerts.php:77
@@ -481,7 +477,7 @@ msgid "How it works"
 msgstr ""
 
 #: admin/page-alerts.php:79
-msgid "The system monitors temperature, wind speed, and precipitation. If any value exceeds safety thresholds, an alert is triggered with a helpful recommendation."
+msgid "An alert appears when temperature, wind speed, or precipitation crosses a configured threshold."
 msgstr ""
 
 #: admin/page-alerts.php:81
@@ -595,7 +591,7 @@ msgstr ""
 
 #: admin/page-alerts.php:158
 #: includes/format.php:293
-msgid "Storm Warning"
+msgid "Wind above storm threshold"
 msgstr ""
 
 #: admin/page-alerts.php:159
@@ -658,7 +654,7 @@ msgid "Statistics cleared."
 msgstr ""
 
 #: admin/page-performance.php:54
-msgid "Spelhubben Weather – Performance"
+msgid "Lumiri Weather – Performance"
 msgstr ""
 
 #: admin/page-performance.php:55
@@ -727,7 +723,7 @@ msgid "Leaflet legacy assets"
 msgstr ""
 
 #: admin/page-performance.php:107
-msgid "If a cache or optimization plugin delays scripts, set the map engine to Static fallback temporarily or exclude Spelhubben Weather map assets from delay/defer rules."
+msgid "If a cache or optimization plugin delays scripts, set the map engine to Static fallback temporarily or exclude Lumiri Weather map assets from delay/defer rules."
 msgstr ""
 
 #: admin/page-performance.php:113
@@ -763,7 +759,7 @@ msgid "Settings reset to defaults."
 msgstr ""
 
 #: admin/page-settings.php:37
-msgid "Spelhubben Weather – Settings"
+msgid "Lumiri Weather – Settings"
 msgstr ""
 
 #: admin/page-settings.php:38
@@ -860,7 +856,7 @@ msgid "Smart map"
 msgstr ""
 
 #: admin/page-settings.php:155
-msgid "Change icon style in Settings → Spelhubben Weather → Icon style to try different themes."
+msgid "Change icon style in Settings → Lumiri Weather → Icon style to try different themes."
 msgstr ""
 
 #: admin/page-settings.php:156
@@ -872,7 +868,7 @@ msgid "Shortcodes support a `layout` attribute to switch between compact and det
 msgstr ""
 
 #: admin/page-settings.php:179
-msgid "Loading other Spelhubben plugins…"
+msgid "Loading more plugins by Lumiri…"
 msgstr ""
 
 #: admin/page-settings.php:200
@@ -952,7 +948,7 @@ msgid "Tide events (experimental)"
 msgstr ""
 
 #: admin/page-shortcodes.php:66
-msgid "Spelhubben Weather – Shortcodes"
+msgid "Lumiri Weather – Shortcodes"
 msgstr ""
 
 #: admin/page-shortcodes.php:67
@@ -965,7 +961,7 @@ msgid "Tide data (experimental)"
 msgstr ""
 
 #: admin/page-shortcodes.php:72
-msgid "Tide support is experimental. Enable and configure under Settings → Spelhubben Weather → Tide provider. Use extras=\"tides\" or tides=\"1\" in shortcodes to display tide events."
+msgid "Tide support is experimental. Enable and configure under Settings → Lumiri Weather → Tide provider. Use extras=\"tides\" or tides=\"1\" in shortcodes to display tide events."
 msgstr ""
 
 #: admin/page-shortcodes.php:80
@@ -1059,6 +1055,7 @@ msgstr ""
 msgid "Hourly forecast"
 msgstr ""
 
+#: admin/admin.php:386
 #: admin/page-shortcodes.php:201
 #: includes/class-renderer.php:361
 msgid "Tides"
@@ -1121,7 +1118,7 @@ msgid "Attributes – overview"
 msgstr ""
 
 #: admin/page-shortcodes.php:274
-msgid "Enable tide data in Settings → Spelhubben Weather. Supported providers: WorldTides (global), NOAA (US only) or a custom endpoint."
+msgid "Enable tide data in Settings → Lumiri Weather. Supported providers: WorldTides (global), NOAA (US only) or a custom endpoint."
 msgstr ""
 
 #: admin/page-shortcodes.php:275
@@ -1257,7 +1254,7 @@ msgid "Legacy boolean to show moon in meta area (1/0). Use extras=\"moon\" inste
 msgstr ""
 
 #: includes/class-block.php:97
-msgid "Spelhubben Weather (legacy)"
+msgid "Lumiri Weather (legacy)"
 msgstr ""
 
 #: includes/class-block.php:128
@@ -1387,7 +1384,7 @@ msgid "No other plugins found."
 msgstr ""
 
 #: includes/class-wporg-plugins.php:227
-msgid "Other plugins by Spelhubben:"
+msgid "More plugins by Lumiri:"
 msgstr ""
 
 #: includes/class-wporg-plugins.php:285
@@ -1980,7 +1977,7 @@ msgid "Show tides (tidvatten)"
 msgstr ""
 
 #: blocks/spelhubben-weather/index.js:154
-msgid "Requires tide support enabled in plugin settings. Provider and API key are configured under Settings → Spelhubben Weather."
+msgid "Requires tide support enabled in plugin settings. Provider and API key are configured under Settings → Lumiri Weather."
 msgstr ""
 
 #: blocks/spelhubben-weather/index.js:176
@@ -2004,12 +2001,12 @@ msgid "Days"
 msgstr ""
 
 #: blocks/spelhubben-weather/index.js:221
-msgid "Spelhubben Weather preview (ServerSideRender unavailable). Save/update to view."
+msgid "Lumiri Weather preview (ServerSideRender unavailable). Save/update to view."
 msgstr ""
 
 #: blocks/spelhubben-weather/block.json
 msgctxt "block title"
-msgid "Spelhubben Weather"
+msgid "Lumiri Weather"
 msgstr ""
 
 #: blocks/spelhubben-weather/block.json
@@ -2121,15 +2118,15 @@ msgid "Show the weather on your site"
 msgstr ""
 
 #: admin/page-setup.php
-msgid "Block: edit a page, click Add block and search for \"Spelhubben Weather\"."
+msgid "Block: edit a page, click Add block and search for \"Lumiri Weather\"."
 msgstr ""
 
 #: admin/page-setup.php
-msgid "Shortcode: paste <code>[spelhubben_weather place=\"Stockholm\"]</code> in a page, post or text widget."
+msgid "Shortcode: paste <code>[lumiri_weather place=\"Stockholm\"]</code> in a page, post or text widget."
 msgstr ""
 
 #: admin/page-setup.php
-msgid "Widget: go to Appearance → Widgets and add \"Spelhubben Weather\" to a sidebar."
+msgid "Widget: go to Appearance → Widgets and add \"Lumiri Weather\" to a sidebar."
 msgstr ""
 
 #: admin/page-setup.php
@@ -2137,7 +2134,7 @@ msgid "Good to know: maps need no API key, but visitors load map tiles from Open
 msgstr ""
 
 #: admin/page-setup.php
-msgid "Spelhubben Weather is installed."
+msgid "Lumiri Weather is installed."
 msgstr ""
 
 #: admin/page-setup.php
@@ -2293,7 +2290,7 @@ msgid "Share your experience"
 msgstr ""
 
 #: includes/reviews.php admin/page-settings.php
-msgid "Have you tried Spelhubben Weather? We would appreciate an honest rating or review on WordPress.org. Your feedback helps us improve the plugin."
+msgid "Have you tried Lumiri Weather? We would appreciate an honest rating or review on WordPress.org. Your feedback helps us improve the plugin."
 msgstr ""
 
 #: includes/reviews.php admin/page-settings.php
@@ -2306,4 +2303,38 @@ msgstr ""
 
 #: includes/reviews.php admin/page-settings.php
 msgid "You do not have permission to dismiss this notice."
+msgstr ""
+
+
+msgctxt "block keyword"
+msgid "lumiri"
+msgstr ""
+
+msgctxt "block keyword"
+msgid "spelhubben"
+msgstr ""
+
+#. translators: %s: former plugin name, "Spelhubben Weather".
+#, php-format
+msgid "Formerly %s"
+msgstr ""
+
+#: admin/admin.php
+msgid "The file is not a settings export."
+msgstr ""
+
+#: admin/page-settings.php
+msgid "Include API keys, tokens and contact details"
+msgstr ""
+
+#: admin/page-settings.php
+msgid "Only for moving settings to a site you control. Anyone who gets the file can use your API keys. Importing keeps the API keys already saved on a site when the file does not contain them."
+msgstr ""
+
+#: includes/class-renderer.php:222
+msgid "Lumiri Weather threshold alert"
+msgstr ""
+
+#: includes/class-renderer.php
+msgid "Swipe or scroll for more hours"
 msgstr ""

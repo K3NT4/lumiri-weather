@@ -20,7 +20,7 @@ if (!function_exists('__')) {
 			'Light'          => 'Ljus',
 			'Dark'           => 'Mörk',
 			'Neutral'        => 'Neutral',
-			'Spelhubben'     => 'Spelhubben',
+			'Lumiri'         => 'Lumiri',
 			'Compact'        => 'Kompakt',
 			'Mini'           => 'Mini',
 			'Hero'           => 'Hero',
@@ -52,7 +52,7 @@ $expected_style_labels = [
 	'light'      => 'Ljus',
 	'dark'       => 'Mörk',
 	'neutral'    => 'Neutral',
-	'spelhubben' => 'Spelhubben',
+	'spelhubben' => 'Lumiri',
 	'compact'    => 'Kompakt',
 ];
 foreach ($expected_style_labels as $key => $label) {

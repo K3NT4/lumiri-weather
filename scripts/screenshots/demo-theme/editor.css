@@ -1,0 +1,4 @@
+/* Match the demo body's inherited typography inside the block editor. */
+body {
+  font: 16px/1.55 system-ui, sans-serif;
+}

@@ -100,7 +100,7 @@ class SV_Vader_Block {
 					];
 					return $this->renderer->render_shortcode( $atts );
 				},
-				'title'       => __( 'Spelhubben Weather (legacy)', 'spelhubben-weather' ),
+				'title'       => __( 'Lumiri Weather (legacy)', 'spelhubben-weather' ),
 				'category'    => 'widgets',
 				'icon'        => 'cloud',
 				'style'       => 'sv-vader-style',
@@ -114,7 +114,7 @@ class SV_Vader_Block {
 		}
 
 		if ( function_exists( 'register_block_pattern_category' ) ) {
-			register_block_pattern_category( 'spelhubben-weather', [ 'label' => __( 'Spelhubben Weather', 'spelhubben-weather' ) ] );
+			register_block_pattern_category( 'spelhubben-weather', [ 'label' => __( 'Lumiri Weather', 'spelhubben-weather' ) ] );
 		}
 
 		$block_name = 'spelhubben-weather/spelhubben-weather';

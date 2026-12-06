@@ -23,7 +23,7 @@ function sv_vader_review_notice() {
 	?>
 	<div class="notice notice-info svv-review-notice">
 		<p><strong><?php esc_html_e('Share your experience', 'spelhubben-weather'); ?></strong></p>
-		<p><?php esc_html_e('Have you tried Spelhubben Weather? We would appreciate an honest rating or review on WordPress.org. Your feedback helps us improve the plugin.', 'spelhubben-weather'); ?></p>
+		<p><?php esc_html_e('Have you tried Lumiri Weather? We would appreciate an honest rating or review on WordPress.org. Your feedback helps us improve the plugin.', 'spelhubben-weather'); ?></p>
 		<form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>">
 			<input type="hidden" name="action" value="svv_dismiss_review_notice">
 			<?php wp_nonce_field('svv_review_dismiss'); ?>

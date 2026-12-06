@@ -290,7 +290,7 @@ if (!function_exists('sv_vader_get_alerts')) {
 			if ($wind > $th_wind_storm) {
 				$alerts[] = [
 					'level' => 'danger',
-					'title' => __('Storm Warning', 'spelhubben-weather'),
+					'title' => __('Wind above storm threshold', 'spelhubben-weather'),
 					'msg'   => __('Storm force winds detected! Stay indoors if possible and secure loose objects.', 'spelhubben-weather'),
 					'icon'  => 'wind'
 				];

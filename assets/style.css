@@ -46,10 +46,10 @@
   }
 }
 
-/* WordPress Dark Mode (6.2+) & Theme support */
+/* WordPress Dark Mode (6.2+) & Theme support. The "Modern" admin colour scheme is
+   light, so it does not switch the card (block previews in the editor). */
 [data-wp-theme-style="dark"] .sv-vader,
-.is-dark-theme .sv-vader,
-body.admin-color-modern .sv-vader {
+.is-dark-theme .sv-vader {
   --svv-bg: #1e1e1e;
   --svv-text: #f0f0f0;
   --svv-border: #333333;
@@ -337,8 +337,7 @@ body.admin-color-modern .sv-vader {
 .svv-theme-dark.sv-vader.svv-style-neutral,
 .sv-vader.svv-style-neutral[data-svv-theme="dark"],
 [data-wp-theme-style="dark"] .sv-vader.svv-style-neutral,
-.is-dark-theme .sv-vader.svv-style-neutral,
-body.admin-color-modern .sv-vader.svv-style-neutral{
+.is-dark-theme .sv-vader.svv-style-neutral{
   --svv-accent:#cbd5e1;
   --svv-badge-bg:#1f2937;
   --svv-badge-border:#475569;
@@ -346,8 +345,7 @@ body.admin-color-modern .sv-vader.svv-style-neutral{
 .svv-theme-dark.sv-vader.svv-style-spelhubben,
 .sv-vader.svv-style-spelhubben[data-svv-theme="dark"],
 [data-wp-theme-style="dark"] .sv-vader.svv-style-spelhubben,
-.is-dark-theme .sv-vader.svv-style-spelhubben,
-body.admin-color-modern .sv-vader.svv-style-spelhubben{
+.is-dark-theme .sv-vader.svv-style-spelhubben{
   --svv-accent:#c4b5fd;
   --svv-badge-bg:#2e1065;
   --svv-badge-border:#5b21b6;
@@ -429,3 +427,10 @@ body.admin-color-modern .sv-vader.svv-style-spelhubben{
 .sv-vader.svv-style-spelhubben{--svv-radius:16px;border-top:3px solid var(--svv-accent)}
 .sv-vader.svv-style-spelhubben .svv-ort{color:var(--svv-accent)}
 .sv-vader .svv-hourly-title{margin-top:16px}
+
+/* Keep the hourly track within its card, including in narrow grid and flex columns. */
+.sv-vader .svv-hourly-panel{min-width:0;container-type:inline-size}
+.sv-vader .svv-hourly-hint{display:none;margin:0 0 6px;font-size:.8rem;color:var(--svv-muted)}
+@container (width < 370px) {
+  .sv-vader:not(.svv-preset-mini) .svv-hourly-panel:has(.svv-hour:nth-child(3)) .svv-hourly-hint{display:block}
+}

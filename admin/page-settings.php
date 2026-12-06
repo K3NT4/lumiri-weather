@@ -18,8 +18,11 @@ if ( ! function_exists( 'sv_vader_render_settings_page' ) ) {
 			if ( $status === 'ok' ) {
 				echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'Settings imported.', 'spelhubben-weather' ) . '</p></div>';
 			} elseif ( $status === 'fail' ) {
-				$msg_raw = isset( $_GET['svv_import_msg'] ) ? rawurldecode( wp_unslash( $_GET['svv_import_msg'] ) ) : '';
-				$msg = $msg_raw !== '' ? sanitize_text_field( $msg_raw ) : __( 'Import failed.', 'spelhubben-weather' );
+				// Only known error codes map to a message; any other value (or
+				// the free-text parameter used before 2.3.0) shows the generic text.
+				$code     = isset( $_GET['svv_import_error'] ) ? sanitize_key( wp_unslash( $_GET['svv_import_error'] ) ) : '';
+				$messages = sv_vader_import_error_messages();
+				$msg      = isset( $messages[ $code ] ) ? $messages[ $code ] : __( 'Import failed.', 'spelhubben-weather' );
 				echo '<div class="notice notice-error is-dismissible"><p>' . esc_html( $msg ) . '</p></div>';
 			}
 
@@ -34,17 +37,24 @@ if ( ! function_exists( 'sv_vader_render_settings_page' ) ) {
 		// phpcs:enable WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
 		?>
 		<div class="wrap svv-admin-wrap">
-			<h1 class="svv-page-title"><?php esc_html_e( 'Spelhubben Weather – Settings', 'spelhubben-weather' ); ?></h1>
+			<?php sv_vader_render_admin_header( __( 'Lumiri Weather – Settings', 'spelhubben-weather' ) ); ?>
 			<p class="svv-subheader"><?php esc_html_e( 'Tune defaults, providers and formatting. Shortcodes now live on their own page.', 'spelhubben-weather' ); ?></p>
 
 			<div class="svv-toolbar">
 				<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" style="margin:0; display:inline-block;">
 					<input type="hidden" name="action" value="svv_export_settings" />
 					<?php wp_nonce_field( 'svv_export_settings_action', 'svv_export_settings_nonce' ); ?>
-					<button class="button button-secondary" name="svv_export_settings" value="1">
+					<button class="button button-secondary" name="svv_export_settings" value="1" aria-describedby="svv-export-sensitive-help">
 						<span class="dashicons dashicons-download" style="vertical-align:middle"></span>
 						<?php esc_html_e( 'Export Settings', 'spelhubben-weather' ); ?>
 					</button>
+					<label class="svv-export-sensitive">
+						<input type="checkbox" name="svv_export_include_sensitive" value="1" autocomplete="off" />
+						<?php esc_html_e( 'Include API keys, tokens and contact details', 'spelhubben-weather' ); ?>
+					</label>
+					<span id="svv-export-sensitive-help" class="svv-export-sensitive-help">
+						<?php esc_html_e( 'Only for moving settings to a site you control. Anyone who gets the file can use your API keys. Importing keeps the API keys already saved on a site when the file does not contain them.', 'spelhubben-weather' ); ?>
+					</span>
 				</form>
                 
 				<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" enctype="multipart/form-data" class="svv-import-form" style="margin:0 0 0 8px; display:inline-flex; gap:8px; align-items:center;">
@@ -153,7 +163,7 @@ if ( ! function_exists( 'sv_vader_render_settings_page' ) ) {
 						(function(){
 							const svvTips = <?php echo wp_json_encode( array(
 								__( 'Use the Shortcodes page to quickly copy examples and see supported attributes.', 'spelhubben-weather' ),
-								__( 'Change icon style in Settings → Spelhubben Weather → Icon style to try different themes.', 'spelhubben-weather' ),
+								__( 'Change icon style in Settings → Lumiri Weather → Icon style to try different themes.', 'spelhubben-weather' ),
 								__( 'Enable the smart map to use OpenLayers first, Leaflet legacy when selected, or a static fallback if scripts are blocked.', 'spelhubben-weather' ),
 								__( 'Shortcodes support a `layout` attribute to switch between compact and detailed views.', 'spelhubben-weather' )
 							) ); ?>;
@@ -176,14 +186,14 @@ if ( ! function_exists( 'sv_vader_render_settings_page' ) ) {
 
 			<div class="svv-card">
 				<h2 class="svv-card-title"><?php esc_html_e('Share your experience', 'spelhubben-weather'); ?></h2>
-				<p><?php esc_html_e('Have you tried Spelhubben Weather? We would appreciate an honest rating or review on WordPress.org. Your feedback helps us improve the plugin.', 'spelhubben-weather'); ?></p>
+				<p><?php esc_html_e('Have you tried Lumiri Weather? We would appreciate an honest rating or review on WordPress.org. Your feedback helps us improve the plugin.', 'spelhubben-weather'); ?></p>
 				<a class="button button-secondary" href="https://wordpress.org/plugins/spelhubben-weather/#reviews" target="_blank" rel="noopener noreferrer"><?php esc_html_e('Leave a review', 'spelhubben-weather'); ?></a>
 			</div>
 
-			<!-- More plugins by Spelhubben - lazy loaded -->
+			<!-- More plugins by Lumiri - lazy loaded -->
 			<div id="svv-plugin-showcase" style="margin-top: 30px; margin-bottom: 20px;">
 				<p style="color: #666; font-style: italic;">
-					<?php esc_html_e( 'Loading other Spelhubben plugins…', 'spelhubben-weather' ); ?>
+					<?php esc_html_e( 'Loading more plugins by Lumiri…', 'spelhubben-weather' ); ?>
 				</p>
 			</div>
 			<script>
