@@ -4,7 +4,7 @@ This archive preserves the GitHub changelog and the fuller WordPress.org entries
 
 ## GitHub changelog
 
-### 2.3.0 (unreleased)
+### 2.3.0 (Released)
 - **Changed:** Spelhubben Weather is now **Lumiri Weather** (*Multiple sources. One weather experience.*). Admin menu, page titles, block, widget, pattern category and WPBakery element use the new name. New icons and banners; branded admin header with a "Formerly Spelhubben Weather" note during the transition (filter `sv_vader_show_former_name` to hide it).
 - **Kept:** WordPress.org slug `spelhubben-weather`, plugin folder and main file, text domain, `sv_vader_options` and all other options, `[spelhubben_weather]`, block `spelhubben-weather/spelhubben-weather`, block patterns, widget, the `spelhubben` style preset key and CSS class, hooks, AJAX actions, admin page slugs and transient keys. No migration runs.
 - **Added:** `[lumiri_weather]` as the primary shortcode; `style_preset="lumiri"` alias for the brand style; block keywords `lumiri` and `spelhubben`.
