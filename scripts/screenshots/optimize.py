@@ -17,9 +17,18 @@ HERE = pathlib.Path(__file__).resolve().parent
 OUT = HERE / 'output'
 ASSETS = HERE.parent.parent / '.wordpress-org'
 
-files = sorted(OUT.glob('screenshot-*.png'), key=lambda p: int(p.stem.split('-')[1]))
+files = sorted(OUT.glob('screenshot-[0-9]*.png'), key=lambda p: int(p.stem.split('-')[1]))
 if not files:
     sys.exit('No screenshots in ' + str(OUT))
+
+install = '--install' in sys.argv
+if install:
+    expected = {f'screenshot-{number}.png' for number in range(1, 14)}
+    if {f.name for f in files} != expected:
+        sys.exit('Installing requires all 13 screenshots in ' + str(OUT))
+    log = OUT / 'console.txt'
+    if not log.is_file() or log.read_text().strip():
+        sys.exit('Installing requires a clean capture log in ' + str(OUT))
 
 total_before = total_after = 0
 for f in files:
@@ -40,9 +49,7 @@ for f in files:
     print(f'{f.name}: {im.size[0]}x{im.size[1]}  {before // 1024} KB -> {after // 1024} KB')
 print(f'Total: {total_before // 1024} KB -> {total_after // 1024} KB')
 
-if '--install' in sys.argv:
-    for old in ASSETS.glob('screenshot-*.*'):
-        old.unlink()
+if install:
     for f in files:
         shutil.copy2(f, ASSETS / f.name)
     print(f'Copied {len(files)} screenshots to {ASSETS}')

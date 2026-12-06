@@ -36,10 +36,7 @@ class SV_Vader_Plugin {
      * Register the main shortcode.
      */
     public function register_shortcodes() {
-        // Only the new shortcode alias (legacy sv_vader removed in v1.8.0).
-        // [spelhubben_weather] stays the canonical tag: it is stored in site
-        // content and must never be removed. [lumiri_weather] (2.3.0+) is an
-        // equivalent alias for the new product name.
+        // Both the primary tag and the former name use the same renderer.
         foreach (sv_vader_shortcode_tags() as $tag) {
             add_shortcode($tag, [$this, 'render_shortcode_alias']);
         }

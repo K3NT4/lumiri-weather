@@ -459,7 +459,7 @@ msgid "Lumiri Weather – Alerts"
 msgstr ""
 
 #: admin/page-alerts.php:39
-msgid "Extreme weather warnings and smart recommendations."
+msgid "Lumiri Weather generates alerts from weather data and the thresholds below. Check your local weather authority for official warnings."
 msgstr ""
 
 #. translators: %s: place name, e.g. "Stockholm"
@@ -469,7 +469,7 @@ msgid "Current Alerts for %s"
 msgstr ""
 
 #: admin/page-alerts.php:55
-msgid "No extreme weather detected right now. Everything looks normal!"
+msgid "No threshold alerts for this location."
 msgstr ""
 
 #: admin/page-alerts.php:77
@@ -477,7 +477,7 @@ msgid "How it works"
 msgstr ""
 
 #: admin/page-alerts.php:79
-msgid "The system monitors temperature, wind speed, and precipitation. If any value exceeds safety thresholds, an alert is triggered with a helpful recommendation."
+msgid "An alert appears when temperature, wind speed, or precipitation crosses a configured threshold."
 msgstr ""
 
 #: admin/page-alerts.php:81
@@ -591,7 +591,7 @@ msgstr ""
 
 #: admin/page-alerts.php:158
 #: includes/format.php:293
-msgid "Storm Warning"
+msgid "Wind above storm threshold"
 msgstr ""
 
 #: admin/page-alerts.php:159
@@ -2122,7 +2122,7 @@ msgid "Block: edit a page, click Add block and search for \"Lumiri Weather\"."
 msgstr ""
 
 #: admin/page-setup.php
-msgid "Shortcode: paste <code>[spelhubben_weather place=\"Stockholm\"]</code> in a page, post or text widget."
+msgid "Shortcode: paste <code>[lumiri_weather place=\"Stockholm\"]</code> in a page, post or text widget."
 msgstr ""
 
 #: admin/page-setup.php
@@ -2329,4 +2329,12 @@ msgstr ""
 
 #: admin/page-settings.php
 msgid "Only for moving settings to a site you control. Anyone who gets the file can use your API keys. Importing keeps the API keys already saved on a site when the file does not contain them."
+msgstr ""
+
+#: includes/class-renderer.php:222
+msgid "Lumiri Weather threshold alert"
+msgstr ""
+
+#: includes/class-renderer.php
+msgid "Swipe or scroll for more hours"
 msgstr ""

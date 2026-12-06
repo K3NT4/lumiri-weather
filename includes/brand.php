@@ -18,9 +18,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 if ( ! function_exists( 'sv_vader_shortcode_tags' ) ) {
 	/**
-	 * Registered shortcode tags. The first one is canonical and is what the
-	 * admin builder generates; never remove it (it is stored in site content).
-	 * [lumiri_weather] is an equivalent alias added in 2.3.0.
+	 * Registered shortcode tags. The admin builder generates [lumiri_weather].
+	 * The former [spelhubben_weather] tag is also used in saved content.
 	 *
 	 * @return string[]
 	 */

@@ -8,14 +8,14 @@ Upload the plugin ZIP through Plugins → Add New → Upload Plugin, activate it
 
 ## Block, shortcode or widget?
 
-Add the Lumiri Weather block, insert `[spelhubben_weather]` (or `[lumiri_weather]`) in a shortcode block, or add the classic widget under Appearance → Widgets. Per-instance controls override global defaults. On the admin Shortcodes page, use Quick Builder and live preview, then copy the generated shortcode.
+Add the Lumiri Weather block, insert `[lumiri_weather]` in a shortcode block, or add the classic widget under Appearance → Widgets. Per-instance controls override global defaults. On the admin Shortcodes page, use Quick Builder and live preview, then copy the generated shortcode. The former name, `[spelhubben_weather]`, still works in saved content.
 
 ```text
-[spelhubben_weather place="Stockholm" layout="compact" map="1"]
-[spelhubben_weather lat="59.3293" lon="18.0686" hourly="1" hours="24"]
-[spelhubben_weather forecast="daily" days="5" extras="moon,moon_daily"]
-[spelhubben_weather astro="1" insights="1" style_preset="neutral"]
-[spelhubben_weather preset="hero" style_preset="spelhubben"]
+[lumiri_weather place="Stockholm" layout="compact" map="1"]
+[lumiri_weather lat="59.3293" lon="18.0686" hourly="1" hours="24"]
+[lumiri_weather forecast="daily" days="5" extras="moon,moon_daily"]
+[lumiri_weather astro="1" insights="1" style_preset="neutral"]
+[lumiri_weather preset="hero" style_preset="lumiri"]
 ```
 
 Coordinates take precedence over `place`. Use a precise city/country if geocoding finds the wrong location.
@@ -71,3 +71,7 @@ English (`en_US`) is the source language. Swedish (`sv_SE`) and Norwegian Bokmå
 Support and bug reports: https://github.com/K3NT4/lumiri-weather/issues. Reviews are voluntary: https://wordpress.org/plugins/spelhubben-weather/#reviews. A discreet settings link and a reminder 14 days after the first administrator visit after installation (or upgrading from a version without the reminder) appear only on the plugin’s own admin pages. Choose “No thanks” to permanently dismiss the reminder for the whole site, including after updates; the optional settings link remains. There is no frontend popup, tracking or background request for reviews; reviewing or dismissing has no effect on plugin functionality.
 
 On multisite, each site has its own reminder clock and dismissal.
+
+## Where do weather alerts come from?
+
+Lumiri Weather generates alerts when weather data crosses your configured thresholds. Check your local weather authority for official warnings.

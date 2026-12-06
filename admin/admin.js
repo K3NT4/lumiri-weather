@@ -338,7 +338,7 @@
       var moonDaily = document.querySelector('.svv-b-moon-daily') && document.querySelector('.svv-b-moon-daily').checked ? true : false;
       var provs = Array.from(document.querySelectorAll('.svv-b-prov:checked')).map(function(i){ return i.value; }).join(',');
       
-      var sc = '[spelhubben_weather';
+      var sc = '[lumiri_weather';
       if (show && show !== 'temp,wind,wind_dir,icon') sc += ' show="' + show + '"';
       if (layout !== 'card') sc += ' layout="' + layout + '"';
       if (theme && theme !== 'auto') sc += ' theme="' + theme + '"';

@@ -140,7 +140,7 @@ Each step is one commit (or a few small ones). Tests run after every step.
 - Style preset: label "Lumiri", key `spelhubben` kept.
 
 ### Step 3 – Backward-compatible aliases (new, optional)
-- Shortcode `[lumiri_weather]` as an alias of `[spelhubben_weather]` (same handler, also added to asset detection and the admin preview whitelist).
+- Primary shortcode `[lumiri_weather]` in examples and Quick Builder. The former name, `[spelhubben_weather]`, still renders saved content. Both names use the same handler, asset detection and admin preview support.
 - Style preset alias `lumiri` → normalized to `spelhubben` (stored values stay identical; CSS class unchanged).
 - Not proposed: new block name (would duplicate the block in the inserter and fork saved content), `lumiri_*` hook aliases (the hooks are already brand-neutral `sv_vader_*`), option migration (no option contains the brand).
 

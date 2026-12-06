@@ -33,7 +33,7 @@ This plugin displays current weather and an optional forecast. It can aggregate 
 **PHP compatibility:** Supports PHP 7.4 through PHP 8.6. The code passes PHP lint and the plugin's test suites on PHP 8.6 with all deprecation notices enabled, and it uses no deprecated or removed PHP features. Running the latest patched PHP release is recommended.
 
 **Features**
-- **Shortcode** `[spelhubben_weather]` (or the equivalent `[lumiri_weather]`), **Gutenberg block**, and **classic widget**
+- **Shortcode** `[lumiri_weather]`, **Gutenberg block**, and **classic widget**
 - **7 Weather Providers:** Open-Meteo, SMHI, Yr (MET Norway), MET Norway Nowcast, FMI, OpenWeatherMap, WeatherAPI.com — enable any combination
 - **Icon Themes:** Classic, Modern Flat, Modern Gradient, Modern 2026, Modern 3D (selectable in admin settings)
 - **Multiple Layouts:** `inline`, `compact`, `card`, `detailed`
@@ -54,13 +54,15 @@ This plugin displays current weather and an optional forecast. It can aggregate 
 = 2.3.0 =
 - Changed: Spelhubben Weather is now called Lumiri Weather. Multiple sources. One weather experience. The admin menu, page titles, block, widget, pattern category and WPBakery element use the new name, with new icons and banners. The admin pages show "Formerly Spelhubben Weather" during a transition period.
 - Kept: The WordPress.org listing, plugin folder, text domain, settings, the `[spelhubben_weather]` shortcode, the block, the widget, block patterns, the `spelhubben` style preset and all hooks are unchanged. No settings are migrated and no content needs to be edited.
-- Added: `[lumiri_weather]` shortcode, equivalent to `[spelhubben_weather]`. `style_preset="lumiri"` selects the brand style (stored as `spelhubben`). The block can be found by searching for "Lumiri" or "Spelhubben".
+- Added: `[lumiri_weather]`, the primary shortcode. The former name `[spelhubben_weather]` remains supported. `style_preset="lumiri"` selects the brand style (stored as `spelhubben`). The block can be found by searching for "Lumiri" or "Spelhubben".
 - Changed: Weather providers and the WordPress.org plugin list receive one identifying User-Agent, `Lumiri-Weather/<version>`. The plugin list request no longer includes the site address.
 - Security: Exported settings files no longer contain API keys, the custom tide endpoint or the MET Norway contact unless you tick "Include API keys, tokens and contact details" for that export. Importing a file keeps the API keys already saved on the site when the file does not contain them, and never imports the internal cache version. Files exported by earlier versions still import. If you have shared an exported settings file, consider renewing the API keys it contained.
 - Security: Import error notices only show fixed messages.
 - Fixed: The Norwegian translation of the icon style hint was in Swedish.
 - Fixed: The shortcode preview no longer accepts the `[sv_vader]` tag that was removed in 1.8.0.
 - Fixed: NOAA tide predictions (experimental) work again. NOAA now requires a tidal datum; the plugin requests MLLW.
+- Fixed: MET Norway Nowcast selects the nearest usable sample when closer radar-only steps contain no supported current conditions.
+- Improved: Narrow hourly forecasts show a swipe and scroll hint.
 - Fixed: In the block editor the weather card was shown in dark colours with the light "Modern" admin colour scheme, the default in WordPress 7.
 - Fixed: "Recent updates" on the Performance page showed the wrong age on sites whose timezone is not UTC.
 - Improved: Admin pages: notices appear below the page header, icons in buttons are aligned, settings fields fit their content, better text contrast, the shortcode live preview fits its content, and alert thresholds show wind units as m/s, km/h or kn.
@@ -203,16 +205,16 @@ After activation the settings page shows a "Getting started & requirements" chec
 - Optional: override defaults in the block sidebar (place/lat,lon, layout, map, forecast).
 
 = Shortcode =
-- Insert `[spelhubben_weather]` anywhere shortcodes are supported.
+- Insert `[lumiri_weather]` anywhere shortcodes are supported.
 - Examples:
-  - Basic: `[spelhubben_weather]`
-  - Compact with map & animation: `[spelhubben_weather place="Gothenburg" layout="compact" map="1" animate="1"]`
-  - Inline no map: `[spelhubben_weather lat="57.7089" lon="11.9746" layout="inline" map="0" show="temp,icon"]`
-  - Detailed + daily forecast (5 days) + provider mix: `[spelhubben_weather place="Umeå" layout="detailed" forecast="daily" days="5" providers="smhi,yr,openmeteo,fmi"]`
-  - With wind direction: `[spelhubben_weather place="Stockholm" show="temp,wind,wind_dir,icon" layout="compact" animate="1"]`
-  - Compact hourly forecast: `[spelhubben_weather hourly="1" hours="24" layout="compact"]`
-  - OpenLayers map engine: `[spelhubben_weather map="1" map_engine="openlayers"]`
-  - Dashboard preset: `[spelhubben_weather preset="dashboard" hourly="1" map="1"]`
+  - Basic: `[lumiri_weather]`
+  - Compact with map & animation: `[lumiri_weather place="Gothenburg" layout="compact" map="1" animate="1"]`
+  - Inline no map: `[lumiri_weather lat="57.7089" lon="11.9746" layout="inline" map="0" show="temp,icon"]`
+  - Detailed + daily forecast (5 days) + provider mix: `[lumiri_weather place="Umeå" layout="detailed" forecast="daily" days="5" providers="smhi,yr,openmeteo,fmi"]`
+  - With wind direction: `[lumiri_weather place="Stockholm" show="temp,wind,wind_dir,icon" layout="compact" animate="1"]`
+  - Compact hourly forecast: `[lumiri_weather hourly="1" hours="24" layout="compact"]`
+  - OpenLayers map engine: `[lumiri_weather map="1" map_engine="openlayers"]`
+  - Dashboard preset: `[lumiri_weather preset="dashboard" hourly="1" map="1"]`
 
 = Classic Widget =
 - Go to **Appearance → Widgets** → add **Lumiri Weather**.
@@ -221,10 +223,10 @@ After activation the settings page shows a "Getting started & requirements" chec
 == Frequently Asked Questions ==
 
 = Why is the plugin now called Lumiri Weather? =
-Spelhubben Weather was renamed to Lumiri Weather in version 2.3.0. It is the same plugin with the same WordPress.org page, and updates arrive as before. Your settings, shortcodes, blocks, widgets and translations are kept. Existing `[spelhubben_weather]` shortcodes keep working; `[lumiri_weather]` is an equivalent alternative. The style preset `spelhubben` is now labelled “Lumiri”, and `style_preset="lumiri"` selects the same style.
+Spelhubben Weather was renamed to Lumiri Weather in version 2.3.0. It is the same plugin with the same WordPress.org page, and updates arrive as before. Your settings, shortcodes, blocks, widgets and translations are kept. `[lumiri_weather]` is the primary shortcode. The former name, `[spelhubben_weather]`, still renders existing content without any edits. The style preset `spelhubben` is now labelled “Lumiri”, and `style_preset="lumiri"` selects the same style.
 
 = What is new in 2.2? =
-Use `[spelhubben_weather astro="1" insights="1" style_preset="neutral"]`. Block/widget controls and the copyable admin preview expose these options. Layout presets (`preset`) remain mini, hero, sidebar, dashboard and forecast-strip. Independent style presets are light, dark, neutral, spelhubben (shown as “Lumiri”; `style_preset="lumiri"` also works) and compact. Explicit light/dark theme overrides conflicting style; empty/invalid style preserves the default. Inline omits optional panels. Patterns include weather-card, forecast-row, weather-map and astro-panel alongside existing patterns.
+Use `[lumiri_weather astro="1" insights="1" style_preset="neutral"]`. Block/widget controls and the copyable admin preview expose these options. Layout presets (`preset`) remain mini, hero, sidebar, dashboard and forecast-strip. Independent style presets are light, dark, neutral, spelhubben (shown as “Lumiri”; `style_preset="lumiri"` also works) and compact. Explicit light/dark theme overrides conflicting style; empty/invalid style preserves the default. Inline omits optional panels. Patterns include weather-card, forecast-row, weather-map and astro-panel alongside existing patterns.
 
 = What timezone and accuracy does astronomy use? =
 The sun/moon panel uses the WordPress site timezone, explicitly shown in the panel, rather than automatically selecting the location’s timezone. Sunrise, sunset and day length belong to the same solar cycle; event dates clarify adjacent-day events. Polar day/night are handled explicitly. Moon phases and the next main phase use an approximation, not precision astronomical predictions. Existing `extras="moon"` and `extras="moon_daily"` remain supported; `phase` and `illumination` are not `show` fields.
@@ -256,7 +258,7 @@ If `lat` and `lon` are provided they take precedence. Otherwise the plugin geoco
 If you're testing experimental tide support:
 
 - **Enabling:** Turn on `Tides` in Lumiri Weather → Settings and select a provider (WorldTides, NOAA or Custom endpoint). WorldTides typically requires an API key.
-- **Shortcode:** Use `extras="tides"` or `tides="1"` to show tide events, e.g. `[spelhubben_weather place="Gothenburg" extras="tides"]`.
+- **Shortcode:** Use `extras="tides"` or `tides="1"` to show tide events, e.g. `[lumiri_weather place="Gothenburg" extras="tides"]`.
 - **Providers:** WorldTides (global, commercial), NOAA Tides & Currents (US only), or supply a custom endpoint that returns JSON with `events`/`extremes`/`data` arrays (items should include `time`, and optionally `type` and `height`).
 - **Troubleshooting:** Use `tests/tide_test.php` to validate provider responses and caching. Ensure provider settings and API key are correct; tide results are cached according to the configured TTL.
 
@@ -267,7 +269,7 @@ Use `show="temp,wind,icon"` (comma separated). Defaults are set in settings. Add
 Choose `layout="inline|compact|card|detailed"`. “Detailed” supports the multi-day forecast row.
 = Can I see individual provider data (for comparison)? =
 Yes! Use `comparison="1"` to show all enabled providers' data side-by-side. Useful for debugging or comparing which providers are available in your location.
-Example: `[spelhubben_weather place="Stockholm" comparison="1" providers="openmeteo,smhi,yr,fmi,openweathermap,weatherapi"]`
+Example: `[lumiri_weather place="Stockholm" comparison="1" providers="openmeteo,smhi,yr,fmi,openweathermap,weatherapi"]`
 
 = What icon themes are available? =
 The plugin offers multiple themes: **Classic** (traditional), **Modern Flat** (clean, minimalist), **Modern Gradient** (contemporary with subtle gradients), **Modern 2026** (duotone/stroke modern style), and **Modern 3D** (subtle gradients + drop-shadows). Choose in **Settings → Spelhubben Weather → Icon style**. All themes include icons for sun, partly-cloudy (including alternate), cloud, fog, rain, sleet, snow, storm/thunder, and hail where applicable.
@@ -285,7 +287,7 @@ Set `hourly="1"` and optionally `hours="3–24"`. Example: `hourly="1" hours="24
 Set `forecast="daily"` and `days="3–10"`. Example: `forecast="daily" days="5"`.
 
 = How do I use moon phase? =
-Use `extras="moon"` to show moon phase in the weather meta area. Use `extras="moon_daily"` together with `forecast="daily"` to show moon information in the daily forecast. Example: `[spelhubben_weather extras="moon"]`.
+Use `extras="moon"` to show moon phase in the weather meta area. Use `extras="moon_daily"` together with `forecast="daily"` to show moon information in the daily forecast. Example: `[lumiri_weather extras="moon"]`.
 
 = Can I mix providers and get a consensus? =
 Yes. Set `providers="smhi,yr,openmeteo,fmi"` (order doesn’t matter). The plugin calculates a simple consensus across available providers for the displayed fields.
@@ -378,18 +380,19 @@ languages/
 
 == Screenshots ==
 
-1. Detailed weather card: current conditions, sun and moon, forecast insights, hourly and daily forecast, combined from SMHI, Yr, Open-Meteo, MET Norway Nowcast and FMI.
-2. Interactive weather map with current weather and a five-day forecast.
-3. Weather in a sidebar: the block next to the content with the Sidebar preset and the Compact layout. Classic themes can use the widget.
-4. Automatic weather alert for freezing temperatures.
-5. Provider comparison: five weather sources side by side.
-6. Responsive card on a phone with map and sun and moon times.
-7. The Lumiri Weather block in the block editor with its settings.
-8. Shortcode builder with live preview.
-9. Settings: setup checklist, defaults and settings import and export.
-10. Weather providers, API keys and the contact details MET Norway asks for.
-11. Alert thresholds and example messages.
-12. Performance: cache hit rate, API calls, active providers and map diagnostics.
+1. Stockholm in the light Lumiri preset, with current conditions, sun and moon, forecast insights, and hourly and daily forecasts.
+2. Interactive map of Gothenburg with OpenStreetMap attribution and a five-day forecast.
+3. Inline and compact cards in the article, with Sidebar and Compact blocks alongside.
+4. Plugin threshold alert for Kiruna based on live conditions.
+5. Five weather providers compared side by side for Haparanda.
+6. Oslo on a phone, with a horizontally scrollable hourly forecast and a three-day forecast.
+7. Selected Lumiri Weather block in the WordPress editor alongside its settings.
+8. The Quick Builder generates `[lumiri_weather]` with the `style_preset="lumiri"` option and shows a live weather preview.
+9. Getting Started checklist and settings import and export controls.
+10. Provider switches, empty API key fields and the MET Norway contact field.
+11. Plugin alert thresholds and sample messages.
+12. Cache hit rate, API calls, recent updates, active providers and map engine status.
+13. Bergen in the dark Lumiri preset with hourly and daily forecasts.
 
 == Older Changelog ==
 

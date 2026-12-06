@@ -427,3 +427,10 @@
 .sv-vader.svv-style-spelhubben{--svv-radius:16px;border-top:3px solid var(--svv-accent)}
 .sv-vader.svv-style-spelhubben .svv-ort{color:var(--svv-accent)}
 .sv-vader .svv-hourly-title{margin-top:16px}
+
+/* Keep the hourly track within its card, including in narrow grid and flex columns. */
+.sv-vader .svv-hourly-panel{min-width:0;container-type:inline-size}
+.sv-vader .svv-hourly-hint{display:none;margin:0 0 6px;font-size:.8rem;color:var(--svv-muted)}
+@container (width < 370px) {
+  .sv-vader:not(.svv-preset-mini) .svv-hourly-panel:has(.svv-hour:nth-child(3)) .svv-hourly-hint{display:block}
+}

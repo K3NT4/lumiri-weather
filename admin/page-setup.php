@@ -135,7 +135,7 @@ if ( ! function_exists( 'sv_vader_render_setup_card' ) ) {
 			<h3 style="margin:16px 0 6px;"><?php esc_html_e( 'Show the weather on your site', 'spelhubben-weather' ); ?></h3>
 			<ol style="margin:0 0 12px 18px;">
 				<li><?php esc_html_e( 'Block: edit a page, click Add block and search for "Lumiri Weather".', 'spelhubben-weather' ); ?></li>
-				<li><?php echo wp_kses( __( 'Shortcode: paste <code>[spelhubben_weather place="Stockholm"]</code> in a page, post or text widget.', 'spelhubben-weather' ), [ 'code' => [] ] ); ?></li>
+				<li><?php echo wp_kses( __( 'Shortcode: paste <code>[lumiri_weather place="Stockholm"]</code> in a page, post or text widget.', 'spelhubben-weather' ), [ 'code' => [] ] ); ?></li>
 				<li><?php esc_html_e( 'Widget: go to Appearance → Widgets and add "Lumiri Weather" to a sidebar.', 'spelhubben-weather' ); ?></li>
 			</ol>
 			<p class="description">

@@ -426,8 +426,8 @@ msgid "Lumiri Weather – Alerts"
 msgstr "Lumiri Weather – Varsler"
 
 #: admin/page-alerts.php:39
-msgid "Extreme weather warnings and smart recommendations."
-msgstr "Ekstreme værvarsler og smarte anbefalinger."
+msgid "Lumiri Weather generates alerts from weather data and the thresholds below. Check your local weather authority for official warnings."
+msgstr "Lumiri Weather lager varsler basert på værdata og tersklene nedenfor. Se din lokale værmyndighet for offisielle varsler."
 
 #. translators: %s: place name, e.g. "Stockholm"
 #: admin/page-alerts.php:48
@@ -436,16 +436,16 @@ msgid "Current Alerts for %s"
 msgstr "Gjeldende varsler for %s"
 
 #: admin/page-alerts.php:55
-msgid "No extreme weather detected right now. Everything looks normal!"
-msgstr "Ingen ekstremvær registrert akkurat nå. Alt ser normalt ut!"
+msgid "No threshold alerts for this location."
+msgstr "Ingen terskelbaserte varsler for dette stedet."
 
 #: admin/page-alerts.php:77
 msgid "How it works"
 msgstr "Hvordan det fungerer"
 
 #: admin/page-alerts.php:79
-msgid "The system monitors temperature, wind speed, and precipitation. If any value exceeds safety thresholds, an alert is triggered with a helpful recommendation."
-msgstr "Systemet overvåker temperatur, vindhastighet og nedbør. Hvis noen verdier overstiger sikkerhetsgrensene, utløses et varsel med en nyttig anbefaling."
+msgid "An alert appears when temperature, wind speed, or precipitation crosses a configured threshold."
+msgstr "Et varsel vises når temperaturen, vindhastigheten eller nedbøren passerer en angitt terskel."
 
 #: admin/page-alerts.php:81
 msgid "Extreme Cold:"
@@ -554,8 +554,8 @@ msgid "Here are some examples of messages that can appear:"
 msgstr "Her er noen eksempler på meldinger som kan vises:"
 
 #: admin/page-alerts.php:158 includes/format.php:293
-msgid "Storm Warning"
-msgstr "Stormvarsel"
+msgid "Wind above storm threshold"
+msgstr "Vind over stormterskelen"
 
 #: admin/page-alerts.php:159 includes/format.php:294
 msgid "Storm force winds detected! Stay indoors if possible and secure loose objects."
@@ -2253,8 +2253,8 @@ msgid "Set a default place, or always give place or lat/lon in the block, shortc
 msgstr "Angi et standardsted, eller oppgi alltid sted eller lat/lon i blokken, kortkoden eller widgeten."
 
 #: admin/page-setup.php
-msgid "Shortcode: paste <code>[spelhubben_weather place=\"Stockholm\"]</code> in a page, post or text widget."
-msgstr "Kortkode: lim inn <code>[spelhubben_weather place=\"Stockholm\"]</code> på en side, i et innlegg eller i en tekstwidget."
+msgid "Shortcode: paste <code>[lumiri_weather place=\"Stockholm\"]</code> in a page, post or text widget."
+msgstr "Kortkode: lim inn <code>[lumiri_weather place=\"Stockholm\"]</code> på en side, i et innlegg eller i en tekstwidget."
 
 #: admin/page-setup.php
 msgid "Show the weather on your site"
@@ -2291,3 +2291,11 @@ msgstr "Widget: gå til Utseende → Widgeter og legg til «Lumiri Weather» i e
 #: admin/page-setup.php
 msgid "WordPress %s"
 msgstr "WordPress %s"
+
+#: includes/class-renderer.php:222
+msgid "Lumiri Weather threshold alert"
+msgstr "Terskelvarsel fra Lumiri Weather"
+
+#: includes/class-renderer.php
+msgid "Swipe or scroll for more hours"
+msgstr "Sveip eller rull for flere timer"

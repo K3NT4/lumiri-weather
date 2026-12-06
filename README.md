@@ -9,7 +9,7 @@
 
 **Multiple sources. One weather experience.**
 
-> **Lumiri Weather, formerly Spelhubben Weather.** The plugin was renamed in 2.3.0 and is part of the Lumiri product family. It is the same plugin: the WordPress.org listing ([spelhubben-weather](https://wordpress.org/plugins/spelhubben-weather/)), plugin folder, text domain, settings, `[spelhubben_weather]` shortcode, block and widget are unchanged, and updates continue as before. See [Docs/rebranding-lumiri-weather.md](Docs/rebranding-lumiri-weather.md) for what changed and what was deliberately kept.
+> **Lumiri Weather, formerly Spelhubben Weather.** Use `[lumiri_weather]` in new content. The former shortcode name, `[spelhubben_weather]`, still works in saved content. The plugin was renamed in 2.3.0 and is part of the Lumiri product family. It is the same plugin: the WordPress.org listing ([spelhubben-weather](https://wordpress.org/plugins/spelhubben-weather/)), plugin folder, text domain, settings, block and widget keep working, and updates continue as before. See [Docs/rebranding-lumiri-weather.md](Docs/rebranding-lumiri-weather.md) for what changed and what was deliberately kept.
 
 WordPress weather plugin displaying current conditions, compact hourly forecasts and optional daily forecast using a simple consensus of **Open-Meteo**, **SMHI**, **Yr (MET Norway)**, **MET Norway Nowcast**, **FMI (Finland)**, **OpenWeatherMap**, and **WeatherAPI.com**. Includes a Gutenberg block, classic widget, shortcode, smart local map handling, responsive layouts, multiple icon themes, and local SVG icons.
 
@@ -40,11 +40,13 @@ Support and bug reports: https://github.com/K3NT4/lumiri-weather/issues. Reviews
 ### 2.3.0 (unreleased)
 - **Changed:** Spelhubben Weather is now **Lumiri Weather** (*Multiple sources. One weather experience.*). Admin menu, page titles, block, widget, pattern category and WPBakery element use the new name. New icons and banners; branded admin header with a "Formerly Spelhubben Weather" note during the transition (filter `sv_vader_show_former_name` to hide it).
 - **Kept:** WordPress.org slug `spelhubben-weather`, plugin folder and main file, text domain, `sv_vader_options` and all other options, `[spelhubben_weather]`, block `spelhubben-weather/spelhubben-weather`, block patterns, widget, the `spelhubben` style preset key and CSS class, hooks, AJAX actions, admin page slugs and transient keys. No migration runs.
-- **Added:** `[lumiri_weather]` shortcode alias; `style_preset="lumiri"` alias for the brand style; block keywords `lumiri` and `spelhubben`.
+- **Added:** `[lumiri_weather]` as the primary shortcode; `style_preset="lumiri"` alias for the brand style; block keywords `lumiri` and `spelhubben`.
 - **Changed:** One User-Agent, `Lumiri-Weather/<version> (+https://wordpress.org/plugins/spelhubben-weather/)`, for every provider and the WordPress.org plugin list (previously four fixed strings; the plugin list also sent the site URL). NOAA requests use `application=lumiri-weather`.
 - **Security:** Settings exports leave out API keys, the custom tide endpoint, the MET Norway contact and `cache_salt` unless the administrator opts in for that export (with a warning). Imports keep saved keys that the file does not contain, never import `cache_salt`, ignore unknown or non-scalar values and reject files without settings; older exports still import, and an explicitly empty value still clears a key. Import notices use fixed messages instead of text from the URL. New filter `sv_vader_sensitive_option_keys`. If you have shared an exported settings file, consider renewing the API keys it contained.
 - **Fixed:** Norwegian icon style hint was in Swedish. The shortcode preview no longer accepts the removed `[sv_vader]` tag.
 - **Fixed:** NOAA tide predictions (experimental) failed with HTTP 400 because NOAA now requires a datum; requests use `datum=MLLW`. New network-free `tests/noaa_test.php`.
+- **Fixed:** MET Norway Nowcast selects the nearest usable sample when closer radar-only steps contain no supported current conditions.
+- **Improved:** Narrow hourly forecasts show a swipe and scroll hint.
 - **Fixed:** The block preview in the editor turned dark with the light "Modern" admin colour scheme (default in WordPress 7): `body.admin-color-modern` was treated as dark mode.
 - **Fixed:** Performance page "Recent updates" compared the stored UTC time with local time, so ages were off by the site's UTC offset.
 - **Improved:** Admin polish within WordPress conventions: `.wp-header-end` after the branded header (notices no longer split it), aligned button icons, wider select and unit fields, stacked API key fields, description colour `#646970` (WCAG AA), opaque sticky toolbar, live preview with the admin font and automatic height, wind units shown as m/s, km/h or kn on the Alerts page.
@@ -231,19 +233,19 @@ Interactive map with current weather and a five-day forecast.
 The block in a sidebar column (Sidebar preset and Compact layout); classic themes can use the widget.
 
 ![Weather alert](.wordpress-org/screenshot-4.png)
-Automatic alert for freezing temperatures.
+Automatic threshold alert from live weather data. Official warnings are issued by your local weather authority.
 
 ![Provider comparison](.wordpress-org/screenshot-5.png)
-Five weather sources side by side.
+Five weather sources side by side for Haparanda.
 
 ![Mobile](.wordpress-org/screenshot-6.png)
-Responsive card on a phone.
+Responsive Lumiri card with a scrollable hourly forecast and a three-day forecast on a phone.
 
 ![Block editor](.wordpress-org/screenshot-7.png)
 The block and its settings in the block editor.
 
 ![Shortcode builder](.wordpress-org/screenshot-8.png)
-Shortcode builder with live preview.
+Quick Builder and live preview for `[lumiri_weather style_preset="lumiri"]`.
 
 ![Settings](.wordpress-org/screenshot-9.png)
 Setup checklist, defaults and settings import/export.
@@ -256,6 +258,9 @@ Alert thresholds and example messages.
 
 ![Performance](.wordpress-org/screenshot-12.png)
 Cache statistics, API calls, providers and map diagnostics.
+
+![Dark theme](.wordpress-org/screenshot-13.png)
+Detailed forecast using the Lumiri preset in dark mode.
 
 ## Compliance & Security
 
@@ -326,15 +331,15 @@ An independent administrator-only helper observes visible maps that have not rep
 
 ## Shortcode examples
 ```text
-[spelhubben_weather]
-[spelhubben_weather place="Gothenburg" layout="compact" map="1" animate="1"]
-[spelhubben_weather lat="57.7089" lon="11.9746" place="Gothenburg" layout="inline" map="0" show="temp,icon"]
-[spelhubben_weather place="Umeå" layout="detailed" forecast="daily" days="5" providers="smhi,yr,openmeteo,fmi"]
-[spelhubben_weather place="Stockholm" comparison="1" providers="openmeteo,smhi,yr,fmi,openweathermap,weatherapi"]
-[spelhubben_weather place="Stockholm" show="temp,wind,wind_dir,icon" layout="compact" animate="1"]
-[spelhubben_weather hourly="1" hours="24" layout="compact"]
-[spelhubben_weather map="1" map_engine="openlayers"]
-[spelhubben_weather preset="dashboard" hourly="1" map="1"]
+[lumiri_weather]
+[lumiri_weather place="Gothenburg" layout="compact" map="1" animate="1"]
+[lumiri_weather lat="57.7089" lon="11.9746" place="Gothenburg" layout="inline" map="0" show="temp,icon"]
+[lumiri_weather place="Umeå" layout="detailed" forecast="daily" days="5" providers="smhi,yr,openmeteo,fmi"]
+[lumiri_weather place="Stockholm" comparison="1" providers="openmeteo,smhi,yr,fmi,openweathermap,weatherapi"]
+[lumiri_weather place="Stockholm" show="temp,wind,wind_dir,icon" layout="compact" animate="1"]
+[lumiri_weather hourly="1" hours="24" layout="compact"]
+[lumiri_weather map="1" map_engine="openlayers"]
+[lumiri_weather preset="dashboard" hourly="1" map="1"]
 ```
 
 ## Tide data FAQ
@@ -343,7 +348,7 @@ An independent administrator-only helper observes visible maps that have not rep
 - **A:** Enable `Tides` under Lumiri Weather → Settings, choose a provider (WorldTides, NOAA or Custom) and optionally enter an API key. The Shortcodes page includes an example when tides are enabled.
 
 - **Q:** How do I display tides in a shortcode?
-- **A:** Add `extras="tides"` or `tides="1"` to your shortcode, e.g. `[spelhubben_weather place="Gothenburg" extras="tides"]`.
+- **A:** Add `extras="tides"` or `tides="1"` to your shortcode, e.g. `[lumiri_weather place="Gothenburg" extras="tides"]`.
 
 - **Q:** Which providers are supported?
 - **A:** `WorldTides` (global, requires API key and may be paid), `NOAA` (US-only), or a `Custom endpoint` that returns a simple JSON payload with `events`/`extremes`/`data` arrays (each item with `time`, optional `type` and optional `height`).
@@ -625,11 +630,11 @@ English is the source language. All new interface messages are included in the b
 The new panels and style presets are off by default and available through shortcode, block controls, classic widget controls and the admin shortcode builder/preview. Gutenberg's Spelhubben Weather pattern category includes a weather card, forecast row, weather/map and sun/moon combinations.
 
 ```text
-[spelhubben_weather astro="1"]
-[spelhubben_weather extras="astro,moon,moon_daily" forecast="daily"]
-[spelhubben_weather insights="1" hourly="1" hours="24"]
-[spelhubben_weather preset="hero" style_preset="spelhubben"]
-[spelhubben_weather preset="forecast-strip" style_preset="neutral" hourly="1"]
+[lumiri_weather astro="1"]
+[lumiri_weather extras="astro,moon,moon_daily" forecast="daily"]
+[lumiri_weather insights="1" hourly="1" hours="24"]
+[lumiri_weather preset="hero" style_preset="lumiri"]
+[lumiri_weather preset="forecast-strip" style_preset="neutral" hourly="1"]
 ```
 
 `preset` selects a layout: `mini`, `hero`, `sidebar`, `dashboard`, `forecast-strip`. `style_preset` independently selects `light`, `dark`, `neutral`, `spelhubben` (labelled "Lumiri"; `lumiri` is an alias) or `compact`; an empty/invalid value retains the default appearance. An explicit `theme="light|dark"` overrides a conflicting light/dark style. Compact styling adjusts spacing without removing data. Inline layout continues to omit the larger forecast and optional panels. Mini retains its existing compact behavior and hides map/forecast surfaces.

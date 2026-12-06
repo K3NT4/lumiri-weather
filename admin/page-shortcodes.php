@@ -19,26 +19,26 @@ if ( ! function_exists( 'sv_vader_render_shortcodes_page' ) ) {
 		$provider_csv = implode( ',', array_keys( $provider_labels ) );
 
 		// Examples (new aliases)
-		$nx1 = '[spelhubben_weather]';
-		$nx2 = '[spelhubben_weather place="Gothenburg" layout="compact" map="1" animate="1"]';
-		$nx3 = '[spelhubben_weather lat="57.7089" lon="11.9746" place="Gothenburg" layout="inline" map="0" show="temp,icon"]';
-		$nx4 = '[spelhubben_weather place="Umeå" layout="detailed" forecast="daily" days="5" providers="smhi,yr,openmeteo,fmi" units="metric_kmh"]';
-		$nx5 = '[spelhubben_weather place="Malmö" show="temp,wind" map="0" units="imperial"]';
-		$nx6 = '[spelhubben_weather place="London" comparison="1"]';
-		$nx7 = '[spelhubben_weather place="Oslo" show_alerts="1"]';
-		$nx8 = '[spelhubben_weather map="1" map_height="400"]';
-		$nx9 = '[spelhubben_weather forecast="daily" days="10"]';
-		$nx10 = '[spelhubben_weather providers="smhi,yr,metno_nowcast"]';
-		$nx11 = '[spelhubben_weather place="Stockholm" show="temp,wind,wind_dir,icon"]';
-		$nx12 = '[spelhubben_weather place="Stockholm" theme="dark" show="temp,icon" map="0"]';
-		$nx_moon = '[spelhubben_weather extras="moon"]';
-		$nx_moon_daily = '[spelhubben_weather forecast="daily" days="7" extras="moon_daily"]';
-		$nx_tides = '[spelhubben_weather extras="tides"]';
-		$nx_hourly = '[spelhubben_weather hourly="1" hours="24" layout="compact"]';
-		$nx_map_engine = '[spelhubben_weather map="1" map_engine="openlayers"]';
-		$nx_astro = '[spelhubben_weather astro="1" style_preset="neutral"]';
-		$nx_insights = '[spelhubben_weather insights="1" hourly="1" hours="24"]';
-		$nx_preset = '[spelhubben_weather preset="dashboard" hourly="1" map="1"]';
+		$nx1 = '[lumiri_weather]';
+		$nx2 = '[lumiri_weather place="Gothenburg" layout="compact" map="1" animate="1"]';
+		$nx3 = '[lumiri_weather lat="57.7089" lon="11.9746" place="Gothenburg" layout="inline" map="0" show="temp,icon"]';
+		$nx4 = '[lumiri_weather place="Umeå" layout="detailed" forecast="daily" days="5" providers="smhi,yr,openmeteo,fmi" units="metric_kmh"]';
+		$nx5 = '[lumiri_weather place="Malmö" show="temp,wind" map="0" units="imperial"]';
+		$nx6 = '[lumiri_weather place="London" comparison="1"]';
+		$nx7 = '[lumiri_weather place="Oslo" show_alerts="1"]';
+		$nx8 = '[lumiri_weather map="1" map_height="400"]';
+		$nx9 = '[lumiri_weather forecast="daily" days="10"]';
+		$nx10 = '[lumiri_weather providers="smhi,yr,metno_nowcast"]';
+		$nx11 = '[lumiri_weather place="Stockholm" show="temp,wind,wind_dir,icon"]';
+		$nx12 = '[lumiri_weather place="Stockholm" theme="dark" show="temp,icon" map="0"]';
+		$nx_moon = '[lumiri_weather extras="moon"]';
+		$nx_moon_daily = '[lumiri_weather forecast="daily" days="7" extras="moon_daily"]';
+		$nx_tides = '[lumiri_weather extras="tides"]';
+		$nx_hourly = '[lumiri_weather hourly="1" hours="24" layout="compact"]';
+		$nx_map_engine = '[lumiri_weather map="1" map_engine="openlayers"]';
+		$nx_astro = '[lumiri_weather astro="1" style_preset="neutral"]';
+		$nx_insights = '[lumiri_weather insights="1" hourly="1" hours="24"]';
+		$nx_preset = '[lumiri_weather preset="dashboard" hourly="1" map="1"]';
 
 		$new_examples = array(
 			array( 'label' => __( 'Basic example', 'spelhubben-weather' ), 'code' => $nx1 ),
@@ -125,13 +125,13 @@ if ( ! function_exists( 'sv_vader_render_shortcodes_page' ) ) {
 								<div class="svv-codeblock svv-codeblock--light" data-svv-visible="1" data-label="<?php echo esc_attr__( 'Wind unit examples', 'spelhubben-weather' ); ?>">
 									<div class="svv-codeblock-head">
 										<span><?php echo esc_html__( 'Wind unit examples', 'spelhubben-weather' ); ?></span>
-										<button type="button" class="button button-secondary svv-copy-btn" data-copy="[spelhubben_weather layout=\"compact\" map=\"0\" theme=\"light\" show=\"temp,wind,wind_dir,icon\" wind_unit=\"knt\"]">
+										<button type="button" class="button button-secondary svv-copy-btn" data-copy="<?php echo esc_attr( '[lumiri_weather layout="compact" map="0" theme="light" show="temp,wind,wind_dir,icon" wind_unit="knt"]' ); ?>">
 											<?php esc_html_e( 'Copy', 'spelhubben-weather' ); ?>
 										</button>
 									</div>
-									<pre class="svv-pre"><code tabindex="0"><?php echo esc_html( '[spelhubben_weather layout="compact" map="0" theme="light" show="temp,wind,wind_dir,icon" wind_unit="kmh"]' ); ?>
+									<pre class="svv-pre"><code tabindex="0"><?php echo esc_html( '[lumiri_weather layout="compact" map="0" theme="light" show="temp,wind,wind_dir,icon" wind_unit="kmh"]' ); ?>
 
-		<?php echo esc_html( '[spelhubben_weather layout="compact" map="0" theme="light" show="temp,wind,wind_dir,icon" wind_unit="knt"]' ); ?></code></pre>
+		<?php echo esc_html( '[lumiri_weather layout="compact" map="0" theme="light" show="temp,wind,wind_dir,icon" wind_unit="knt"]' ); ?></code></pre>
 								</div>
 						</div>
 
@@ -164,7 +164,7 @@ if ( ! function_exists( 'sv_vader_render_shortcodes_page' ) ) {
 							</button>
 						</div>
 
-						<textarea class="svv-sc-preview" rows="8" spellcheck="false" aria-label="<?php echo esc_attr__( 'Shortcode preview', 'spelhubben-weather' ); ?>" placeholder="[spelhubben_weather place=&quot;…&quot;]"></textarea>
+						<textarea class="svv-sc-preview" rows="8" spellcheck="false" aria-label="<?php echo esc_attr__( 'Shortcode preview', 'spelhubben-weather' ); ?>" placeholder="[lumiri_weather place=&quot;…&quot;]"></textarea>
 						
 						<!-- BUILDER -->
 						<div class="svv-sc-builder" style="margin-top:16px; padding-top:16px; border-top:1px solid #eee;">
@@ -236,7 +236,7 @@ if ( ! function_exists( 'sv_vader_render_shortcodes_page' ) ) {
 									<strong><?php esc_html_e('Style preset', 'spelhubben-weather'); ?></strong><br>
 									<select class="svv-b-style-preset">
 										<?php foreach (sv_vader_style_presets() as $value => $label): ?>
-										<option value="<?php echo esc_attr($value); ?>"><?php echo esc_html($label); ?></option>
+										<option value="<?php echo esc_attr( $value === 'spelhubben' ? 'lumiri' : $value ); ?>"><?php echo esc_html($label); ?></option>
 										<?php endforeach; ?>
 									</select>
 								</div>
@@ -288,9 +288,9 @@ if ( ! function_exists( 'sv_vader_render_shortcodes_page' ) ) {
 							<p class="description"><?php esc_html_e( 'Enable tide data in Settings → Lumiri Weather. Supported providers: WorldTides (global), NOAA (US only) or a custom endpoint.', 'spelhubben-weather' ); ?></p>
 							<p><strong><?php esc_html_e( 'Shortcode examples:', 'spelhubben-weather' ); ?></strong></p>
 							<ul>
-								<li><code>[spelhubben_weather place="Gothenburg" extras="tides"]</code> — <?php esc_html_e( 'Show tide events for a place.', 'spelhubben-weather' ); ?></li>
-								<li><code>[spelhubben_weather lat="57.7089" lon="11.9667" tides="1"]</code> — <?php esc_html_e( 'Show tide events using coordinates.', 'spelhubben-weather' ); ?></li>
-								<li><code>[spelhubben_weather place="Gothenburg" forecast="daily" extras="tides,moon"]</code> — <?php esc_html_e( 'Combine tides with forecast and moon extras.', 'spelhubben-weather' ); ?></li>
+								<li><code>[lumiri_weather place="Gothenburg" extras="tides"]</code> — <?php esc_html_e( 'Show tide events for a place.', 'spelhubben-weather' ); ?></li>
+								<li><code>[lumiri_weather lat="57.7089" lon="11.9667" tides="1"]</code> — <?php esc_html_e( 'Show tide events using coordinates.', 'spelhubben-weather' ); ?></li>
+								<li><code>[lumiri_weather place="Gothenburg" forecast="daily" extras="tides,moon"]</code> — <?php esc_html_e( 'Combine tides with forecast and moon extras.', 'spelhubben-weather' ); ?></li>
 							</ul>
 							<p class="description"><?php esc_html_e( 'Tide responses are cached; if nothing appears verify provider settings and API key. NOAA is US-only; prefer WorldTides or a custom endpoint for non-US locations.', 'spelhubben-weather' ); ?></p>
 						</div>
@@ -324,7 +324,7 @@ if ( ! function_exists( 'sv_vader_render_shortcodes_page' ) ) {
 									<?php /* translators: %s: comma-separated provider identifiers. */ ?>
 									<tr data-group="disp"><td><code>providers</code></td><td><?php echo esc_html( sprintf( __( '%s (comma-separated). Quick Builder checkboxes below use the same list.', 'spelhubben-weather' ), $provider_csv ) ); ?></td><td><code>providers="smhi,yr,metno_nowcast,fmi"</code></td></tr>
 									<tr data-group="disp"><td><code>animate</code></td><td><?php esc_html_e( '1/0 – subtle animations', 'spelhubben-weather' ); ?></td><td><code>animate="1"</code></td></tr>
-									<tr data-group="disp"><td><code>style_preset</code></td><td>light | dark | neutral | spelhubben | compact</td><td><code>style_preset="neutral"</code></td></tr>
+									<tr data-group="disp"><td><code>style_preset</code></td><td>light | dark | neutral | lumiri | compact</td><td><code>style_preset="lumiri"</code></td></tr>
 									<tr data-group="disp"><td><code>astro</code></td><td><?php esc_html_e('Sun and moon', 'spelhubben-weather'); ?> (1/0)</td><td><code>astro="1"</code></td></tr>
 									<tr data-group="fc"><td><code>insights</code></td><td><?php esc_html_e('Forecast insights', 'spelhubben-weather'); ?> (1/0)</td><td><code>insights="1"</code></td></tr>
 									<tr data-group="disp"><td><code>preset</code></td><td><?php esc_html_e( 'mini | hero | sidebar | dashboard | forecast-strip', 'spelhubben-weather' ); ?></td><td><code>preset="dashboard"</code></td></tr>

@@ -1,23 +1,13 @@
 # WordPress.org screenshots
 
-Reproducible screenshots of Lumiri Weather taken from a real WordPress site with
-[Playwright](https://playwright.dev/). Nothing here is shipped in the plugin zip (`scripts/`
-is in `.distignore`).
-
-| File | Purpose |
-|---|---|
-| `setup-demo.sh` | Prepares a **disposable** test site: English, Twenty Twenty-Five, Europe/Stockholm, no other active plugins, no API keys, demo pages |
-| `capture.mjs` | Logs in, opens the pages and saves `output/screenshot-1.png` … `-12.png`; fails if a weather card is empty or the browser reports an error |
-| `optimize.py` | Lossless PNG optimisation; `--install` copies the result to `.wordpress-org/` |
+Capture Lumiri Weather from a disposable WordPress site using Playwright. The demo theme, capture tools and overview are excluded from the plugin zip.
 
 ## Requirements
 
-- A separate WordPress test site (for example LocalWP) with the release candidate installed
-  as `wp-content/plugins/spelhubben-weather`. Never run `setup-demo.sh` on a real site.
-- WP-CLI for that site, Node.js 20 or newer, Python 3 with Pillow, outgoing HTTPS (weather
-  providers and OpenStreetMap tiles).
+- A separate WordPress test site, such as LocalWP, with the candidate installed as `wp-content/plugins/spelhubben-weather`.
+- WP-CLI for that site, Node.js 20+, Python 3 with Pillow 10.1+, and outgoing HTTPS for live weather data and OpenStreetMap tiles.
 
-## Steps
+## Generate and review
 
 ```sh
 cd scripts/screenshots
@@ -26,42 +16,33 @@ npx playwright install chromium
 
 ./setup-demo.sh "/path/to/wp-cli-for-the-test-site"
 SITE=http://lumiri-clean-install.local CREDENTIALS=/path/to/credentials.txt node capture.mjs
-# or: WP_USER=… WP_PASS=… node capture.mjs ; ONLY=forecast,map captures a subset
-
-cd ../..
-python3 scripts/screenshots/optimize.py            # check output/ first
-python3 scripts/screenshots/optimize.py --install  # then copy to .wordpress-org/
+python3 optimize.py
+python3 overview.py
+python3 optimize.py --install
 ```
 
-`CREDENTIALS` is a text file with `User: …` and `Password: …` lines. Keep it outside the
-repository.
+`setup-demo.sh` activates the local Lumiri Weather Demo theme, sets up the example pages and clears cached weather on the test site. It also sets the site and admin display names, defaults, providers and timezone. Run it only on a disposable site.
 
-## What each screenshot shows
+`CREDENTIALS` points to a file outside the repository with `User: …` and `Password: …` lines. Alternatively pass `WP_USER` and `WP_PASS`. Set `ONLY=forecast,map` to retake individual images. Review the full batch and `output/console.txt` before using `--install`. That flag copies the candidate images to the local `.wordpress-org/` directory.
 
-| # | Page | Content |
+The capture script checks mobile touch and keyboard scrolling, page width, all five comparison rows, the generated Lumiri shortcode and preset, and known secret fields before capture. Weather varies between captures. The provider comparison reports availability and retains the actual status for any unavailable provider. If Kiruna does not currently cross a threshold, select a location with a live threshold alert on the demo Alerts page and capture it again. Keep the provider key fields empty. The demo uses the plugin’s public WordPress.org URL as the MET Norway contact. For public screenshots, use the public release candidate.
+
+## Images
+
+| # | Capture ID | What it shows |
 |---|---|---|
-| 1 | `/forecast/` | Detailed card: current weather, sun and moon, insights, hourly and daily forecast (Stockholm). Shown at 90 % zoom so the card fits 1080 px |
-| 2 | `/map/` | Interactive OpenLayers map and five-day forecast (Gothenburg) |
-| 3 | `/sidebar/` | The block in a sidebar column: Sidebar preset and Compact layout |
-| 4 | `/alerts/` | Automatic alert from live data (Kiruna; the alert depends on the weather that day) |
-| 5 | `/compare/` | Provider comparison (Haparanda, covered by all five free providers) |
-| 6 | `/mobile/` | Phone, 390×844 at 2× (780×1688) |
-| 7 | Block editor | The block selected, settings sidebar open |
-| 8 | Shortcodes | Quick builder and live preview |
-| 9 | Settings | Brand header, setup checklist, import/export |
-| 10 | Settings | Providers, API key fields (empty), MET Norway contact |
-| 11 | Alerts | Thresholds and example messages |
-| 12 | Performance | Cache statistics, providers and map diagnostics |
+| 1 | `forecast` | Stockholm in the Lumiri preset, with current conditions, astronomy, insights and hourly and daily forecasts |
+| 2 | `map` | Gothenburg map with visible source attribution and five-day forecast |
+| 3 | `sidebar` | Inline and compact cards in the article, with Sidebar and Compact blocks alongside |
+| 4 | `alerts-front` | Threshold alert from live conditions |
+| 5 | `compare` | Five providers side by side |
+| 6 | `mobile` | Oslo, with a scrollable hourly forecast and a three-day forecast at a 390 px viewport and 2× pixel density |
+| 7 | `block-editor` | Selected block and settings sidebar |
+| 8 | `shortcodes` | Quick Builder generating `[lumiri_weather]` with live preview |
+| 9 | `settings` | Getting Started and settings controls |
+| 10 | `providers` | Provider switches, empty key fields and MET Norway contact |
+| 11 | `alerts-admin` | Plugin thresholds and example messages |
+| 12 | `performance` | Cache statistics, providers and map diagnostics |
+| 13 | `dark` | Bergen in the dark theme with the Lumiri preset |
 
-Desktop screenshots are 1920×1080. Front-end pages are captured logged out (no admin bar).
-
-## Notes
-
-- Live data changes every run. Check `output/` before installing: the alert in #4 only
-  appears when Kiruna is below the freezing threshold, so pick another cold place in
-  `setup-demo.sh` if needed.
-- MET Norway rejects `example.com` contact details (HTTP 403), so the demo uses the plugin's
-  WordPress.org page as the contact URL. No API keys, e-mail addresses or tokens are used.
-- Keep captions in `readme.txt` (== Screenshots ==) in the same order as the files.
-- WordPress.org publishes `.wordpress-org/` with the release deploy, or with the manual
-  "Update WordPress.org assets" workflow.
+Keep this order in the `readme.txt` screenshot captions. `overview.py` creates `output/overview.png` from the individual captures for review.

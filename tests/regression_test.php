@@ -378,6 +378,31 @@ $GLOBALS['svv_remote_responses'] = [
 $empty_current = sv_vader_openmeteo_current('59.3293', '18.0686');
 assert_true(($empty_current['_status'] ?? '') === 'no_data', 'Open-Meteo current reports no_data for empty payloads');
 
+$nowcast_payload = ['properties' => [
+	'meta' => ['radar_coverage' => 'ok'],
+	'timeseries' => [
+		['time' => gmdate('c', time() - 300), 'data' => [
+			'instant' => ['details' => ['air_temperature' => -0.1, 'wind_speed' => 3.8]],
+			'next_1_hours' => ['details' => ['precipitation_amount' => 0]],
+		]],
+		['time' => gmdate('c'), 'data' => ['instant' => ['details' => ['precipitation_rate' => 0.4]]]],
+	],
+]];
+$GLOBALS['svv_remote_responses'] = [['response' => ['code' => 200], 'body' => json_encode($nowcast_payload)]];
+$nowcast = sv_vader_metno_nowcast_current('65.835', '24.136');
+assert_true(
+	$nowcast['_status'] === 'ok' && $nowcast['temp'] === -0.1 && $nowcast['precip'] === 0.0,
+	'MET Nowcast skips closer radar-only steps and keeps the actual one-hour amount'
+);
+
+$nowcast_payload['properties']['meta']['radar_coverage'] = 'no coverage';
+$GLOBALS['svv_remote_responses'] = [['response' => ['code' => 200], 'body' => json_encode($nowcast_payload)]];
+assert_true(
+	sv_vader_metno_nowcast_current('65.835', '24.136') === ['_status' => 'no_coverage'],
+	'MET Nowcast preserves no-coverage status when the provider marks the location out of coverage'
+);
+
+
 $sanitized = sv_vader_sanitize_options([
 	'map_height' => '20',
 	'default_layout' => 'weird',

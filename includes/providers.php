@@ -315,24 +315,30 @@ if (!function_exists('sv_vader_metno_nowcast_current')) {
         }
 
         $j = json_decode(wp_remote_retrieve_body($res), true);
-        if (empty($j['properties']['timeseries'][0])) {
-            return ['_status' => 'no_data'];
-        }
-
         $meta = $j['properties']['meta'] ?? [];
         $coverage = strtolower((string)($meta['radar_coverage'] ?? ($meta['radarCoverage'] ?? '')));
-        $status = 'ok';
         if (strpos($coverage, 'no coverage') !== false) {
-            $status = 'no_coverage';
-        } elseif (strpos($coverage, 'temporarily') !== false) {
-            $status = 'request_failed';
+            return ['_status' => 'no_coverage'];
+        }
+        if (strpos($coverage, 'temporarily') !== false) {
+            return ['_status' => 'request_failed'];
         }
 
         $now = current_time('timestamp', true);
         $nearest = null; $mindiff = PHP_INT_MAX;
-        foreach ($j['properties']['timeseries'] as $ts) {
+        foreach (($j['properties']['timeseries'] ?? []) as $ts) {
             $t = strtotime($ts['time'] ?? '');
             if (!$t) continue;
+
+            // Radar-only forecast steps can contain precipitation_rate alone.
+            // That rate is not the one-hour amount used by the weather card.
+            $instant = $ts['data']['instant']['details'] ?? [];
+            $amount = $ts['data']['next_1_hours']['details']['precipitation_amount'] ?? null;
+            if ($amount === null && !isset($instant['air_temperature']) && !isset($instant['wind_speed'])
+                && !isset($instant['wind_from_direction']) && !isset($instant['cloud_area_fraction'])) {
+                continue;
+            }
+
             $diff = abs($t - $now);
             if ($diff < $mindiff) { $mindiff = $diff; $nearest = $ts; }
         }
@@ -343,7 +349,7 @@ if (!function_exists('sv_vader_metno_nowcast_current')) {
         $summary = $nearest['data']['next_1_hours']['summary'] ?? [];
         $symbol = isset($summary['symbol_code']) ? sanitize_text_field($summary['symbol_code']) : '';
 
-        $out = [
+        return [
             'temp'     => isset($inst['air_temperature']) ? floatval($inst['air_temperature']) : null,
             'wind'     => isset($inst['wind_speed']) ? floatval($inst['wind_speed']) : null,
             'wind_dir' => isset($inst['wind_from_direction']) ? floatval($inst['wind_from_direction']) : null,
@@ -351,12 +357,8 @@ if (!function_exists('sv_vader_metno_nowcast_current')) {
             'cloud'    => isset($inst['cloud_area_fraction']) ? intval(round($inst['cloud_area_fraction'])) : null,
             'code'     => function_exists('sv_vader_symbol_code_to_wmo') ? sv_vader_symbol_code_to_wmo($symbol) : null,
             'desc'     => $symbol ? str_replace('_', ' ', $symbol) : null,
-            '_status'  => $status,
+            '_status'  => 'ok',
         ];
-
-        return ($out['temp']===null && $out['wind']===null && $out['wind_dir']===null && $out['precip']===null && $out['cloud']===null)
-            ? ['_status' => $status === 'ok' ? 'no_data' : $status]
-            : $out;
     }
 }
 

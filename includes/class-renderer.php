@@ -219,7 +219,7 @@ class SV_Vader_Renderer {
 				<div class="svv-frontend-alerts">
 					<?php foreach ($alerts as $alert): ?>
 						<div class="svv-alert-mini is-<?php echo esc_attr($alert['level']); ?>" title="<?php echo esc_attr($alert['msg']); ?>">
-							<span class="svv-alert-text"><?php echo esc_html($alert['title']); ?>: <?php echo esc_html($alert['msg']); ?></span>
+							<span class="svv-alert-text"><?php esc_html_e( 'Lumiri Weather threshold alert', 'spelhubben-weather' ); ?> · <?php echo esc_html($alert['title']); ?>: <?php echo esc_html($alert['msg']); ?></span>
 						</div>
 					<?php endforeach; ?>
 				</div>
@@ -412,27 +412,30 @@ class SV_Vader_Renderer {
 			<?php if ($show_insights && $layout !== 'inline') echo wp_kses_post(SV_Vader_Panels::insights(SV_Vader_Insights::calculate($hourly), $units)); ?>
 
 			<?php if ($show_hourly && !empty($hourly) && $layout !== 'inline') : ?>
-				<p class="svv-panel-title svv-hourly-title"><?php esc_html_e('Hourly forecast', 'spelhubben-weather'); ?></p>
-				<div class="svv-hourly" role="region" tabindex="0" aria-label="<?php esc_attr_e('Hourly forecast, scroll for more hours', 'spelhubben-weather'); ?>" data-svv-hours="<?php echo esc_attr($hours); ?>">
-					<?php foreach (array_slice($hourly, 0, $hours) as $h):
-						$icon = $api->map_icon_url($h['code'] ?? null);
-						$ts = strtotime($h['time'] ?? '');
-						$lbl = $ts ? sv_vader_format_hour_time($ts) : ($h['time'] ?? '');
-						list($h_temp, $h_temp_sym) = sv_vader_temp($h['temp'] ?? null, $units['temp'], 0);
-						list($h_wind, $h_wind_unit) = sv_vader_wind($h['wind'] ?? null, $units['wind'], 0);
-						list($h_precip, $h_precip_unit) = sv_vader_precip($h['precip'] ?? null, $units['precip'], 1);
-					?>
-						<div class="svv-hour">
-							<div class="svv-hour-date"><?php echo esc_html($ts ? (function_exists('wp_date') ? wp_date('j M', $ts) : date_i18n('j M', $ts)) : ''); ?></div>
-							<time class="svv-hour-time" datetime="<?php echo esc_attr($h['time'] ?? ''); ?>"><?php echo esc_html($lbl); ?></time>
-							<?php if ($icon): ?><img class="svv-hour-icon" src="<?php echo esc_url($icon); ?>" alt="" width="28" height="28"><?php endif; ?>
-							<?php if ($h_temp !== null): ?><div class="svv-hour-temp"><?php echo esc_html(sv_vader_num($h_temp)); ?><?php echo esc_html($h_temp_sym); ?></div><?php endif; ?>
-							<div class="svv-hour-meta">
-								<?php if ($h_precip !== null): ?><span><?php echo esc_html(__('Precipitation', 'spelhubben-weather') . ': ' . sv_vader_num($h_precip, 1) . ' ' . $h_precip_unit); ?></span><?php endif; ?>
-								<?php if ($h_wind !== null): ?><span><?php echo esc_html(__('Wind', 'spelhubben-weather') . ': ' . sv_vader_num($h_wind) . ' ' . $h_wind_unit); ?></span><?php endif; ?>
+				<div class="svv-hourly-panel">
+					<p class="svv-panel-title svv-hourly-title"><?php esc_html_e('Hourly forecast', 'spelhubben-weather'); ?></p>
+					<p class="svv-hourly-hint"><?php esc_html_e('Swipe or scroll for more hours', 'spelhubben-weather'); ?></p>
+					<div class="svv-hourly" role="region" tabindex="0" aria-label="<?php esc_attr_e('Hourly forecast, scroll for more hours', 'spelhubben-weather'); ?>" data-svv-hours="<?php echo esc_attr($hours); ?>">
+						<?php foreach (array_slice($hourly, 0, $hours) as $h):
+							$icon = $api->map_icon_url($h['code'] ?? null);
+							$ts = strtotime($h['time'] ?? '');
+							$lbl = $ts ? sv_vader_format_hour_time($ts) : ($h['time'] ?? '');
+							list($h_temp, $h_temp_sym) = sv_vader_temp($h['temp'] ?? null, $units['temp'], 0);
+							list($h_wind, $h_wind_unit) = sv_vader_wind($h['wind'] ?? null, $units['wind'], 0);
+							list($h_precip, $h_precip_unit) = sv_vader_precip($h['precip'] ?? null, $units['precip'], 1);
+						?>
+							<div class="svv-hour">
+								<div class="svv-hour-date"><?php echo esc_html($ts ? (function_exists('wp_date') ? wp_date('j M', $ts) : date_i18n('j M', $ts)) : ''); ?></div>
+								<time class="svv-hour-time" datetime="<?php echo esc_attr($h['time'] ?? ''); ?>"><?php echo esc_html($lbl); ?></time>
+								<?php if ($icon): ?><img class="svv-hour-icon" src="<?php echo esc_url($icon); ?>" alt="" width="28" height="28"><?php endif; ?>
+								<?php if ($h_temp !== null): ?><div class="svv-hour-temp"><?php echo esc_html(sv_vader_num($h_temp)); ?><?php echo esc_html($h_temp_sym); ?></div><?php endif; ?>
+								<div class="svv-hour-meta">
+									<?php if ($h_precip !== null): ?><span><?php echo esc_html(__('Precipitation', 'spelhubben-weather') . ': ' . sv_vader_num($h_precip, 1) . ' ' . $h_precip_unit); ?></span><?php endif; ?>
+									<?php if ($h_wind !== null): ?><span><?php echo esc_html(__('Wind', 'spelhubben-weather') . ': ' . sv_vader_num($h_wind) . ' ' . $h_wind_unit); ?></span><?php endif; ?>
+								</div>
 							</div>
-						</div>
-					<?php endforeach; ?>
+						<?php endforeach; ?>
+					</div>
 				</div>
 			<?php endif; ?>
 
