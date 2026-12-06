@@ -1,47 +1,38 @@
-name: Update WordPress.org assets (no release)
+name: Check WordPress.org assets (read-only)
 
-# Manual only. This workflow publishes readme.txt and .wordpress-org/ (banners,
-# icons, screenshots) to the live WordPress.org plugin page without a release.
-# It used to run on every push to main, which published the new name,
-# graphics and Stable tag before the release existed (Lumiri Weather rename,
-# 2.3.0). Releases publish the same files through deploy-wporg.yml.
+# Asset changes are published only by deploy-wporg.yml with a full release.
 on:
   workflow_dispatch:
-    inputs:
-      confirm_slug:
-        description: 'Type the WordPress.org slug (spelhubben-weather) to publish readme.txt and assets now'
-        required: true
-        type: string
+
+permissions:
+  contents: read
 
 jobs:
-  assets:
+  preflight:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    environment: wordpress-org
     steps:
-      - name: Confirm target
-        if: ${{ inputs.confirm_slug != 'spelhubben-weather' }}
-        run: |
-          echo "Confirmation does not match the slug spelhubben-weather. Nothing was published."
-          exit 1
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
 
-      - name: Checkout
-        uses: actions/checkout@v6
-
-      - name: Refuse a Stable tag that has not been released
+      - name: Require an existing release offered by WordPress.org
         run: |
           stable="$(sed -n 's/^Stable tag:[[:space:]]*//p' readme.txt | tr -d '\r')"
-          git fetch --tags --quiet
-          if ! git rev-parse -q --verify "refs/tags/v${stable}" >/dev/null && ! git rev-parse -q --verify "refs/tags/${stable}" >/dev/null; then
-            echo "readme.txt Stable tag ${stable} has no release tag yet. Publish it with the release deploy instead."
+          [[ "$stable" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          if ! git merge-base --is-ancestor "refs/tags/v${stable}^{commit}" HEAD; then
+            echo "::error::Stable tag does not match a release in main's history"
             exit 1
           fi
-
-      - name: Update assets and readme on WordPress.org
-        uses: 10up/action-wordpress-plugin-asset-update@stable
-        env:
-          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
-          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
-          SLUG: spelhubben-weather
-          ASSETS_DIR: .wordpress-org
-          README_NAME: readme.txt
-          IGNORE_OTHER_FILES: true
+          plugin='spelhubben-weather/spelhubben-weather.php'
+          request="$(jq -cn --arg plugin "$plugin" '{plugins:{($plugin):{Name:"Lumiri Weather",Version:"0.0.0"}},active:[$plugin]}')"
+          offered="$(curl --fail --silent --show-error --max-time 30 \
+            -H 'User-Agent: WordPress/7.1.5; https://example.org' \
+            --data-urlencode "plugins=$request" --data-urlencode 'all=true' \
+            https://api.wordpress.org/plugins/update-check/1.1/ |
+            jq -er --arg plugin "$plugin" '.plugins[$plugin].new_version')"
+          if [[ "$offered" != "$stable" ]]; then
+            echo "::error::WordPress.org does not offer the Stable tag in this readme"
+            exit 1
+          fi
