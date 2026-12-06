@@ -120,6 +120,8 @@ foreach (["do_action('sv_vader_render_assets'", "apply_filters('sv_vader_api_lan
 }
 svv_rebrand_check(strpos($all_php, "'spelhubben_plugins_list_v2'") !== false, 'showcase transient key unchanged');
 svv_rebrand_check(strpos($all_php, "\$user = 'spelhubben';") !== false, 'showcase still queries the spelhubben WordPress.org account');
+svv_rebrand_check(sv_vader_wporg_slug() === 'spelhubben-weather', 'stable WordPress.org slug helper');
+svv_rebrand_check(strpos($all_php, 'return sv_vader_wporg_slug();') !== false, 'showcase excludes itself by slug, not by folder name');
 
 $uninstall = $read('uninstall.php');
 foreach (["'sv_vader_options'", "'spelhubben_weather_options'", "'widget_sv_vader_widget'", "'spelhubben_weather_'", "'_transient_spelhubben_'", "'_site_transient_spelhubben_'"] as $key) {
