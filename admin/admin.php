@@ -353,7 +353,7 @@ if ( ! function_exists( 'sv_vader_register_settings' ) ) {
 		add_settings_field( 'providers', __( 'Data providers', 'spelhubben-weather' ), 'sv_vader_field_providers', 'sv_vader', 'sv_vader_main' );
 		add_settings_field( 'yr_contact', __( 'Yr contact/UA', 'spelhubben-weather' ), 'sv_vader_field_yr_contact', 'sv_vader', 'sv_vader_main' );
 		// Tides
-		add_settings_field( 'tides', __( 'Tides (tidvatten)', 'spelhubben-weather' ), 'sv_vader_field_tides', 'sv_vader', 'sv_vader_main' );
+		add_settings_field( 'tides', __( 'Tides', 'spelhubben-weather' ), 'sv_vader_field_tides', 'sv_vader', 'sv_vader_main' );
 
 		// ===== Units & Format =====
 		add_settings_section( 'sv_vader_units', __( 'Units & format', 'spelhubben-weather' ), '__return_false', 'sv_vader' );
@@ -479,7 +479,7 @@ function sv_vader_field_map_engine() {
 		'leaflet'    => __( 'Leaflet legacy', 'spelhubben-weather' ),
 		'static'     => __( 'Static fallback', 'spelhubben-weather' ),
 	);
-	echo '<select name="sv_vader_options[map_engine]">';
+	echo '<select name="sv_vader_options[map_engine]" class="svv-select-wide">';
 	foreach ( $engines as $val => $label ) {
 		printf(
 			'<option value="%s"%s>%s</option>',
@@ -528,12 +528,12 @@ function sv_vader_field_providers() {
 	}
 	echo '<p class="description" style="margin:8px 0 6px;">' . esc_html__( 'OpenWeatherMap and WeatherAPI require API keys and are disabled by default on fresh installs. Keys are stored server-side and never exposed to frontend visitors.', 'spelhubben-weather' ) . '</p>';
 	printf(
-		'<label>%s <input type="password" name="sv_vader_options[owm_api_key]" value="%s" class="regular-text" autocomplete="new-password" spellcheck="false" /></label><br>',
+		'<label class="svv-key-field">%s <input type="password" name="sv_vader_options[owm_api_key]" value="%s" class="regular-text" autocomplete="new-password" spellcheck="false" /></label><br>',
 		esc_html__( 'OpenWeatherMap API key', 'spelhubben-weather' ),
 		esc_attr( $o['owm_api_key'] ?? '' )
 	);
 	printf(
-		'<label>%s <input type="password" name="sv_vader_options[weatherapi_api_key]" value="%s" class="regular-text" autocomplete="new-password" spellcheck="false" /></label>',
+		'<label class="svv-key-field">%s <input type="password" name="sv_vader_options[weatherapi_api_key]" value="%s" class="regular-text" autocomplete="new-password" spellcheck="false" /></label>',
 		esc_html__( 'WeatherAPI key', 'spelhubben-weather' ),
 		esc_attr( $o['weatherapi_api_key'] ?? '' )
 	);
@@ -759,6 +759,8 @@ if ( ! function_exists( 'sv_vader_render_admin_header' ) ) {
 				</p>
 			</div>
 		</div>
+		<?php // WordPress moves admin notices after this marker instead of into the header. ?>
+		<hr class="wp-header-end" />
 		<?php
 	}
 }

@@ -3,7 +3,7 @@
   --svv-card:#fff;
   --svv-border:#e2e4e7;
   --svv-accent:#1e4fd1;
-  --svv-muted:#6c7781;
+  --svv-muted:#646970;
   --svv-success:#46b450;
   --svv-radius:14px;
   --svv-shadow-1:0 1px 2px rgba(0,0,0,.04);
@@ -22,6 +22,10 @@
 
 /* Toolbar */
 .svv-toolbar{ display:flex; gap:10px; align-items:center; position:sticky; top:32px; z-index:10; padding:8px 0 14px; }
+/* Opaque so content does not show through while the toolbar sticks; follow the admin bar height. */
+.svv-toolbar{ background:#f0f0f1; }
+@media (max-width:782px){ .svv-toolbar{ top:46px; flex-wrap:wrap; } }
+@media (max-width:600px){ .svv-toolbar{ position:static; } }
 .svv-toolbar .button, .svv-card .button{ border-radius:999px; }
 .svv-import-form{ flex-wrap:wrap; }
 .svv-file-btn{
@@ -241,3 +245,15 @@ button.svv-copy-btn.is-copied, .svv-preview-copy.is-copied{ border-color:var(--s
 .svv-brand-tagline{ margin:2px 0 0; color:var(--svv-muted); font-size:13px; }
 .svv-brand-former{ margin-left:6px; padding-left:8px; border-left:1px solid var(--svv-border); }
 @media (max-width:600px){ .svv-brand-former{ display:block; margin:2px 0 0; padding:0; border:0; } }
+
+/* 2.3.0 visual polish: header, icon buttons, form fields */
+.svv-admin-wrap .wp-header-end{ margin:0 0 4px; }
+.svv-brand-header{ margin:8px 0 10px; }
+.svv-brand-header .svv-page-title{ font-size:23px; line-height:1.3; font-weight:400; }
+.svv-admin-wrap .button:has(> .dashicons){ display:inline-flex; align-items:center; gap:6px; }
+.svv-admin-wrap .button > .dashicons{ font-size:16px; width:16px; height:16px; line-height:16px; margin:0; vertical-align:0; }
+.svv-admin-wrap select.svv-select-wide{ max-width:100%; padding-right:28px; }
+.svv-admin-wrap .form-table input.small-text{ width:5.5em; }
+.svv-admin-wrap .svv-key-field{ display:grid; gap:4px; max-width:25em; margin:8px 0 4px; font-weight:600; }
+.svv-admin-wrap .svv-key-field input{ width:100%; font-weight:400; }
+.svv-admin-wrap .svv-key-field + br{ display:none; }

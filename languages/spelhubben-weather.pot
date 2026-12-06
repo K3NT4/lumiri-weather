@@ -211,10 +211,6 @@ msgstr ""
 msgid "Yr contact/UA"
 msgstr ""
 
-#: admin/admin.php:355
-msgid "Tides (tidvatten)"
-msgstr ""
-
 #: admin/admin.php:358
 #: admin/page-shortcodes.php:289
 #: blocks/spelhubben-weather/index.js:159
@@ -1059,6 +1055,7 @@ msgstr ""
 msgid "Hourly forecast"
 msgstr ""
 
+#: admin/admin.php:386
 #: admin/page-shortcodes.php:201
 #: includes/class-renderer.php:361
 msgid "Tides"
