@@ -1,15 +1,19 @@
 <?php
 /**
- * Plugin Name: Spelhubben Weather
- * Description: Current weather and forecasts with smart maps, sun and moon information, forecast insights, layouts and style presets. Supports shortcodes, Gutenberg blocks and patterns, and classic widgets.
+ * Plugin Name: Lumiri Weather
+ * Description: Multiple sources. One weather experience. Current weather and forecasts with smart maps, sun and moon information, forecast insights, layouts and style presets. Supports shortcodes, Gutenberg blocks and patterns, and classic widgets.
  * Version: 2.2.5
- * Author: Spelhubben
+ * Author: Lumiri
  * Text Domain: spelhubben-weather
  * Domain Path: /languages
  * Requires at least: 6.8
  * Requires PHP: 7.4
  * License: GPLv3 or later
  * License URI: https://www.gnu.org/licenses/gpl-3.0.html
+ *
+ * Lumiri Weather was formerly published as Spelhubben Weather. The WordPress.org
+ * slug, plugin folder, main file name and text domain stay "spelhubben-weather"
+ * so existing installations keep receiving updates.
  */
 /*
  * Copyright (C) 2026 Spelhubben
