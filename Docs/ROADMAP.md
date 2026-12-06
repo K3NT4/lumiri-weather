@@ -7,10 +7,9 @@ This file mirrors the GitHub Project **Lumiri Weather – Roadmap**
 The project board is the working copy; this file records the reasoning, priorities and
 acceptance criteria so they are reviewed with the code.
 
-Last reviewed: 2026-12-06, against branch `chore/rebrand-lumiri-weather` (2.3.0).
-The GitHub Project itself could not be read yet (GitHub CLI not authenticated); issues and
-milestones were read from the public API. Reconcile the board with this file once access is
-available (see "Pending GitHub changes").
+Last reviewed: 2026-12-06, against branch `chore/rebrand-lumiri-weather` (2.3.0) and the
+project board (read with the GitHub CLI). Board statuses: Done, In Progress, Next, Todo,
+Later / Under consideration; the "Target version" field is now filled for planned work.
 
 ## Version planning change (2.3.0 → 2.4.0)
 
@@ -50,7 +49,8 @@ Done on `chore/rebrand-lumiri-weather`, see [rebranding-lumiri-weather.md](rebra
 - [x] Shortcode preview no longer accepts `[sv_vader]` (from #41)
 - [x] WordPress.org publishing only from release tags; manual asset update guarded
 - [x] `tests/rebrand_test.php`
-- [ ] GitHub: repository rename, description, topics, social preview, milestones, project title (needs authentication and, for the social preview, the web UI)
+- [x] GitHub: repository renamed to `K3NT4/lumiri-weather`, description, homepage, topics, project title, milestones, issue #42
+- [ ] GitHub social preview (web UI only)
 - [ ] Manual test on a WordPress site: upgrade from 2.2.5 and fresh install (see rebranding document, section 3)
 
 Not part of the 2.3.0 release: updated screenshots (see "After 2.3.0: screenshots" below)
@@ -90,11 +90,14 @@ Screenshots taken after 2.3.0 will need another update when that work ships.
 
 | Issue | Title | Priority | Depends on |
 |---|---|---|---|
-| #41 | Maintenance follow-ups (remaining items, see below) | High | – |
-| #36 | Weather Data Status and Reliable Fallback | High | – |
-| #34 | Unified Configuration Builder | Medium | Block defaults "inherit" decision in #41 |
-| #35 | Saved Weather Configurations | Medium | #34 |
-| #33 | Clearer Forecast Insights | Medium | – |
+Milestone: **2.4.0 – Configuration and reliability**. Board status in brackets.
+
+| Issue | Title | Priority | Depends on |
+|---|---|---|---|
+| #41 | 2.4.0 Maintenance follow-ups (remaining items, see below) [Next] | High | – |
+| #36 | 2.4.0 Weather Data Status and Reliable Fallback [Todo] | High | – |
+| #34 | 2.4.0 Unified Configuration Builder [Next] | Medium | Block defaults "inherit" decision in #41 |
+| #35 | 2.4.0 Saved Weather Configurations [Next] | Medium | #34; a shared export format with the settings-export fix below |
 
 Remaining #41 items: block defaults override global settings (decision needed); hidden maps
 retry forever; circular wind direction median; nearest FMI station; lone "°" without
@@ -111,10 +114,12 @@ sites, green CI.
 
 | Issue | Title | Notes |
 |---|---|---|
+| #33 | Clearer Forecast Insights | Board status "Later / Under consideration"; kept there (an earlier draft of this file listed it under 2.4.0) |
 | #37 | Multiple Locations | Builds on #35 (saved configurations) |
 | #38 | Location-Specific Timezones | Astro and daily forecasts already use location time in parts (2.2.5); keep site timezone as default |
 | #39 | Additional Map Layers | Needs licensing, privacy and performance review per layer |
 | #40 | Development Principles | Standing issue, not a deliverable |
+| Draft | "better weather tracker" | Draft item on the board without description; kept unchanged. Needs a description before it can be planned |
 
 ## Improvement proposals from the code review
 
@@ -124,7 +129,7 @@ approval first.
 
 | Area | Finding (with location) | Issue | Priority |
 |---|---|---|---|
-| Security | The settings export (`admin/admin.php`, `sv_vader_handle_export_settings`) writes OpenWeatherMap, WeatherAPI.com and tide API keys in plain text to the downloaded JSON. Leave keys out by default, or ask before including them | New | High |
+| Security | Settings export/import handling of secrets; investigated 2026-12-06, backward-compatible proposal prepared, scheduling (2.3.1 or 2.4.0) pending owner decision | New, not yet filed | High |
 | Security | Admin AJAX actions check capability and nonce (`admin/admin.php`, `includes/map-diagnostics.php`); custom tide endpoint uses `wp_safe_remote_get`. No action needed | – | – |
 | Performance | Weather icons use `loading="eager" fetchpriority="high"` for every instance (`includes/class-renderer.php`), also below the fold and in hourly rows. Use it for the first instance only | New | Low |
 | Performance | Hidden maps retry every 300 ms (`assets/map.js`) | #41 | High |
@@ -142,14 +147,15 @@ approval first.
 | Release | `node_modules/` (~2,300 files) and `.vs/` are committed; no `.gitignore` | #41 (node_modules); `.vs/` New | Medium |
 | Docs | `licenses/THIRDPARTY.md` still says "SV Väder" and lists only five icons; the user guide PDF is from 1.9.0 | New | Low |
 
-## Pending GitHub changes (need authentication)
+## GitHub changes (done 2026-12-06)
 
-1. Rename repository `K3NT4/spelhubben-weather` → `K3NT4/lumiri-weather` (Settings → General).
-2. Description: "Lumiri Weather (formerly Spelhubben Weather) – Multiple sources. One weather experience. WordPress weather block, widget and shortcode combining Open-Meteo, SMHI, Yr/MET Norway, FMI, OpenWeatherMap and WeatherAPI.com."
+1. Repository renamed `K3NT4/spelhubben-weather` → `K3NT4/lumiri-weather` (history, issues, PRs, tags, releases, stars, secrets and permissions move with it; the old URL redirects with 301).
+2. Description: "Lumiri Weather (formerly Spelhubben Weather) – Multiple sources. One weather experience. …"; homepage: the WordPress.org page.
 3. Topics: `wordpress`, `wordpress-plugin`, `weather`, `gutenberg-block`, `shortcode`, `openlayers`, `smhi`, `yr`, `open-meteo`, `lumiri`.
-4. Social preview: upload `Docs/brand/github-social-preview.png` (web UI only).
-5. Project 2: rename to "Lumiri Weather – Roadmap".
-6. Milestones: close `1.9.1 Checklist`, `2.1`, `v2.2.0 – Smart Maps & Premium Experience` (no open issues); create `2.3.0 – Lumiri Weather rename` and `2.4.0 – Configuration and reliability`; assign #34, #35, #36, #41, #33 to 2.4.0.
-7. Issues #34, #35, #36, #41: change the title prefix "2.3.0" to "2.4.0" and add a comment linking to "Version planning change" above.
-8. Create one issue for the rename (milestone 2.3.0) and link the pull request.
-9. Local remote: `git remote set-url origin https://github.com/K3NT4/lumiri-weather.git`.
+4. Project 2 renamed "Lumiri Weather – Roadmap"; description and README updated.
+5. Milestones closed (no open issues): `1.9.1 Checklist`, `2.1`, `v2.2.0 – Smart Maps & Premium Experience`. Created: `2.3.0 – Lumiri Weather rename`, `2.4.0 – Configuration and reliability`.
+6. #34, #35, #36, #41: title prefix 2.3.0 → 2.4.0, milestone 2.4.0, Target version 2.4.0, comment with the reason. #41 also got a status comment (items done in 2.3.0, screenshots scheduled).
+7. #42 "2.3.0 Rename to Lumiri Weather": milestone 2.3.0, board status In Progress, Target version 2.3.0.
+8. Local remote: `https://github.com/K3NT4/lumiri-weather.git`.
+
+Still manual: social preview upload (web UI), environment protection for `wordpress-org`.

@@ -1,6 +1,6 @@
 # Rebranding: Spelhubben Weather → Lumiri Weather
 
-Status: **Implemented on the branch; awaiting review. GitHub changes pending authentication. Not merged, not tagged, not published.**
+Status: **Implemented on the branch; GitHub repository renamed and roadmap updated; awaiting review. Not merged, not tagged, not published.**
 Branch: `chore/rebrand-lumiri-weather`
 Baseline: `main` @ `c5aa92c` (2.2.5)
 
@@ -251,7 +251,7 @@ for sv_SE/nb_NO, no change to stored options or saved content, green CI.
 
 ## 7. Manual actions (cannot be done from the repository)
 
-- GitHub (after `gh auth login`): see "Pending GitHub changes" in [ROADMAP.md](ROADMAP.md). The social preview image can only be uploaded in the web UI (Settings → General → Social preview): `Docs/brand/github-social-preview.png`.
+- GitHub: repository, description, topics, project and milestones are done (see "GitHub changes" in [ROADMAP.md](ROADMAP.md)). The social preview image can only be uploaded in the web UI (Settings → General → Social preview): `Docs/brand/github-social-preview.png`.
 - GitHub environment `wordpress-org`: both publishing workflows now run in it. GitHub creates it automatically on first use without protection; add yourself as required reviewer (Settings → Environments) so every WordPress.org publish needs an approval click.
 - Manual WordPress test (upgrade from 2.2.5, fresh install, editor, widget, providers), section 3.
 - WordPress Plugin Check on the built zip.
@@ -271,7 +271,8 @@ for sv_SE/nb_NO, no change to stored options or saved content, green CI.
 | 2026-12-06 | Publishing safeguards | `6e785a6` |
 | 2026-12-06 | Graphics | `3a25134` |
 | 2026-12-06 | Docs, 2.3.0, rebrand tests | `86b8aa3` |
-| 2026-12-06 | Roadmap, brand guide, this report | see git log |
+| 2026-12-06 | Roadmap, brand guide, this report | `bf3a9b7` |
+| 2026-12-06 | GitHub: repository renamed, description, topics, project, milestones, issues #34–#36, #41, new #42; remote updated | see ROADMAP.md |
 
 ## 9. Result
 
@@ -307,7 +308,7 @@ No data migration was needed: no stored key contains the brand.
 - `.l10n.php` and the block JSON were generated with a custom script instead of `wp i18n make-php/make-json`, because wp-cli could not be downloaded. They match the `.mo` files exactly, and CI's `i18n_test.php` checks them against WordPress' own reader.
 - The `.pot` was edited, not regenerated with `wp i18n make-pot`; line references are unchanged from 2.2.5. Regenerate with wp-cli before the release if possible.
 - Other languages on translate.wordpress.org show the English brand strings until translators update them.
-- Links in readme.txt, README.md and FAQ already point to `K3NT4/lumiri-weather`; they work only after the repository rename. Rename before merging.
+- Never create a new repository named `spelhubben-weather` under K3NT4: it would break GitHub's redirect from the old URL.
 - The brand icon ships under GPLv3 (WordPress.org requires GPL-compatible files); trademark rights are separate.
 
 ### Recommended version
