@@ -6,7 +6,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 if ( function_exists( 'vc_map' ) ) {
     add_action( 'vc_before_init', function() {
         vc_map( array(
-            'name' => __( 'Spelhubben Weather', 'spelhubben-weather' ),
+            'name' => __( 'Lumiri Weather', 'spelhubben-weather' ),
             'base' => 'spelhubben_weather',
             'category' => __( 'Content', 'spelhubben-weather' ),
             'icon' => 'icon-wpb-vc_icon',

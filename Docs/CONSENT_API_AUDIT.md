@@ -1,4 +1,6 @@
-# WordPress Consent API Audit - Spelhubben Weather
+# WordPress Consent API Audit - Lumiri Weather
+
+*Lumiri Weather was called Spelhubben Weather before 2.3.0. Updated for 2.3.0: one User-Agent for all requests, and the WordPress.org plugin list no longer sends the site URL.*
 
 **Audit Date:** May 3, 2026
 **Plugin Version:** 2.1.0
@@ -8,7 +10,7 @@
 
 ## Executive Summary
 
-The Spelhubben Weather plugin follows **best practices** for WordPress Consent API compliance:
+The Lumiri Weather plugin follows **best practices** for WordPress Consent API compliance:
 
 - ✅ **No cookies set** by the plugin itself
 - ✅ **No tracking or analytics** code
@@ -74,7 +76,7 @@ The plugin can call **7 external weather providers**. All calls are **read-only*
 ```php
 // includes/providers.php, sv_vader_smhi_current()
 // URL: https://opendata-download-metfcst.smhi.se/api/category/snow1g/version/1/...
-// User-Agent: "Spelhubben-Weather/<version>"
+// User-Agent: "Lumiri-Weather/<version> (+https://wordpress.org/plugins/spelhubben-weather/)"
 // Data sent: Geographic coordinates only
 // Privacy: Public data endpoint
 ```
@@ -84,7 +86,7 @@ The plugin can call **7 external weather providers**. All calls are **read-only*
 ```php
 // includes/providers.php, line 77
 // URL: https://api.met.no/weatherapi/locationforecast/2.0/compact
-// User-Agent: "Spelhubben-Weather/1.0" + optional contact (from settings)
+// User-Agent: "Lumiri-Weather/<version> (+plugin page)" + optional contact (from settings)
 // Data sent: Geographic coordinates + optional contact info (admin configurable)
 // Privacy: https://www.yr.no/about/terms/
 ```
@@ -94,7 +96,7 @@ The plugin can call **7 external weather providers**. All calls are **read-only*
 ```php
 // includes/providers.php
 // URL: https://api.met.no/weatherapi/nowcast/2.0/complete
-// User-Agent: "Spelhubben-Weather/2.1" + optional contact (from settings)
+// User-Agent: "Lumiri-Weather/<version> (+plugin page)" + optional contact (from settings)
 // Data sent: Geographic coordinates + optional contact info (admin configurable)
 // Privacy: https://www.yr.no/about/terms/
 ```
@@ -131,8 +133,8 @@ The plugin can call **7 external weather providers**. All calls are **read-only*
 ```php
 // includes/class-wporg-plugins.php, line 387
 // URL: https://api.wordpress.org/plugins/info/1.2/
-// Data sent: Plugin showcase query (author: "Spelhubben")
-// User-Agent: "Spelhubben-Weather/1.8.0; " . home_url()
+// Data sent: Plugin showcase query (WordPress.org author account: "spelhubben")
+// User-Agent: "Lumiri-Weather/<version> (+plugin page)" (no site URL since 2.3.0)
 // Privacy: WordPress.org Terms - https://wordpress.org/about/privacy/
 ```
 ✅ **No personal data** - Only fetches public plugin metadata
@@ -156,7 +158,7 @@ The plugin can call **7 external weather providers**. All calls are **read-only*
 
 The **WordPress Consent API** (RFC) is a framework for plugins to declare what consent they require.
 
-**Spelhubben Weather Requirements:**
+**Lumiri Weather Requirements:**
 
 | Consent Type | Required? | Details |
 |--|--|--|
@@ -321,7 +323,7 @@ echo wp_kses_post($html);       // Filtered HTML
 
 ```markdown
 ### Weather Data
-This website uses the "Spelhubben Weather" plugin to display weather 
+This website uses the "Lumiri Weather" plugin to display weather 
 information. Weather data is fetched from one or more external providers:
 - Open-Meteo (https://open-meteo.com)
 - SMHI (Swedish Meteorological Institute)
@@ -361,7 +363,7 @@ If you want transparency, you can:
 
 ## 8. Comparison with Other Plugins
 
-| Feature | Spelhubben Weather | Typical Analytics Plugin | GDPR Cookie Banner |
+| Feature | Lumiri Weather | Typical Analytics Plugin | GDPR Cookie Banner |
 |--|--|--|--|
 | Sets Cookies | ❌ NO | ✅ YES | ✅ YES |
 | Collects Personal Data | ❌ NO | ✅ YES | ✅ YES |
@@ -435,7 +437,7 @@ To verify this audit yourself:
 
 ## 11. Conclusion
 
-**Spelhubben Weather is FULLY COMPLIANT with WordPress Consent API standards and GDPR requirements.**
+**Lumiri Weather is FULLY COMPLIANT with WordPress Consent API standards and GDPR requirements.**
 
 The plugin:
 - ✅ Does not require user consent for operation
@@ -454,4 +456,4 @@ The plugin:
 - **Audit Date:** May 3, 2026
 - **Plugin Version:** 2.1.0
 - **Standards:** WordPress Consent API RFC, GDPR, WCAG
-- **Repository:** [spelhubben-weather](https://github.com/spelhubben/spelhubben-weather)
+- **Repository:** [lumiri-weather](https://github.com/K3NT4/lumiri-weather)

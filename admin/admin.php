@@ -1,6 +1,6 @@
 <?php
 /**
- * Admin bootstrap for Spelhubben Weather
+ * Admin bootstrap for Lumiri Weather
  *
  * Copyright (C) 2026 Spelhubben
  * Licensed under the GNU General Public License v3 (or later)
@@ -121,7 +121,10 @@ if ( ! function_exists( 'sv_vader_handle_export_settings' ) ) {
 
 		check_admin_referer( 'svv_export_settings_action', 'svv_export_settings_nonce' );
 
-		$options  = sv_vader_get_options();
+		// Sensitive values (API keys, tokens, contact details) are only exported
+		// when the administrator ticks the opt-in for this export.
+		$include_sensitive = ! empty( $_POST['svv_export_include_sensitive'] );
+		$options  = sv_vader_build_settings_export( sv_vader_get_options(), $include_sensitive );
 		$json     = wp_json_encode( $options, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE );
 		$filename = 'spelhubben-weather-settings-' . gmdate( 'Ymd-His' ) . '.json';
 
@@ -140,6 +143,27 @@ if ( ! function_exists( 'sv_vader_handle_export_settings' ) ) {
 }
 
 // Import settings handler
+if ( ! function_exists( 'sv_vader_import_error_messages' ) ) {
+	/**
+	 * Fixed import error messages. The redirect carries only a code, so a
+	 * crafted link cannot show arbitrary text in an admin notice.
+	 *
+	 * @return array<string,string>
+	 */
+	function sv_vader_import_error_messages() {
+		return array(
+			'no_file'        => __( 'No file uploaded.', 'spelhubben-weather' ),
+			'invalid_upload' => __( 'Invalid upload.', 'spelhubben-weather' ),
+			'invalid_type'   => __( 'Invalid file type.', 'spelhubben-weather' ),
+			'upload_failed'  => __( 'Upload failed.', 'spelhubben-weather' ),
+			'invalid_size'   => __( 'Invalid file size.', 'spelhubben-weather' ),
+			'unreadable'     => __( 'Could not read file.', 'spelhubben-weather' ),
+			'invalid_json'   => __( 'Invalid JSON.', 'spelhubben-weather' ),
+			'not_settings'   => __( 'The file is not a settings export.', 'spelhubben-weather' ),
+		);
+	}
+}
+
 if ( ! function_exists( 'sv_vader_handle_import_settings' ) ) {
 	function sv_vader_handle_import_settings() {
 		if ( ! current_user_can( 'manage_options' ) ) {
@@ -151,7 +175,7 @@ if ( ! function_exists( 'sv_vader_handle_import_settings' ) ) {
 		$redirect = admin_url( 'admin.php?page=sv-vader' );
 
 		if ( empty( $_FILES['svv_import_file'] ) || ! isset( $_FILES['svv_import_file']['tmp_name'] ) ) {
-			wp_safe_redirect( add_query_arg( array( 'svv_import_status' => 'fail', 'svv_import_msg' => rawurlencode( __( 'No file uploaded.', 'spelhubben-weather' ) ) ), $redirect ) );
+			wp_safe_redirect( add_query_arg( array( 'svv_import_status' => 'fail', 'svv_import_error' => 'no_file' ), $redirect ) );
 			exit;
 		}
 
@@ -162,13 +186,13 @@ if ( ! function_exists( 'sv_vader_handle_import_settings' ) ) {
 
 		// Basic structure validation
 		if ( ! is_array( $file ) || empty( $file['tmp_name'] ) ) {
-			wp_safe_redirect( add_query_arg( array( 'svv_import_status' => 'fail', 'svv_import_msg' => rawurlencode( __( 'No file uploaded.', 'spelhubben-weather' ) ) ), $redirect ) );
+			wp_safe_redirect( add_query_arg( array( 'svv_import_status' => 'fail', 'svv_import_error' => 'no_file' ), $redirect ) );
 			exit;
 		}
 
 		// Ensure this really was uploaded via HTTP POST
 		if ( ! is_uploaded_file( $file['tmp_name'] ) ) {
-			wp_safe_redirect( add_query_arg( array( 'svv_import_status' => 'fail', 'svv_import_msg' => rawurlencode( __( 'Invalid upload.', 'spelhubben-weather' ) ) ), $redirect ) );
+			wp_safe_redirect( add_query_arg( array( 'svv_import_status' => 'fail', 'svv_import_error' => 'invalid_upload' ), $redirect ) );
 			exit;
 		}
 
@@ -176,34 +200,40 @@ if ( ! function_exists( 'sv_vader_handle_import_settings' ) ) {
 		$safe_name = isset( $file['name'] ) ? sanitize_file_name( $file['name'] ) : '';
 		$ext = pathinfo( $safe_name, PATHINFO_EXTENSION );
 		if ( $ext && ! in_array( strtolower( $ext ), array( 'json' ), true ) ) {
-			wp_safe_redirect( add_query_arg( array( 'svv_import_status' => 'fail', 'svv_import_msg' => rawurlencode( __( 'Invalid file type.', 'spelhubben-weather' ) ) ), $redirect ) );
+			wp_safe_redirect( add_query_arg( array( 'svv_import_status' => 'fail', 'svv_import_error' => 'invalid_type' ), $redirect ) );
 			exit;
 		}
 
 		if ( ! empty( $file['error'] ) ) {
-			wp_safe_redirect( add_query_arg( array( 'svv_import_status' => 'fail', 'svv_import_msg' => rawurlencode( __( 'Upload failed.', 'spelhubben-weather' ) ) ), $redirect ) );
+			wp_safe_redirect( add_query_arg( array( 'svv_import_status' => 'fail', 'svv_import_error' => 'upload_failed' ), $redirect ) );
 			exit;
 		}
 
 		$size = isset( $file['size'] ) ? intval( $file['size'] ) : 0;
 		if ( $size <= 0 || $size > 262144 ) { // 256 KB limit
-			wp_safe_redirect( add_query_arg( array( 'svv_import_status' => 'fail', 'svv_import_msg' => rawurlencode( __( 'Invalid file size.', 'spelhubben-weather' ) ) ), $redirect ) );
+			wp_safe_redirect( add_query_arg( array( 'svv_import_status' => 'fail', 'svv_import_error' => 'invalid_size' ), $redirect ) );
 			exit;
 		}
 
 		$payload = file_get_contents( $file['tmp_name'] );
 		if ( $payload === false ) {
-			wp_safe_redirect( add_query_arg( array( 'svv_import_status' => 'fail', 'svv_import_msg' => rawurlencode( __( 'Could not read file.', 'spelhubben-weather' ) ) ), $redirect ) );
+			wp_safe_redirect( add_query_arg( array( 'svv_import_status' => 'fail', 'svv_import_error' => 'unreadable' ), $redirect ) );
 			exit;
 		}
 
 		$data = json_decode( $payload, true );
 		if ( ! is_array( $data ) ) {
-			wp_safe_redirect( add_query_arg( array( 'svv_import_status' => 'fail', 'svv_import_msg' => rawurlencode( __( 'Invalid JSON.', 'spelhubben-weather' ) ) ), $redirect ) );
+			wp_safe_redirect( add_query_arg( array( 'svv_import_status' => 'fail', 'svv_import_error' => 'invalid_json' ), $redirect ) );
 			exit;
 		}
 
-		$sanitized = sv_vader_sanitize_options( $data );
+		$prepared = sv_vader_prepare_settings_import( $data, sv_vader_get_options() );
+		if ( null === $prepared ) {
+			wp_safe_redirect( add_query_arg( array( 'svv_import_status' => 'fail', 'svv_import_error' => 'not_settings' ), $redirect ) );
+			exit;
+		}
+
+		$sanitized = sv_vader_sanitize_options( $prepared );
 		update_option( 'sv_vader_options', $sanitized );
 
 		wp_safe_redirect( add_query_arg( array( 'svv_import_status' => 'ok' ), $redirect ) );
@@ -275,8 +305,8 @@ if ( ! function_exists( 'sv_vader_register_admin_menu' ) ) {
 	function sv_vader_register_admin_menu() {
 		// Top menu – shows Settings page
 		add_menu_page(
-			__( 'Spelhubben Weather', 'spelhubben-weather' ),
-			__( 'Spelhubben Weather', 'spelhubben-weather' ),
+			__( 'Lumiri Weather', 'spelhubben-weather' ),
+			__( 'Lumiri Weather', 'spelhubben-weather' ),
 			'manage_options',
 			'sv-vader', // parent slug (kept for compatibility)
 			'sv_vader_render_settings_page',
@@ -353,7 +383,7 @@ if ( ! function_exists( 'sv_vader_register_settings' ) ) {
 		add_settings_field( 'providers', __( 'Data providers', 'spelhubben-weather' ), 'sv_vader_field_providers', 'sv_vader', 'sv_vader_main' );
 		add_settings_field( 'yr_contact', __( 'Yr contact/UA', 'spelhubben-weather' ), 'sv_vader_field_yr_contact', 'sv_vader', 'sv_vader_main' );
 		// Tides
-		add_settings_field( 'tides', __( 'Tides (tidvatten)', 'spelhubben-weather' ), 'sv_vader_field_tides', 'sv_vader', 'sv_vader_main' );
+		add_settings_field( 'tides', __( 'Tides', 'spelhubben-weather' ), 'sv_vader_field_tides', 'sv_vader', 'sv_vader_main' );
 
 		// ===== Units & Format =====
 		add_settings_section( 'sv_vader_units', __( 'Units & format', 'spelhubben-weather' ), '__return_false', 'sv_vader' );
@@ -479,7 +509,7 @@ function sv_vader_field_map_engine() {
 		'leaflet'    => __( 'Leaflet legacy', 'spelhubben-weather' ),
 		'static'     => __( 'Static fallback', 'spelhubben-weather' ),
 	);
-	echo '<select name="sv_vader_options[map_engine]">';
+	echo '<select name="sv_vader_options[map_engine]" class="svv-select-wide">';
 	foreach ( $engines as $val => $label ) {
 		printf(
 			'<option value="%s"%s>%s</option>',
@@ -528,12 +558,12 @@ function sv_vader_field_providers() {
 	}
 	echo '<p class="description" style="margin:8px 0 6px;">' . esc_html__( 'OpenWeatherMap and WeatherAPI require API keys and are disabled by default on fresh installs. Keys are stored server-side and never exposed to frontend visitors.', 'spelhubben-weather' ) . '</p>';
 	printf(
-		'<label>%s <input type="password" name="sv_vader_options[owm_api_key]" value="%s" class="regular-text" autocomplete="new-password" spellcheck="false" /></label><br>',
+		'<label class="svv-key-field">%s <input type="password" name="sv_vader_options[owm_api_key]" value="%s" class="regular-text" autocomplete="new-password" spellcheck="false" /></label><br>',
 		esc_html__( 'OpenWeatherMap API key', 'spelhubben-weather' ),
 		esc_attr( $o['owm_api_key'] ?? '' )
 	);
 	printf(
-		'<label>%s <input type="password" name="sv_vader_options[weatherapi_api_key]" value="%s" class="regular-text" autocomplete="new-password" spellcheck="false" /></label>',
+		'<label class="svv-key-field">%s <input type="password" name="sv_vader_options[weatherapi_api_key]" value="%s" class="regular-text" autocomplete="new-password" spellcheck="false" /></label>',
 		esc_html__( 'WeatherAPI key', 'spelhubben-weather' ),
 		esc_attr( $o['weatherapi_api_key'] ?? '' )
 	);
@@ -656,7 +686,7 @@ function sv_vader_field_date_format() {
 /**
  * Live preview of shortcode (admin-ajax)
  * - Sanitizes/validates incoming shortcode string so it only
- *   allows a single [spelhubben_weather] or [sv_vader] tag.
+ *   allows a single [spelhubben_weather] or [lumiri_weather] tag.
  */
 add_action( 'wp_ajax_svv_preview_shortcode', function () {
 	if ( ! current_user_can( 'manage_options' ) ) {
@@ -679,8 +709,9 @@ add_action( 'wp_ajax_svv_preview_shortcode', function () {
 	}
 
 	// Allow ONLY our shortcodes and no surrounding HTML/text.
-	// Ex: [spelhubben_weather ...] or [sv_vader ...]
-	if ( ! preg_match( '/^\s*\[(spelhubben_weather|sv_vader)\b[^\]]*\]\s*$/i', $sc ) ) {
+	// Ex: [spelhubben_weather ...] or [lumiri_weather ...]. The legacy
+	// [sv_vader] tag was removed in 1.8.0 and is no longer accepted here.
+	if ( ! preg_match( '/^\s*\[(spelhubben_weather|lumiri_weather)\b[^\]]*\]\s*$/i', $sc ) ) {
 		wp_send_json_error( array( 'message' => 'invalid' ), 400 );
 	}
 
@@ -714,3 +745,52 @@ add_action( 'wp_ajax_svv_load_wporg_showcase', function () {
 		wp_send_json_error( array( 'message' => 'class_not_found' ), 500 );
 	}
 } );
+
+if ( ! function_exists( 'sv_vader_show_former_name' ) ) {
+	/**
+	 * Whether the admin shows "Formerly Spelhubben Weather" (transition period
+	 * after the 2.3.0 rename). Filter `sv_vader_show_former_name` to hide it.
+	 */
+	function sv_vader_show_former_name() {
+		return (bool) apply_filters( 'sv_vader_show_former_name', true );
+	}
+}
+
+if ( ! function_exists( 'sv_vader_render_admin_header' ) ) {
+	/**
+	 * Branded page header shared by all plugin admin pages.
+	 *
+	 * The page title keeps the h1.svv-page-title markup used before 2.3.0.
+	 * The icon has its own dark background, so it reads well with every
+	 * admin colour scheme.
+	 *
+	 * @param string $title Already translated page title.
+	 */
+	function sv_vader_render_admin_header( $title ) {
+		$plugin_file = defined( 'SV_VADER_FILE' ) ? SV_VADER_FILE : __DIR__ . '/../spelhubben-weather.php';
+		$icon_url    = plugins_url( 'assets/brand/lumiri-weather-icon-128.png', $plugin_file );
+		$tagline     = defined( 'SV_VADER_TAGLINE' ) ? SV_VADER_TAGLINE : '';
+		$former      = defined( 'SV_VADER_PLUGIN_FORMER_NAME' ) ? SV_VADER_PLUGIN_FORMER_NAME : '';
+		?>
+		<div class="svv-brand-header">
+			<img class="svv-brand-icon" src="<?php echo esc_url( $icon_url ); ?>" width="48" height="48" alt="" />
+			<div class="svv-brand-text">
+				<h1 class="svv-page-title"><?php echo esc_html( $title ); ?></h1>
+				<p class="svv-brand-tagline">
+					<?php echo esc_html( $tagline ); ?>
+					<?php if ( $former !== '' && sv_vader_show_former_name() ) : ?>
+						<span class="svv-brand-former">
+							<?php
+							/* translators: %s: former plugin name, "Spelhubben Weather". */
+							echo esc_html( sprintf( __( 'Formerly %s', 'spelhubben-weather' ), $former ) );
+							?>
+						</span>
+					<?php endif; ?>
+				</p>
+			</div>
+		</div>
+		<?php // WordPress moves admin notices after this marker instead of into the header. ?>
+		<hr class="wp-header-end" />
+		<?php
+	}
+}

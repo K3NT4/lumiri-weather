@@ -243,7 +243,8 @@
     function setStatus(txt){ if(statusEl){ statusEl.textContent = txt || ''; } }
 
     function renderToFrame(html){
-      var head = '<meta charset="utf-8">';
+      // Theme fonts are not loaded in the preview, so use the WordPress admin font stack.
+      var head = '<meta charset="utf-8"><style>body{margin:12px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Oxygen-Sans,Ubuntu,Cantarell,"Helvetica Neue",sans-serif;}</style>';
       // CSS (front + leaflet etc.)
       (assets.css || []).forEach(function(href){
         head += '<link rel="stylesheet" href="'+ href +'">';
@@ -255,7 +256,16 @@
         return '<script src="'+ src +'"><\/script>';
       }).join('');
       var doc = '<!doctype html><html><head>'+ head +'</head><body>'+ html + bootSVV + scripts +'</body></html>';
+      frame.onload = function(){ fitFrame(); setTimeout(fitFrame, 1500); };
       frame.srcdoc = doc;
+    }
+
+    // Grow the preview to its content (same-origin srcdoc), within sensible limits.
+    function fitFrame(){
+      try {
+        var h = frame.contentDocument.documentElement.scrollHeight;
+        frame.style.height = Math.min(Math.max(h, 200), 900) + 'px';
+      } catch (e) {}
     }
 
     // Optimized debounce with longer timeout to reduce AJAX calls
@@ -328,7 +338,7 @@
       var moonDaily = document.querySelector('.svv-b-moon-daily') && document.querySelector('.svv-b-moon-daily').checked ? true : false;
       var provs = Array.from(document.querySelectorAll('.svv-b-prov:checked')).map(function(i){ return i.value; }).join(',');
       
-      var sc = '[spelhubben_weather';
+      var sc = '[lumiri_weather';
       if (show && show !== 'temp,wind,wind_dir,icon') sc += ' show="' + show + '"';
       if (layout !== 'card') sc += ' layout="' + layout + '"';
       if (theme && theme !== 'auto') sc += ' theme="' + theme + '"';

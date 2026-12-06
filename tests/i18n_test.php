@@ -85,6 +85,8 @@ try {
         check_translation('Waning Crescent', 'Avtagande halvmåne');
         check_translation('Overcast', 'Egen svensk översättning');
         check_translation('Compact', 'Kompakt', 'layout label');
+        check_translation('Swipe or scroll for more hours', 'Svep eller skrolla för fler timmar');
+        check_translation('Lumiri Weather threshold alert', 'Tröskelvarning från Lumiri Weather');
         foreach (['Sun and moon'=>'Sol och måne', 'Forecast insights'=>'Väderinsikter', 'Sunrise'=>'Soluppgång', 'Sunset'=>'Solnedgång', 'Day length'=>'Dagslängd', 'Style preset'=>'Stilprofil', 'Dark'=>'Mörk', 'Weather card'=>'Väderkort', 'Forecast row'=>'Prognosrad', 'Hours:'=>'Timmar:', 'Show tides'=>'Visa tidvatten', 'Share your experience'=>'Dela din upplevelse', 'Leave a review'=>'Lämna ett omdöme'] as $source => $translation) {
             check_translation($source, $translation);
         }
@@ -92,6 +94,8 @@ try {
         $controller->set_locale('nb_NO');
         sv_vader_load_bundled_translations('nb_NO');
         check_translation('Settings', 'Innstillinger');
+        check_translation('Swipe or scroll for more hours', 'Sveip eller rull for flere timer');
+        check_translation('Lumiri Weather threshold alert', 'Terskelvarsel fra Lumiri Weather');
         foreach (['Sun and moon'=>'Sol og måne', 'Forecast insights'=>'Værinnsikt', 'Sunrise'=>'Soloppgang', 'Sunset'=>'Solnedgang', 'Day length'=>'Daglengde', 'Style preset'=>'Stilprofil', 'Dark'=>'Mørk', 'Weather card'=>'Værkort', 'Forecast row'=>'Varselrad', 'Hours:'=>'Timer:', 'Show tides'=>'Vis tidevann', 'Share your experience'=>'Del din opplevelse', 'Leave a review'=>'Skriv en omtale'] as $source => $translation) {
             check_translation($source, $translation);
         }

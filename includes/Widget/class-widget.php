@@ -16,7 +16,7 @@ class SV_Vader_Widget extends WP_Widget {
 
         parent::__construct(
             'sv_vader_widget',
-            __('Spelhubben Weather', 'spelhubben-weather'),
+            __('Lumiri Weather', 'spelhubben-weather'),
             $widget_ops
         );
     }

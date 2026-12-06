@@ -378,6 +378,31 @@ $GLOBALS['svv_remote_responses'] = [
 $empty_current = sv_vader_openmeteo_current('59.3293', '18.0686');
 assert_true(($empty_current['_status'] ?? '') === 'no_data', 'Open-Meteo current reports no_data for empty payloads');
 
+$nowcast_payload = ['properties' => [
+	'meta' => ['radar_coverage' => 'ok'],
+	'timeseries' => [
+		['time' => gmdate('c', time() - 300), 'data' => [
+			'instant' => ['details' => ['air_temperature' => -0.1, 'wind_speed' => 3.8]],
+			'next_1_hours' => ['details' => ['precipitation_amount' => 0]],
+		]],
+		['time' => gmdate('c'), 'data' => ['instant' => ['details' => ['precipitation_rate' => 0.4]]]],
+	],
+]];
+$GLOBALS['svv_remote_responses'] = [['response' => ['code' => 200], 'body' => json_encode($nowcast_payload)]];
+$nowcast = sv_vader_metno_nowcast_current('65.835', '24.136');
+assert_true(
+	$nowcast['_status'] === 'ok' && $nowcast['temp'] === -0.1 && $nowcast['precip'] === 0.0,
+	'MET Nowcast skips closer radar-only steps and keeps the actual one-hour amount'
+);
+
+$nowcast_payload['properties']['meta']['radar_coverage'] = 'no coverage';
+$GLOBALS['svv_remote_responses'] = [['response' => ['code' => 200], 'body' => json_encode($nowcast_payload)]];
+assert_true(
+	sv_vader_metno_nowcast_current('65.835', '24.136') === ['_status' => 'no_coverage'],
+	'MET Nowcast preserves no-coverage status when the provider marks the location out of coverage'
+);
+
+
 $sanitized = sv_vader_sanitize_options([
 	'map_height' => '20',
 	'default_layout' => 'weird',
@@ -631,7 +656,7 @@ assert_true(($GLOBALS['svv_render_asset_calls'][1] ?? null) === [true, 'leaflet'
 $GLOBALS['svv_last_http_args'] = null;
 sv_vader_http_get('https://example.test/', []);
 assert_true(($GLOBALS['svv_last_http_args']['timeout'] ?? 0) === 8, 'sv_vader_http_get applies default timeout');
-assert_true(strpos((string) ($GLOBALS['svv_last_http_args']['user-agent'] ?? ''), 'Spelhubben-Weather/') === 0, 'sv_vader_http_get sets identifying User-Agent');
+assert_true(strpos((string) ($GLOBALS['svv_last_http_args']['user-agent'] ?? ''), 'Lumiri-Weather/') === 0, 'sv_vader_http_get sets identifying User-Agent');
 sv_vader_http_get('https://example.test/', ['timeout' => 3]);
 assert_true(($GLOBALS['svv_last_http_args']['timeout'] ?? 0) === 3, 'sv_vader_http_get allows callers to override timeout');
 
@@ -698,7 +723,7 @@ $wporg_slug_tmp = tempnam(sys_get_temp_dir(), 'svv-wporg-slug-');
 file_put_contents($wporg_slug_tmp, $wporg_slug_script);
 $wporg_slug = trim((string) shell_exec(escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg($wporg_slug_tmp)));
 @unlink($wporg_slug_tmp);
-assert_true($wporg_slug === 'spelhubben-weather', 'WP.org plugin showcase resolves current plugin slug from stable plugin file constant');
+assert_true($wporg_slug === 'spelhubben-weather', 'WP.org plugin showcase uses the stable WordPress.org slug, whatever the checkout folder is called');
 
 assert_true(file_exists(__DIR__ . '/../blocks/spelhubben-weather/index.asset.php'), 'block editor script declares WordPress dependencies');
 

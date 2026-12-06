@@ -15,8 +15,23 @@ if (!function_exists('sv_vader_style_presets')) {
 			'light'      => __( 'Light', 'spelhubben-weather' ),
 			'dark'       => __( 'Dark', 'spelhubben-weather' ),
 			'neutral'    => __( 'Neutral', 'spelhubben-weather' ),
-			'spelhubben' => __( 'Spelhubben', 'spelhubben-weather' ),
+			'spelhubben' => __( 'Lumiri', 'spelhubben-weather' ),
 			'compact'    => __( 'Compact', 'spelhubben-weather' ),
+		];
+	}
+}
+
+/**
+ * Alternative style preset names mapped to their stored key.
+ *
+ * "lumiri" (2.3.0+) selects the brand style whose key stays "spelhubben", so
+ * saved shortcodes, blocks, widgets and the .svv-style-spelhubben CSS class
+ * keep working unchanged.
+ */
+if (!function_exists('sv_vader_style_preset_aliases')) {
+	function sv_vader_style_preset_aliases() : array {
+		return [
+			'lumiri' => 'spelhubben',
 		];
 	}
 }
@@ -33,6 +48,10 @@ if (!function_exists('sv_vader_normalize_style_preset')) {
 			return '';
 		}
 		$key = strtolower(trim((string) $value));
+		$aliases = sv_vader_style_preset_aliases();
+		if (isset($aliases[$key])) {
+			$key = $aliases[$key];
+		}
 		$presets = sv_vader_style_presets();
 		return array_key_exists($key, $presets) ? $key : '';
 	}

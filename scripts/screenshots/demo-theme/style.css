@@ -1,0 +1,83 @@
+/*
+Theme Name: Lumiri Weather Demo
+Description: LocalWP showcase theme for Lumiri Weather.
+Version: 1.0
+*/
+:root {
+  color-scheme: light;
+  --navy: #07162b;
+  --cyan: #66e4f2;
+  --yellow: #ffcd53;
+  --muted: #becfe2;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: radial-gradient(ellipse at 87% 2%, #102e4c, transparent 56%), var(--navy);
+  color: #f7fbff;
+  font: 16px/1.55 system-ui, sans-serif;
+}
+.demo-shell { width: min(1120px, calc(100% - 72px)); margin-inline: auto; }
+.demo-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  padding: 18px 0;
+  border-bottom: 1px solid #28465c;
+}
+.demo-logo { display: flex; padding: 2px 0; }
+.demo-logo img { width: 112px; height: auto; }
+.demo-nav { display: flex; flex-wrap: wrap; gap: 4px 10px; }
+.demo-nav a {
+  padding: 7px 10px;
+  color: var(--muted);
+  font-size: .9rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 6px;
+}
+.demo-nav a:hover, .demo-nav a[aria-current="page"] { color: var(--cyan); background: #12344c; }
+.demo-main { padding: 28px 0 34px; }
+.demo-main h1 {
+  margin: 0 0 18px;
+  color: #f7fbff;
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  line-height: 1.08;
+  letter-spacing: -.045em;
+}
+.demo-main h1::after {
+  content: "";
+  display: block;
+  width: 40px;
+  height: 3px;
+  margin-top: 16px;
+  border-radius: 100px;
+  background: var(--yellow);
+}
+.demo-intro { max-width: 66ch; margin: -4px 0 20px; color: var(--muted); }
+.demo-main .sv-vader { width: 100%; max-width: none; margin: 0; }
+.demo-columns { display: grid; grid-template-columns: 1.12fr 1fr; gap: 36px; }
+.demo-column { display: grid; align-content: start; gap: 16px; min-width: 0; }
+.demo-column h2 { margin: 0; font-size: 1.25rem; color: var(--cyan); }
+.demo-column p { margin: 0; color: var(--muted); }
+.demo-column a { color: var(--cyan); }
+:focus-visible { outline: 2px solid #26b5d7; outline-offset: 3px; }
+
+@media (min-width: 960px) {
+  .demo-main .svv-comparison-grid { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; }
+}
+
+@media (max-width: 700px) {
+  .demo-shell { width: calc(100% - 28px); }
+  .demo-header { padding: 12px 0; gap: 8px; }
+  .demo-logo img { width: 84px; }
+  .demo-nav { gap: 2px; }
+  .demo-nav a { padding: 4px 7px; font-size: .8rem; }
+  .demo-main { padding: 18px 0 24px; }
+  .demo-main h1 { margin-bottom: 14px; }
+  .demo-main h1::after { margin-top: 10px; }
+  .demo-columns { grid-template-columns: 1fr; gap: 22px; }
+}

@@ -1,6 +1,7 @@
 <?php
 // includes/class-assets.php
 if (!defined('ABSPATH')) exit;
+require_once __DIR__ . '/brand.php';
 
 class SV_Vader_Assets {
 
@@ -243,7 +244,7 @@ class SV_Vader_Assets {
      * plugin output (shortcode, block, or legacy names)?
      */
     private function content_has_plugin_output() {
-        $shortcodes = ['sv-vader', 'spelhubben_weather'];
+        $shortcodes = array_merge(['sv-vader'], sv_vader_shortcode_tags());
         $blocks     = ['spelhubben-weather/spelhubben-weather', 'sv/vader'];
 
         $check = function ( $p ) use ( $shortcodes, $blocks ) {

@@ -134,9 +134,9 @@ if ( ! function_exists( 'sv_vader_render_setup_card' ) ) {
 
 			<h3 style="margin:16px 0 6px;"><?php esc_html_e( 'Show the weather on your site', 'spelhubben-weather' ); ?></h3>
 			<ol style="margin:0 0 12px 18px;">
-				<li><?php esc_html_e( 'Block: edit a page, click Add block and search for "Spelhubben Weather".', 'spelhubben-weather' ); ?></li>
-				<li><?php echo wp_kses( __( 'Shortcode: paste <code>[spelhubben_weather place="Stockholm"]</code> in a page, post or text widget.', 'spelhubben-weather' ), [ 'code' => [] ] ); ?></li>
-				<li><?php esc_html_e( 'Widget: go to Appearance → Widgets and add "Spelhubben Weather" to a sidebar.', 'spelhubben-weather' ); ?></li>
+				<li><?php esc_html_e( 'Block: edit a page, click Add block and search for "Lumiri Weather".', 'spelhubben-weather' ); ?></li>
+				<li><?php echo wp_kses( __( 'Shortcode: paste <code>[lumiri_weather place="Stockholm"]</code> in a page, post or text widget.', 'spelhubben-weather' ), [ 'code' => [] ] ); ?></li>
+				<li><?php esc_html_e( 'Widget: go to Appearance → Widgets and add "Lumiri Weather" to a sidebar.', 'spelhubben-weather' ); ?></li>
 			</ol>
 			<p class="description">
 				<?php esc_html_e( 'Good to know: maps need no API key, but visitors load map tiles from OpenStreetMap. If you use a caching or optimization plugin, clear its cache after changing settings. Your theme must call wp_footer() for scripts to load.', 'spelhubben-weather' ); ?>
@@ -164,7 +164,7 @@ if ( ! function_exists( 'sv_vader_activation_notice' ) ) {
 		?>
 		<div class="notice notice-info is-dismissible">
 			<p>
-				<strong><?php esc_html_e( 'Spelhubben Weather is installed.', 'spelhubben-weather' ); ?></strong>
+				<strong><?php esc_html_e( 'Lumiri Weather is installed.', 'spelhubben-weather' ); ?></strong>
 				<?php esc_html_e( 'Open the settings to check the requirements, pick your place and providers, and see how to add the weather to your site.', 'spelhubben-weather' ); ?>
 				<a class="button button-primary" style="margin-left:8px;" href="<?php echo esc_url( admin_url( 'admin.php?page=sv-vader' ) ); ?>"><?php esc_html_e( 'Get started', 'spelhubben-weather' ); ?></a>
 			</p>

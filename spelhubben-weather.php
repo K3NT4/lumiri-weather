@@ -1,15 +1,19 @@
 <?php
 /**
- * Plugin Name: Spelhubben Weather
+ * Plugin Name: Lumiri Weather
  * Description: Current weather and forecasts with smart maps, sun and moon information, forecast insights, layouts and style presets. Supports shortcodes, Gutenberg blocks and patterns, and classic widgets.
- * Version: 2.2.5
- * Author: Spelhubben
+ * Version: 2.3.0
+ * Author: Lumiri
  * Text Domain: spelhubben-weather
  * Domain Path: /languages
  * Requires at least: 6.8
  * Requires PHP: 7.4
  * License: GPLv3 or later
  * License URI: https://www.gnu.org/licenses/gpl-3.0.html
+ *
+ * Lumiri Weather was formerly published as Spelhubben Weather. The WordPress.org
+ * slug, plugin folder, main file name and text domain stay "spelhubben-weather"
+ * so existing installations keep receiving updates.
  */
 /*
  * Copyright (C) 2026 Spelhubben
@@ -29,7 +33,7 @@ if ( ! defined( 'SV_VADER_PATH' ) ) {
 	define( 'SV_VADER_PATH', plugin_dir_path( __FILE__ ) );
 }
 if ( ! defined( 'SV_VADER_VER' ) ) {
-	define( 'SV_VADER_VER', '2.2.5' );
+	define( 'SV_VADER_VER', '2.3.0' );
 }
 if ( ! defined( 'SV_VADER_DIR' ) ) {
 	define( 'SV_VADER_DIR', SV_VADER_PATH );
@@ -75,6 +79,7 @@ register_activation_hook(
 
 // ── Base includes (non-autoloaded files).
 require_once SV_VADER_DIR . 'includes/constants.php';      // Configuration constants (v1.8.3+).
+require_once SV_VADER_DIR . 'includes/brand.php';          // Brand helpers and stable identifiers (v2.3.0+).
 require_once SV_VADER_DIR . 'includes/i18n.php';           // Language helpers.
 require_once SV_VADER_DIR . 'includes/options.php';
 require_once SV_VADER_DIR . 'includes/presets.php';

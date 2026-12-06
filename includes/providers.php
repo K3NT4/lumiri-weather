@@ -1,6 +1,7 @@
 <?php
 // includes/providers.php - Weather data providers and normalization functions
 if (!defined('ABSPATH')) exit;
+require_once __DIR__ . '/brand.php';
 
 /**
  * Helper: Check if remote response is valid
@@ -20,10 +21,9 @@ if (!function_exists('sv_vader_http_get')) {
      * MET Norway). Callers may override any argument.
      */
     function sv_vader_http_get($url, $args = []) {
-        $ver = defined('SV_VADER_VER') ? SV_VADER_VER : '2';
         $defaults = [
             'timeout'    => 8,
-            'user-agent' => 'Spelhubben-Weather/' . $ver,
+            'user-agent' => sv_vader_user_agent(),
         ];
         return wp_remote_get($url, array_merge($defaults, (array) $args));
     }
@@ -247,8 +247,7 @@ if (!function_exists('sv_vader_smhi_parse_snow1g')) {
 
 if (!function_exists('sv_vader_yr_current')) {
     function sv_vader_yr_current($lat, $lon, $contactUA = '') {
-        $ua = 'Spelhubben-Weather/1.0';
-        if ($contactUA) $ua .= ' (' . $contactUA . ')';
+        $ua = sv_vader_user_agent($contactUA);
 
         $url = add_query_arg(['lat' => $lat, 'lon' => $lon], 'https://api.met.no/weatherapi/locationforecast/2.0/compact');
 
@@ -289,8 +288,7 @@ if (!function_exists('sv_vader_metno_nowcast_current')) {
      * MET Norway Nowcast 2.0. Best short-term forecast in Nordic radar coverage.
      */
     function sv_vader_metno_nowcast_current($lat, $lon, $contactUA = '') {
-        $ua = 'Spelhubben-Weather/2.1';
-        if ($contactUA) $ua .= ' (' . $contactUA . ')';
+        $ua = sv_vader_user_agent($contactUA);
 
         $url = add_query_arg([
             'lat' => $lat,
@@ -317,24 +315,30 @@ if (!function_exists('sv_vader_metno_nowcast_current')) {
         }
 
         $j = json_decode(wp_remote_retrieve_body($res), true);
-        if (empty($j['properties']['timeseries'][0])) {
-            return ['_status' => 'no_data'];
-        }
-
         $meta = $j['properties']['meta'] ?? [];
         $coverage = strtolower((string)($meta['radar_coverage'] ?? ($meta['radarCoverage'] ?? '')));
-        $status = 'ok';
         if (strpos($coverage, 'no coverage') !== false) {
-            $status = 'no_coverage';
-        } elseif (strpos($coverage, 'temporarily') !== false) {
-            $status = 'request_failed';
+            return ['_status' => 'no_coverage'];
+        }
+        if (strpos($coverage, 'temporarily') !== false) {
+            return ['_status' => 'request_failed'];
         }
 
         $now = current_time('timestamp', true);
         $nearest = null; $mindiff = PHP_INT_MAX;
-        foreach ($j['properties']['timeseries'] as $ts) {
+        foreach (($j['properties']['timeseries'] ?? []) as $ts) {
             $t = strtotime($ts['time'] ?? '');
             if (!$t) continue;
+
+            // Radar-only forecast steps can contain precipitation_rate alone.
+            // That rate is not the one-hour amount used by the weather card.
+            $instant = $ts['data']['instant']['details'] ?? [];
+            $amount = $ts['data']['next_1_hours']['details']['precipitation_amount'] ?? null;
+            if ($amount === null && !isset($instant['air_temperature']) && !isset($instant['wind_speed'])
+                && !isset($instant['wind_from_direction']) && !isset($instant['cloud_area_fraction'])) {
+                continue;
+            }
+
             $diff = abs($t - $now);
             if ($diff < $mindiff) { $mindiff = $diff; $nearest = $ts; }
         }
@@ -345,7 +349,7 @@ if (!function_exists('sv_vader_metno_nowcast_current')) {
         $summary = $nearest['data']['next_1_hours']['summary'] ?? [];
         $symbol = isset($summary['symbol_code']) ? sanitize_text_field($summary['symbol_code']) : '';
 
-        $out = [
+        return [
             'temp'     => isset($inst['air_temperature']) ? floatval($inst['air_temperature']) : null,
             'wind'     => isset($inst['wind_speed']) ? floatval($inst['wind_speed']) : null,
             'wind_dir' => isset($inst['wind_from_direction']) ? floatval($inst['wind_from_direction']) : null,
@@ -353,12 +357,8 @@ if (!function_exists('sv_vader_metno_nowcast_current')) {
             'cloud'    => isset($inst['cloud_area_fraction']) ? intval(round($inst['cloud_area_fraction'])) : null,
             'code'     => function_exists('sv_vader_symbol_code_to_wmo') ? sv_vader_symbol_code_to_wmo($symbol) : null,
             'desc'     => $symbol ? str_replace('_', ' ', $symbol) : null,
-            '_status'  => $status,
+            '_status'  => 'ok',
         ];
-
-        return ($out['temp']===null && $out['wind']===null && $out['wind_dir']===null && $out['precip']===null && $out['cloud']===null)
-            ? ['_status' => $status === 'ok' ? 'no_data' : $status]
-            : $out;
     }
 }
 
@@ -404,7 +404,7 @@ if (!function_exists('sv_vader_fmi_current')) {
             'bbox'           => $bbox,
         ], 'https://opendata.fmi.fi/wfs');
 
-        $res = sv_vader_http_get($url, ['user-agent'=>'Spelhubben-Weather/1.0 (FMI WFS)']);
+        $res = sv_vader_http_get($url);
         $remote_status = sv_vader_remote_error_status($res, 200);
         if ($remote_status !== '') return ['_status' => $remote_status];
 
@@ -874,7 +874,11 @@ if (!function_exists('sv_vader_provider_status_label')) {
             $end = gmdate('Ymd', time() + 2 * DAY_IN_SECONDS);
             $pred_url = add_query_arg([
                 'product' => 'predictions',
-                'application' => 'spelhubben-weather',
+                'application' => 'lumiri-weather',
+                // Required by NOAA CO-OPS: without a datum the API answers
+                // HTTP 400 "Datum cannot be null or empty". MLLW is the
+                // standard chart datum for US tide predictions.
+                'datum' => 'MLLW',
                 'begin_date' => $start,
                 'end_date' => $end,
                 'station' => $station,

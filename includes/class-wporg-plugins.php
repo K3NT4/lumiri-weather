@@ -3,9 +3,10 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
+require_once __DIR__ . '/brand.php';
 
 /**
- * Handles fetching and rendering "Other plugins by Spelhubben" cards from WP.org.
+ * Handles fetching and rendering "More plugins by Lumiri" cards from WP.org.
  */
 if ( ! class_exists( 'SV_Vader_WPOrg_Plugins' ) ) {
 
@@ -20,7 +21,7 @@ if ( ! class_exists( 'SV_Vader_WPOrg_Plugins' ) ) {
 		 * Enqueue required assets (plugin cards + thickbox) and scoped CSS.
 		 */
 		public function enqueue_assets( $hook ) {
-			// Only needed on Spelhubben Weather admin pages
+			// Only needed on Lumiri Weather admin pages
 			if ( strpos( $hook, 'sv-vader' ) === false ) {
 				return;
 			}
@@ -224,7 +225,7 @@ if ( ! class_exists( 'SV_Vader_WPOrg_Plugins' ) ) {
 
 			ob_start();
 
-			echo '<p style="margin:0 0 20px 0; font-weight:600; font-size:16px;">' . esc_html__( 'Other plugins by Spelhubben:', 'spelhubben-weather' ) . '</p>';
+			echo '<p style="margin:0 0 20px 0; font-weight:600; font-size:16px;">' . esc_html__( 'More plugins by Lumiri:', 'spelhubben-weather' ) . '</p>';
 
 			echo '<div class="svv-plugin-cards plugin-install">';
 
@@ -395,7 +396,7 @@ if ( ! class_exists( 'SV_Vader_WPOrg_Plugins' ) ) {
 				array(
 				'timeout'     => 8,
 				'redirection' => 3,
-				'user-agent'  => 'Spelhubben-Weather/1.8.0; ' . home_url( '/' ),
+				'user-agent'  => sv_vader_user_agent(),
 			)
 		);
 
@@ -525,15 +526,13 @@ if ( ! class_exists( 'SV_Vader_WPOrg_Plugins' ) ) {
 
 		/**
 		 * Get current plugin slug to exclude from showcase.
+		 *
+		 * Uses the stable WordPress.org slug, not the installation folder: a
+		 * GitHub download or a renamed checkout (e.g. "lumiri-weather-main")
+		 * would otherwise list this plugin as one of the "more plugins".
 		 */
 		private function get_current_plugin_slug() {
-			// Get the current plugin's file path (spelhubben-weather.php)
-			if ( defined( 'SV_VADER_FILE' ) ) {
-				return basename( dirname( SV_VADER_FILE ) );
-			}
-
-			// Fallback when this class is loaded in isolation from includes/.
-			return basename( dirname( dirname( __FILE__ ) ) );
+			return sv_vader_wporg_slug();
 		}
 	}
 }
