@@ -34,7 +34,7 @@ if ( ! function_exists( 'sv_vader_render_settings_page' ) ) {
 		// phpcs:enable WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
 		?>
 		<div class="wrap svv-admin-wrap">
-			<h1 class="svv-page-title"><?php esc_html_e( 'Spelhubben Weather – Settings', 'spelhubben-weather' ); ?></h1>
+			<?php sv_vader_render_admin_header( __( 'Lumiri Weather – Settings', 'spelhubben-weather' ) ); ?>
 			<p class="svv-subheader"><?php esc_html_e( 'Tune defaults, providers and formatting. Shortcodes now live on their own page.', 'spelhubben-weather' ); ?></p>
 
 			<div class="svv-toolbar">
@@ -153,7 +153,7 @@ if ( ! function_exists( 'sv_vader_render_settings_page' ) ) {
 						(function(){
 							const svvTips = <?php echo wp_json_encode( array(
 								__( 'Use the Shortcodes page to quickly copy examples and see supported attributes.', 'spelhubben-weather' ),
-								__( 'Change icon style in Settings → Spelhubben Weather → Icon style to try different themes.', 'spelhubben-weather' ),
+								__( 'Change icon style in Settings → Lumiri Weather → Icon style to try different themes.', 'spelhubben-weather' ),
 								__( 'Enable the smart map to use OpenLayers first, Leaflet legacy when selected, or a static fallback if scripts are blocked.', 'spelhubben-weather' ),
 								__( 'Shortcodes support a `layout` attribute to switch between compact and detailed views.', 'spelhubben-weather' )
 							) ); ?>;
@@ -176,14 +176,14 @@ if ( ! function_exists( 'sv_vader_render_settings_page' ) ) {
 
 			<div class="svv-card">
 				<h2 class="svv-card-title"><?php esc_html_e('Share your experience', 'spelhubben-weather'); ?></h2>
-				<p><?php esc_html_e('Have you tried Spelhubben Weather? We would appreciate an honest rating or review on WordPress.org. Your feedback helps us improve the plugin.', 'spelhubben-weather'); ?></p>
+				<p><?php esc_html_e('Have you tried Lumiri Weather? We would appreciate an honest rating or review on WordPress.org. Your feedback helps us improve the plugin.', 'spelhubben-weather'); ?></p>
 				<a class="button button-secondary" href="https://wordpress.org/plugins/spelhubben-weather/#reviews" target="_blank" rel="noopener noreferrer"><?php esc_html_e('Leave a review', 'spelhubben-weather'); ?></a>
 			</div>
 
-			<!-- More plugins by Spelhubben - lazy loaded -->
+			<!-- More plugins by Lumiri - lazy loaded -->
 			<div id="svv-plugin-showcase" style="margin-top: 30px; margin-bottom: 20px;">
 				<p style="color: #666; font-style: italic;">
-					<?php esc_html_e( 'Loading other Spelhubben plugins…', 'spelhubben-weather' ); ?>
+					<?php esc_html_e( 'Loading more plugins by Lumiri…', 'spelhubben-weather' ); ?>
 				</p>
 			</div>
 			<script>

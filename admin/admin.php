@@ -1,6 +1,6 @@
 <?php
 /**
- * Admin bootstrap for Spelhubben Weather
+ * Admin bootstrap for Lumiri Weather
  *
  * Copyright (C) 2026 Spelhubben
  * Licensed under the GNU General Public License v3 (or later)
@@ -275,8 +275,8 @@ if ( ! function_exists( 'sv_vader_register_admin_menu' ) ) {
 	function sv_vader_register_admin_menu() {
 		// Top menu – shows Settings page
 		add_menu_page(
-			__( 'Spelhubben Weather', 'spelhubben-weather' ),
-			__( 'Spelhubben Weather', 'spelhubben-weather' ),
+			__( 'Lumiri Weather', 'spelhubben-weather' ),
+			__( 'Lumiri Weather', 'spelhubben-weather' ),
 			'manage_options',
 			'sv-vader', // parent slug (kept for compatibility)
 			'sv_vader_render_settings_page',
@@ -714,3 +714,50 @@ add_action( 'wp_ajax_svv_load_wporg_showcase', function () {
 		wp_send_json_error( array( 'message' => 'class_not_found' ), 500 );
 	}
 } );
+
+if ( ! function_exists( 'sv_vader_show_former_name' ) ) {
+	/**
+	 * Whether the admin shows "Formerly Spelhubben Weather" (transition period
+	 * after the 2.3.0 rename). Filter `sv_vader_show_former_name` to hide it.
+	 */
+	function sv_vader_show_former_name() {
+		return (bool) apply_filters( 'sv_vader_show_former_name', true );
+	}
+}
+
+if ( ! function_exists( 'sv_vader_render_admin_header' ) ) {
+	/**
+	 * Branded page header shared by all plugin admin pages.
+	 *
+	 * The page title keeps the h1.svv-page-title markup used before 2.3.0.
+	 * The icon has its own dark background, so it reads well with every
+	 * admin colour scheme.
+	 *
+	 * @param string $title Already translated page title.
+	 */
+	function sv_vader_render_admin_header( $title ) {
+		$plugin_file = defined( 'SV_VADER_FILE' ) ? SV_VADER_FILE : __DIR__ . '/../spelhubben-weather.php';
+		$icon_url    = plugins_url( 'assets/brand/lumiri-weather-icon-128.png', $plugin_file );
+		$tagline     = defined( 'SV_VADER_TAGLINE' ) ? SV_VADER_TAGLINE : '';
+		$former      = defined( 'SV_VADER_PLUGIN_FORMER_NAME' ) ? SV_VADER_PLUGIN_FORMER_NAME : '';
+		?>
+		<div class="svv-brand-header">
+			<img class="svv-brand-icon" src="<?php echo esc_url( $icon_url ); ?>" width="48" height="48" alt="" />
+			<div class="svv-brand-text">
+				<h1 class="svv-page-title"><?php echo esc_html( $title ); ?></h1>
+				<p class="svv-brand-tagline">
+					<?php echo esc_html( $tagline ); ?>
+					<?php if ( $former !== '' && sv_vader_show_former_name() ) : ?>
+						<span class="svv-brand-former">
+							<?php
+							/* translators: %s: former plugin name, "Spelhubben Weather". */
+							echo esc_html( sprintf( __( 'Formerly %s', 'spelhubben-weather' ), $former ) );
+							?>
+						</span>
+					<?php endif; ?>
+				</p>
+			</div>
+		</div>
+		<?php
+	}
+}

@@ -1,6 +1,6 @@
 <?php
 /**
- * Core plugin class for Spelhubben Weather
+ * Core plugin class for Lumiri Weather
  *
  * Copyright (C) 2026 Spelhubben
  * Licensed under the GNU General Public License v3 (or later)

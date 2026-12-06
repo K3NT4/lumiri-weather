@@ -1,11 +1,11 @@
 {
   "apiVersion": 3,
   "name": "spelhubben-weather/spelhubben-weather",
-  "title": "Spelhubben Weather",
+  "title": "Lumiri Weather",
   "category": "widgets",
   "icon": "cloud",
-  "description": "Current weather and optional daily forecast with map, subtle animations, and multiple layouts.",
-  "keywords": ["weather", "forecast", "map"],
+  "description": "Multiple sources. One weather experience. Current weather and optional forecast with map and multiple layouts.",
+  "keywords": ["weather", "forecast", "map", "lumiri", "spelhubben"],
   "textdomain": "spelhubben-weather",
   "supports": { "html": false },
   "attributes": {

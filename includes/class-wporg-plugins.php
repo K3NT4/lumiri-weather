@@ -5,7 +5,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Handles fetching and rendering "Other plugins by Spelhubben" cards from WP.org.
+ * Handles fetching and rendering "More plugins by Lumiri" cards from WP.org.
  */
 if ( ! class_exists( 'SV_Vader_WPOrg_Plugins' ) ) {
 
@@ -20,7 +20,7 @@ if ( ! class_exists( 'SV_Vader_WPOrg_Plugins' ) ) {
 		 * Enqueue required assets (plugin cards + thickbox) and scoped CSS.
 		 */
 		public function enqueue_assets( $hook ) {
-			// Only needed on Spelhubben Weather admin pages
+			// Only needed on Lumiri Weather admin pages
 			if ( strpos( $hook, 'sv-vader' ) === false ) {
 				return;
 			}
@@ -224,7 +224,7 @@ if ( ! class_exists( 'SV_Vader_WPOrg_Plugins' ) ) {
 
 			ob_start();
 
-			echo '<p style="margin:0 0 20px 0; font-weight:600; font-size:16px;">' . esc_html__( 'Other plugins by Spelhubben:', 'spelhubben-weather' ) . '</p>';
+			echo '<p style="margin:0 0 20px 0; font-weight:600; font-size:16px;">' . esc_html__( 'More plugins by Lumiri:', 'spelhubben-weather' ) . '</p>';
 
 			echo '<div class="svv-plugin-cards plugin-install">';
 

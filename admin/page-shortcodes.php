@@ -67,13 +67,13 @@ if ( ! function_exists( 'sv_vader_render_shortcodes_page' ) ) {
 		}
 		?>
 		<div class="wrap svv-admin-wrap">
-			<h1 class="svv-page-title"><?php esc_html_e( 'Spelhubben Weather – Shortcodes', 'spelhubben-weather' ); ?></h1>
+			<?php sv_vader_render_admin_header( __( 'Lumiri Weather – Shortcodes', 'spelhubben-weather' ) ); ?>
 			<p class="svv-subheader"><?php esc_html_e( 'Copy & paste ready-made snippets. Click “Copy” to put a shortcode on your clipboard.', 'spelhubben-weather' ); ?></p>
 
 			<?php // Experimental tide notice: show only when enabled in settings and visible in admin UI ?>
 			<?php if ( ! empty( $opts['tides_enabled'] ) && ! empty( $opts['tides_admin_visible'] ) ) : ?>
 			<div class="notice notice-warning is-dismissible" style="margin-top:12px;">
-				<p><strong><?php esc_html_e( 'Tide data (experimental)', 'spelhubben-weather' ); ?></strong> — <?php esc_html_e( 'Tide support is experimental. Enable and configure under Settings → Spelhubben Weather → Tide provider. Use extras="tides" or tides="1" in shortcodes to display tide events.', 'spelhubben-weather' ); ?></p>
+				<p><strong><?php esc_html_e( 'Tide data (experimental)', 'spelhubben-weather' ); ?></strong> — <?php esc_html_e( 'Tide support is experimental. Enable and configure under Settings → Lumiri Weather → Tide provider. Use extras="tides" or tides="1" in shortcodes to display tide events.', 'spelhubben-weather' ); ?></p>
 			</div>
 			<?php endif; ?>
 
@@ -285,7 +285,7 @@ if ( ! function_exists( 'sv_vader_render_shortcodes_page' ) ) {
 						<?php if ( ! empty( $opts['tides_enabled'] ) ) : ?>
 						<div class="svv-help svv-card" style="margin-bottom:12px; padding:12px; background:#fff; border:1px solid #eee;">
 							<h3 style="margin-top:0; font-size:14px;"><?php esc_html_e( 'Tide data (experimental)', 'spelhubben-weather' ); ?></h3>
-							<p class="description"><?php esc_html_e( 'Enable tide data in Settings → Spelhubben Weather. Supported providers: WorldTides (global), NOAA (US only) or a custom endpoint.', 'spelhubben-weather' ); ?></p>
+							<p class="description"><?php esc_html_e( 'Enable tide data in Settings → Lumiri Weather. Supported providers: WorldTides (global), NOAA (US only) or a custom endpoint.', 'spelhubben-weather' ); ?></p>
 							<p><strong><?php esc_html_e( 'Shortcode examples:', 'spelhubben-weather' ); ?></strong></p>
 							<ul>
 								<li><code>[spelhubben_weather place="Gothenburg" extras="tides"]</code> — <?php esc_html_e( 'Show tide events for a place.', 'spelhubben-weather' ); ?></li>

@@ -232,3 +232,12 @@ button.svv-copy-btn.is-copied, .svv-preview-copy.is-copied{ border-color:var(--s
 .svv-field-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
 .svv-field-row label { font-size: 13px; color: var(--svv-muted); }
 .svv-field-row input[type="number"] { width: 80px; border-radius: 6px; border: 1px solid var(--svv-border); background: var(--svv-bg); color: var(--svv-text); }
+
+/* Lumiri Weather brand header (2.3.0) */
+.svv-brand-header{ display:flex; align-items:center; gap:14px; margin:0 0 14px; }
+.svv-brand-icon{ width:48px; height:48px; border-radius:12px; flex:0 0 auto; box-shadow: var(--svv-shadow-2); }
+.svv-brand-text{ min-width:0; }
+.svv-brand-header .svv-page-title{ margin:0; padding:0; }
+.svv-brand-tagline{ margin:2px 0 0; color:var(--svv-muted); font-size:13px; }
+.svv-brand-former{ margin-left:6px; padding-left:8px; border-left:1px solid var(--svv-border); }
+@media (max-width:600px){ .svv-brand-former{ display:block; margin:2px 0 0; padding:0; border:0; } }

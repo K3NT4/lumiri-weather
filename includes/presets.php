@@ -15,7 +15,7 @@ if (!function_exists('sv_vader_style_presets')) {
 			'light'      => __( 'Light', 'spelhubben-weather' ),
 			'dark'       => __( 'Dark', 'spelhubben-weather' ),
 			'neutral'    => __( 'Neutral', 'spelhubben-weather' ),
-			'spelhubben' => __( 'Spelhubben', 'spelhubben-weather' ),
+			'spelhubben' => __( 'Lumiri', 'spelhubben-weather' ),
 			'compact'    => __( 'Compact', 'spelhubben-weather' ),
 		];
 	}

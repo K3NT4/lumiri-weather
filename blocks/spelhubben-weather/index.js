@@ -48,7 +48,7 @@
     { label: __( 'Light', 'spelhubben-weather' ), value: 'light' },
     { label: __( 'Dark', 'spelhubben-weather' ), value: 'dark' },
     { label: __( 'Neutral', 'spelhubben-weather' ), value: 'neutral' },
-    { label: __( 'Spelhubben', 'spelhubben-weather' ), value: 'spelhubben' },
+    { label: __( 'Lumiri', 'spelhubben-weather' ), value: 'spelhubben' },
     { label: __( 'Compact', 'spelhubben-weather' ), value: 'compact' },
   ];
 
@@ -177,7 +177,7 @@
               label: __( 'Show tides (tidvatten)', 'spelhubben-weather' ),
               checked: !! attributes.tides,
               onChange: ( v ) => setAttributes( { tides: !! v } ),
-              help: __( 'Requires tide support enabled in plugin settings. Provider and API key are configured under Settings → Spelhubben Weather.', 'spelhubben-weather' ),
+              help: __( 'Requires tide support enabled in plugin settings. Provider and API key are configured under Settings → Lumiri Weather.', 'spelhubben-weather' ),
             } )
           ),
           el(
@@ -244,7 +244,7 @@
           bp,
           ServerSideRender
             ? el( ServerSideRender, { block: 'spelhubben-weather/spelhubben-weather', attributes } )
-            : el( 'p', null, __( 'Spelhubben Weather preview (ServerSideRender unavailable). Save/update to view.', 'spelhubben-weather' ) )
+            : el( 'p', null, __( 'Lumiri Weather preview (ServerSideRender unavailable). Save/update to view.', 'spelhubben-weather' ) )
         )
       );
     },

@@ -54,7 +54,7 @@ if ( ! function_exists( 'sv_vader_render_performance_page' ) ) {
 		$leaflet_ok = file_exists( SV_VADER_DIR . 'assets/vendor/leaflet/leaflet.js' ) && file_exists( SV_VADER_DIR . 'assets/vendor/leaflet/leaflet.css' );
 		?>
 		<div class="wrap svv-admin-wrap">
-			<h1 class="svv-page-title"><?php esc_html_e( 'Spelhubben Weather – Performance', 'spelhubben-weather' ); ?></h1>
+			<?php sv_vader_render_admin_header( __( 'Lumiri Weather – Performance', 'spelhubben-weather' ) ); ?>
 			<p class="svv-subheader"><?php esc_html_e( 'Cache efficiency, API usage and recent updates.', 'spelhubben-weather' ); ?></p>
 
 			<div class="svv-toolbar">
@@ -113,7 +113,7 @@ if ( ! function_exists( 'sv_vader_render_performance_page' ) ) {
 							<?php echo esc_html($report ? ($map_messages[$report['code']] ?? $report['code']) . ' (' . $report['code'] . '; ' . $report['requested'] . '; ' . gmdate('Y-m-d H:i:s', $report['time']) . ' UTC)' : __('Not reported', 'spelhubben-weather')); ?></p>
 						<?php endforeach; ?>
 						<p class="description"><?php esc_html_e( 'Reports come from administrator visits to the frontend, expire after seven days and may describe an instance-specific engine override. No report does not prove that maps work or fail. Cache or optimization rules may delay scripts; the exact blocking theme or plugin cannot be identified here.', 'spelhubben-weather' ); ?></p>
-						<p class="description"><?php esc_html_e( 'If a cache or optimization plugin delays scripts, set the map engine to Static fallback temporarily or exclude Spelhubben Weather map assets from delay/defer rules.', 'spelhubben-weather' ); ?></p>
+						<p class="description"><?php esc_html_e( 'If a cache or optimization plugin delays scripts, set the map engine to Static fallback temporarily or exclude Lumiri Weather map assets from delay/defer rules.', 'spelhubben-weather' ); ?></p>
 					</div>
 				</div>
 

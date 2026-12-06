@@ -35,7 +35,7 @@ if ( ! function_exists( 'sv_vader_render_alerts_page' ) ) {
 		$alerts  = is_wp_error( $weather ) ? [] : sv_vader_get_alerts( $weather );
 		?>
 		<div class="wrap svv-admin-wrap">
-			<h1 class="svv-page-title"><?php esc_html_e( 'Spelhubben Weather – Alerts', 'spelhubben-weather' ); ?></h1>
+			<?php sv_vader_render_admin_header( __( 'Lumiri Weather – Alerts', 'spelhubben-weather' ) ); ?>
 			<p class="svv-subheader"><?php esc_html_e( 'Extreme weather warnings and smart recommendations.', 'spelhubben-weather' ); ?></p>
 
 			<div class="svv-grid">
