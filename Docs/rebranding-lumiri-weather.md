@@ -84,7 +84,7 @@ events by prefix, as a precaution).
 | Documentation | `README.md`, `readme.txt`, `Docs/FAQ.md`, `Docs/CONSENT_API_AUDIT.md`, `licenses/THIRDPARTY.*` | Names, links, "formerly" notice |
 | Code comments / docblocks | various | `@package`, file headers (low priority, no runtime effect) |
 | Graphics | `.wordpress-org/banner-*.png` | Banners contain the text "Spelhubben Weather" and need new artwork. Icon has no text and can stay |
-| Screenshots | `.wordpress-org/screenshot-*.png` | May show the old menu title; update later (already tracked in #41) |
+| Screenshots | `.wordpress-org/screenshot-1.png` … `-12.png` | Replaced in 2.3.0 with screenshots from a LocalWP test site (`scripts/screenshots/`) |
 
 **Do not change (history):** changelog entries in `readme.txt`/`README.md`, `Docs/RELEASE-*.md`,
 `Docs/spelhubben-weather-user-guide-1.9.0.pdf`, Git tags and old release notes.
@@ -185,6 +185,34 @@ Each step is one commit (or a few small ones). Tests run after every step.
 | WordPress.org | Plugin Check (PCP) on the built zip; `readme.txt` validator |
 | CI/CD | All Quality workflow jobs green on the PR; deploy workflow is not triggered (no tag) |
 
+### 3.1 Results on LocalWP (2026-12-06)
+
+Two separate LocalWP sites, kept for later tests. No existing site was changed. The 2.3.0
+package was built from the branch with `.distignore` (folder `spelhubben-weather`, 2.1 MB,
+no docs, tests or `scripts/`).
+
+| Site | Setup |
+|---|---|
+| Lumiri Weather – Upgrade Test (`lumiri-upgrade-test.local`) | WordPress 7.1.5, PHP 8.2.29, MySQL 8.4, nginx, Twenty Twenty-One; WP_DEBUG and SCRIPT_DEBUG on |
+| Lumiri Weather – Clean Install (`lumiri-clean-install.local`) | WordPress 7.1.5, PHP 8.5.13, MySQL 8.4, nginx, Twenty Twenty-Five; WP_DEBUG and SCRIPT_DEBUG on |
+
+| Check | Result |
+|---|---|
+| Upgrade 2.2.5 (from WordPress.org) → 2.3.0 with the WordPress upgrader | Plugin stays active; `sv_vader_options` and `widget_sv_vader_widget` byte-identical before and after |
+| Saved content after upgrade | 8 shortcode variants (incl. `style_preset="spelhubben"`, comparison, tides, Leaflet), 2 blocks, the legacy `sv/vader` block and the classic widget: same number of cards and same CSS classes as on 2.2.5; no unrendered shortcodes |
+| New aliases | `[lumiri_weather]` renders; `style_preset="lumiri"` gives `svv-style-spelhubben` |
+| Fresh install of 2.3.0 | Activates; defaults as in 2.2.5 (option is created on first save, unchanged behaviour); block and shortcode render |
+| Sidebar and other areas | Classic widget in a theme sidebar, block in a column next to the content, block preset `sidebar` and compact layout all render |
+| Plugin Check 2.2.0 | 0 errors, 0 warnings on both sites, including experimental and low-severity checks |
+| PHP logs | No notices, warnings or errors from the plugin (`debug.log`, php-fpm log). WP-CLI itself logs deprecations on PHP 8.5 |
+| JavaScript | No console errors or page errors on the front-end pages, admin pages and block editor (Playwright); only a WordPress core notice in the editor |
+| Settings import/export | Tested over HTTP with login and nonces; all checks pass |
+| Providers (live) | Open-Meteo, SMHI, Yr, MET Norway Nowcast and FMI return data (FMI and Nowcast only within their coverage). OpenWeatherMap and WeatherAPI.com not tested (no keys) |
+
+Found and fixed during these tests (existed in 2.2.5): dark block preview with the light
+"Modern" admin colour scheme; wrong "Recent updates" age on sites outside UTC. Note for
+testers: MET Norway answers HTTP 403 when the contact is an `example.com` address.
+
 ---
 
 ## 4. Roadmap – "Lumiri Weather – Roadmap" (draft)
@@ -246,7 +274,7 @@ for sv_SE/nb_NO, no change to stored options or saved content, green CI.
 5. `wporg-assets.yml` change approved; no name, graphics or description may reach WordPress.org before the release. All deploy workflows reviewed.
 6. Repository rename to `lumiri-weather` approved (no new repository). Project title "Lumiri Weather – Roadmap".
 7. Official graphics delivered (`lumiri-weather-brand.zip`); integrated as described in [BRAND.md](BRAND.md).
-8. Screenshots are updated after 2.3.0 from a real WordPress installation; low priority, not blocking. A larger admin modernization is handled separately later.
+8. Screenshots were first planned for after 2.3.0, then taken during the 2.3.0 LocalWP tests from a real WordPress installation (12 screenshots, `scripts/screenshots/`). Minor admin polish was included; a larger admin modernization is handled separately later.
 9. No merge to `main`, release tag or WordPress.org publishing before final approval.
 
 ## 7. Manual actions (cannot be done from the repository)
@@ -255,7 +283,7 @@ for sv_SE/nb_NO, no change to stored options or saved content, green CI.
 - GitHub environment `wordpress-org`: both publishing workflows now run in it. GitHub creates it automatically on first use without protection; add yourself as required reviewer (Settings → Environments) so every WordPress.org publish needs an approval click.
 - Manual WordPress test (upgrade from 2.2.5, fresh install, editor, widget, providers), section 3.
 - WordPress Plugin Check on the built zip.
-- After the release: run "Update WordPress.org assets" only if assets change between releases (the release deploy already publishes readme and `.wordpress-org/`). Screenshots: see ROADMAP.md.
+- After the release: run "Update WordPress.org assets" only if assets change between releases (the release deploy already publishes readme and `.wordpress-org/`). The new screenshots are published with the 2.3.0 release deploy.
 - Optional: contact plugins@wordpress.org only if you later want the display name reviewed; a slug change is not possible and is not needed.
 
 ## 8. Log

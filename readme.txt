@@ -378,14 +378,18 @@ languages/
 
 == Screenshots ==
 
-Existing screenshots show earlier interfaces under the former name Spelhubben Weather, not the new 2.2 panels or controls.
-
-1. Frontend weather examples with maps and daily forecast.
-2. Frontend weather card: wind direction, map and daily forecast.
-3. Settings page: defaults, providers, cache, units & format.
-4. Alerts page: active warnings and smart recommendations for extreme conditions.
-5. Shortcodes page: searchable examples, copy buttons, and admin live preview.
-6. Performance page: cache statistics, API usage and "Clear cache" action.
+1. Detailed weather card: current conditions, sun and moon, forecast insights, hourly and daily forecast, combined from SMHI, Yr, Open-Meteo, MET Norway Nowcast and FMI.
+2. Interactive weather map with current weather and a five-day forecast.
+3. Weather in a sidebar: the block next to the content with the Sidebar preset and the Compact layout. Classic themes can use the widget.
+4. Automatic weather alert for freezing temperatures.
+5. Provider comparison: five weather sources side by side.
+6. Responsive card on a phone with map and sun and moon times.
+7. The Lumiri Weather block in the block editor with its settings.
+8. Shortcode builder with live preview.
+9. Settings: setup checklist, defaults and settings import and export.
+10. Weather providers, API keys and the contact details MET Norway asks for.
+11. Alert thresholds and example messages.
+12. Performance: cache hit rate, API calls, active providers and map diagnostics.
 
 == Older Changelog ==
 

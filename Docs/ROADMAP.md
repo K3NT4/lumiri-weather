@@ -51,33 +51,31 @@ Done on `chore/rebrand-lumiri-weather`, see [rebranding-lumiri-weather.md](rebra
 - [x] `tests/rebrand_test.php`
 - [x] GitHub: repository renamed to `K3NT4/lumiri-weather`, description, homepage, topics, project title, milestones, issue #42
 - [ ] GitHub social preview (web UI only)
-- [ ] Manual test on a WordPress site: upgrade from 2.2.5 and fresh install (see rebranding document, section 3)
 
-Not part of the 2.3.0 release: updated screenshots (see "After 2.3.0: screenshots" below)
-and a redesign of the admin interface (see "Later: admin interface modernization").
+- [x] Manual tests on LocalWP: upgrade from 2.2.5, fresh install, Plugin Check, logs (results in the rebranding document, section 3.1)
+- [x] New WordPress.org screenshots (see "2.3.0: screenshots" below) and minor admin polish
+
+Not part of the 2.3.0 release: a redesign of the admin interface (see "Later: admin interface
+modernization").
 
 Acceptance: all CI jobs green; upgrade from 2.2.5 keeps the plugin active and all settings;
 pages with the block, `[spelhubben_weather]` and the widget render unchanged; no
 "unsupported block" in the editor; WordPress.org listing still at `spelhubben-weather`.
 
-### After 2.3.0: screenshots (low priority, does not block the release)
+### 2.3.0: screenshots (done)
 
-The WordPress.org screenshots (`.wordpress-org/screenshot-1.png` … `-6.png`) still show
-Spelhubben Weather and interfaces from before 2.2. Until they are replaced, `readme.txt`
-says so under "Screenshots".
+First planned for after 2.3.0 (low priority); done during the 2.3.0 LocalWP tests instead.
 
-- Task: replace all six screenshots after 2.3.0 is implemented and verified.
-- Source: a real WordPress installation running the released 2.3.0, not generated
-  illustrations or mock-ups.
-- Content: front-end examples (card, compact, detailed with daily forecast and map), the
-  block in the editor, Settings, Alerts, Shortcodes and Performance pages with the new
-  admin header; include the 2.2 panels (astro, insights, style presets).
-- Done when: six PNGs in `.wordpress-org/` with captions in `readme.txt` that match them,
-  the "earlier interfaces" note removed, and the assets published through the manual
-  `wporg-assets.yml` run after the 2.3.0 release.
-- Issue: **existing** – extends the #41 item "Update screenshots and usage examples for the
-  2.2 features" (carried over from #32). No new issue.
-- Priority: Low. Depends on: 2.3.0 released.
+- 12 screenshots in `.wordpress-org/` from the "Lumiri Weather – Clean Install" LocalWP site
+  running the 2.3.0 release candidate with live weather data: front end (detailed card, map,
+  sidebar, alert, provider comparison, phone), block editor, shortcode builder, settings,
+  providers, alerts and performance pages. Captions in `readme.txt` and `README.md`.
+- Reproducible with `scripts/screenshots/` (Playwright, demo site setup, lossless optimisation).
+  `tests/rebrand_test.php` checks that captions and files match.
+- Published by the 2.3.0 release deploy together with the readme.
+- Issue: the #41 item "Update screenshots and usage examples for the 2.2 features" (done).
+- Minor admin polish found while taking them: notices below the header, button icons,
+  field widths, text contrast, sticky toolbar, live preview font and height, wind units.
 
 ### Later: admin interface modernization (separate, future version)
 
@@ -104,7 +102,9 @@ retry forever; circular wind direction median; nearest FMI station; lone "°" wi
 tmax/tmin; widget day range 1–14 vs 3–10; attribution check duration; hard-coded Swedish
 "Ingen fil vald" in `admin/admin.js`; `<!-- SVV-MOON -->` debug comments; committed
 `node_modules`; readme pushed before the tag (**done** in 2.3.0 through the workflow change);
-screenshots for 2.2 features (now scheduled right after 2.3.0, see above).
+screenshots for 2.2 features (**done** in 2.3.0, see above). New: raw MET Norway Nowcast
+symbol code (for example "clearsky night") in the provider comparison; "Show tides (tidvatten)"
+label in the block inspector; capability errors in admin handlers answer HTTP 500 instead of 403.
 
 Acceptance for every 2.4.0 issue: tests in `tests/run.php`, sv_SE and nb_NO strings, no change
 to stored options or saved content without a migration, defaults unchanged for existing

@@ -52,6 +52,12 @@ svv_rebrand_check(strpos($readme, "=== Lumiri Weather ===") === 0, 'readme.txt t
 svv_rebrand_check(preg_match('/^Contributors: spelhubben$/m', $readme) === 1, 'readme.txt keeps the WordPress.org contributor account');
 svv_rebrand_check(preg_match('/^Stable tag: (\S+)$/m', $readme, $m) === 1 && preg_match('/^ \* Version: (\S+)$/m', $main, $v) === 1 && $m[1] === $v[1], 'readme Stable tag equals plugin Version');
 svv_rebrand_check(preg_match("/define\\( 'SV_VADER_VER', '([^']+)' \\)/", $main, $c) === 1 && $c[1] === $v[1], 'SV_VADER_VER equals plugin Version');
+// WordPress.org pairs caption N with .wordpress-org/screenshot-N.*
+preg_match('/== Screenshots ==\n(.*?)\n== /s', $readme, $sc);
+$captions = preg_match_all('/^(\d+)\. \S/m', $sc[1] ?? '', $cm) ? array_map('intval', $cm[1]) : [];
+$shots = array_map(function ($f) { return (int) preg_replace('/\D/', '', basename($f)); }, glob("$root/.wordpress-org/screenshot-*.{png,jpg}", GLOB_BRACE));
+sort($shots);
+svv_rebrand_check($captions !== [] && $captions === range(1, count($captions)) && $captions === $shots, 'readme screenshot captions match .wordpress-org/screenshot-N files');
 
 // ── Gutenberg block: name, folder and translation hash.
 $block = json_decode($read('blocks/spelhubben-weather/block.json'), true);

@@ -219,25 +219,43 @@ Support and bug reports: https://github.com/K3NT4/lumiri-weather/issues. Reviews
 
 ## Screenshots
 
-![Frontend examples](.wordpress-org/screenshot-1.png)
-Frontend weather examples with maps and daily forecast.
+Taken from a WordPress 7.1 test site running 2.3.0 with live weather data; see [scripts/screenshots](scripts/screenshots/README.md) to regenerate them.
 
-![Weather and forecast](.wordpress-org/screenshot-2.png)
-Weather card with wind direction, map and daily forecast.
+![Detailed weather card](.wordpress-org/screenshot-1.png)
+Current conditions, sun and moon, forecast insights, hourly and daily forecast.
 
-![Settings page](.wordpress-org/screenshot-3.png)
-Settings: defaults, providers, cache and units.
+![Interactive weather map](.wordpress-org/screenshot-2.png)
+Interactive map with current weather and a five-day forecast.
 
-![Alerts page](.wordpress-org/screenshot-4.png)
-Alerts and recommendations.
+![Weather in a sidebar](.wordpress-org/screenshot-3.png)
+The block in a sidebar column (Sidebar preset and Compact layout); classic themes can use the widget.
 
-![Shortcodes page](.wordpress-org/screenshot-5.png)
-Shortcode examples, copy controls and preview builder.
+![Weather alert](.wordpress-org/screenshot-4.png)
+Automatic alert for freezing temperatures.
 
-![Performance page](.wordpress-org/screenshot-6.png)
-Cache statistics, API usage and recent updates.
+![Provider comparison](.wordpress-org/screenshot-5.png)
+Five weather sources side by side.
 
-These existing screenshots illustrate earlier interfaces, not the new 2.2 panels or controls.
+![Mobile](.wordpress-org/screenshot-6.png)
+Responsive card on a phone.
+
+![Block editor](.wordpress-org/screenshot-7.png)
+The block and its settings in the block editor.
+
+![Shortcode builder](.wordpress-org/screenshot-8.png)
+Shortcode builder with live preview.
+
+![Settings](.wordpress-org/screenshot-9.png)
+Setup checklist, defaults and settings import/export.
+
+![Providers](.wordpress-org/screenshot-10.png)
+Weather providers, API keys and the MET Norway contact.
+
+![Alerts](.wordpress-org/screenshot-11.png)
+Alert thresholds and example messages.
+
+![Performance](.wordpress-org/screenshot-12.png)
+Cache statistics, API calls, providers and map diagnostics.
 
 ## Compliance & Security
 
