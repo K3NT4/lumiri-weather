@@ -631,7 +631,7 @@ assert_true(($GLOBALS['svv_render_asset_calls'][1] ?? null) === [true, 'leaflet'
 $GLOBALS['svv_last_http_args'] = null;
 sv_vader_http_get('https://example.test/', []);
 assert_true(($GLOBALS['svv_last_http_args']['timeout'] ?? 0) === 8, 'sv_vader_http_get applies default timeout');
-assert_true(strpos((string) ($GLOBALS['svv_last_http_args']['user-agent'] ?? ''), 'Spelhubben-Weather/') === 0, 'sv_vader_http_get sets identifying User-Agent');
+assert_true(strpos((string) ($GLOBALS['svv_last_http_args']['user-agent'] ?? ''), 'Lumiri-Weather/') === 0, 'sv_vader_http_get sets identifying User-Agent');
 sv_vader_http_get('https://example.test/', ['timeout' => 3]);
 assert_true(($GLOBALS['svv_last_http_args']['timeout'] ?? 0) === 3, 'sv_vader_http_get allows callers to override timeout');
 

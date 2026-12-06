@@ -3,6 +3,7 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
+require_once __DIR__ . '/brand.php';
 
 /**
  * Handles fetching and rendering "More plugins by Lumiri" cards from WP.org.
@@ -395,7 +396,7 @@ if ( ! class_exists( 'SV_Vader_WPOrg_Plugins' ) ) {
 				array(
 				'timeout'     => 8,
 				'redirection' => 3,
-				'user-agent'  => 'Spelhubben-Weather/1.8.0; ' . home_url( '/' ),
+				'user-agent'  => sv_vader_user_agent(),
 			)
 		);
 

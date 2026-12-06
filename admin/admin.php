@@ -656,7 +656,7 @@ function sv_vader_field_date_format() {
 /**
  * Live preview of shortcode (admin-ajax)
  * - Sanitizes/validates incoming shortcode string so it only
- *   allows a single [spelhubben_weather] or [sv_vader] tag.
+ *   allows a single [spelhubben_weather] or [lumiri_weather] tag.
  */
 add_action( 'wp_ajax_svv_preview_shortcode', function () {
 	if ( ! current_user_can( 'manage_options' ) ) {
@@ -679,8 +679,9 @@ add_action( 'wp_ajax_svv_preview_shortcode', function () {
 	}
 
 	// Allow ONLY our shortcodes and no surrounding HTML/text.
-	// Ex: [spelhubben_weather ...] or [sv_vader ...]
-	if ( ! preg_match( '/^\s*\[(spelhubben_weather|sv_vader)\b[^\]]*\]\s*$/i', $sc ) ) {
+	// Ex: [spelhubben_weather ...] or [lumiri_weather ...]. The legacy
+	// [sv_vader] tag was removed in 1.8.0 and is no longer accepted here.
+	if ( ! preg_match( '/^\s*\[(spelhubben_weather|lumiri_weather)\b[^\]]*\]\s*$/i', $sc ) ) {
 		wp_send_json_error( array( 'message' => 'invalid' ), 400 );
 	}
 

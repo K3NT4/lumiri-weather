@@ -1,6 +1,7 @@
 <?php
 // includes/providers.php - Weather data providers and normalization functions
 if (!defined('ABSPATH')) exit;
+require_once __DIR__ . '/brand.php';
 
 /**
  * Helper: Check if remote response is valid
@@ -20,10 +21,9 @@ if (!function_exists('sv_vader_http_get')) {
      * MET Norway). Callers may override any argument.
      */
     function sv_vader_http_get($url, $args = []) {
-        $ver = defined('SV_VADER_VER') ? SV_VADER_VER : '2';
         $defaults = [
             'timeout'    => 8,
-            'user-agent' => 'Spelhubben-Weather/' . $ver,
+            'user-agent' => sv_vader_user_agent(),
         ];
         return wp_remote_get($url, array_merge($defaults, (array) $args));
     }
@@ -247,8 +247,7 @@ if (!function_exists('sv_vader_smhi_parse_snow1g')) {
 
 if (!function_exists('sv_vader_yr_current')) {
     function sv_vader_yr_current($lat, $lon, $contactUA = '') {
-        $ua = 'Spelhubben-Weather/1.0';
-        if ($contactUA) $ua .= ' (' . $contactUA . ')';
+        $ua = sv_vader_user_agent($contactUA);
 
         $url = add_query_arg(['lat' => $lat, 'lon' => $lon], 'https://api.met.no/weatherapi/locationforecast/2.0/compact');
 
@@ -289,8 +288,7 @@ if (!function_exists('sv_vader_metno_nowcast_current')) {
      * MET Norway Nowcast 2.0. Best short-term forecast in Nordic radar coverage.
      */
     function sv_vader_metno_nowcast_current($lat, $lon, $contactUA = '') {
-        $ua = 'Spelhubben-Weather/2.1';
-        if ($contactUA) $ua .= ' (' . $contactUA . ')';
+        $ua = sv_vader_user_agent($contactUA);
 
         $url = add_query_arg([
             'lat' => $lat,
@@ -404,7 +402,7 @@ if (!function_exists('sv_vader_fmi_current')) {
             'bbox'           => $bbox,
         ], 'https://opendata.fmi.fi/wfs');
 
-        $res = sv_vader_http_get($url, ['user-agent'=>'Spelhubben-Weather/1.0 (FMI WFS)']);
+        $res = sv_vader_http_get($url);
         $remote_status = sv_vader_remote_error_status($res, 200);
         if ($remote_status !== '') return ['_status' => $remote_status];
 
@@ -874,7 +872,7 @@ if (!function_exists('sv_vader_provider_status_label')) {
             $end = gmdate('Ymd', time() + 2 * DAY_IN_SECONDS);
             $pred_url = add_query_arg([
                 'product' => 'predictions',
-                'application' => 'spelhubben-weather',
+                'application' => 'lumiri-weather',
                 'begin_date' => $start,
                 'end_date' => $end,
                 'station' => $station,

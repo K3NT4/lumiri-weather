@@ -8,6 +8,7 @@
  */
 // includes/class-plugin.php
 if (!defined('ABSPATH')) exit;
+require_once __DIR__ . '/brand.php';
 
 class SV_Vader_Plugin {
 
@@ -35,8 +36,13 @@ class SV_Vader_Plugin {
      * Register the main shortcode.
      */
     public function register_shortcodes() {
-        // Only the new shortcode alias (legacy sv_vader removed in v1.8.0)
-        add_shortcode('spelhubben_weather', [$this, 'render_shortcode_alias']);
+        // Only the new shortcode alias (legacy sv_vader removed in v1.8.0).
+        // [spelhubben_weather] stays the canonical tag: it is stored in site
+        // content and must never be removed. [lumiri_weather] (2.3.0+) is an
+        // equivalent alias for the new product name.
+        foreach (sv_vader_shortcode_tags() as $tag) {
+            add_shortcode($tag, [$this, 'render_shortcode_alias']);
+        }
     }
 
     /**

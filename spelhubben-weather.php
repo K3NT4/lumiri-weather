@@ -79,6 +79,7 @@ register_activation_hook(
 
 // ── Base includes (non-autoloaded files).
 require_once SV_VADER_DIR . 'includes/constants.php';      // Configuration constants (v1.8.3+).
+require_once SV_VADER_DIR . 'includes/brand.php';          // Brand helpers and stable identifiers (v2.3.0+).
 require_once SV_VADER_DIR . 'includes/i18n.php';           // Language helpers.
 require_once SV_VADER_DIR . 'includes/options.php';
 require_once SV_VADER_DIR . 'includes/presets.php';
