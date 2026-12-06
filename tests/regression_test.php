@@ -686,7 +686,7 @@ assert_true(strpos(file_get_contents(__DIR__ . '/../blocks/spelhubben-weather/in
 $wporg_slug_script = <<<PHP
 <?php
 define('ABSPATH', '{$plugin_root}/');
-define('SV_VADER_FILE', '{$plugin_root}/spelhubben-weather.php');
+define('SV_VADER_FILE', '/wordpress/wp-content/plugins/spelhubben-weather/spelhubben-weather.php');
 require_once '{$plugin_root}/includes/class-wporg-plugins.php';
 \$wporg = new SV_Vader_WPOrg_Plugins();
 \$method = new ReflectionMethod(\$wporg, 'get_current_plugin_slug');
