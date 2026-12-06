@@ -1,12 +1,14 @@
-# FAQ — Spelhubben Weather
+# FAQ — Lumiri Weather
+
+*Lumiri Weather was called Spelhubben Weather before version 2.3.0. Shortcodes, blocks, widgets and settings from earlier versions keep working.*
 
 ## Installation and requirements
 
-Upload the plugin ZIP through Plugins → Add New → Upload Plugin, activate it, then open Spelhubben Weather → Settings. WordPress 6.8+ and PHP 7.4+ are required. Set a default place, select providers and check the getting-started checklist. The server needs outgoing HTTPS access; themes should call `wp_footer()`. Clear page/optimization caches after updating.
+Upload the plugin ZIP through Plugins → Add New → Upload Plugin, activate it, then open Lumiri Weather → Settings. WordPress 6.8+ and PHP 7.4+ are required. Set a default place, select providers and check the getting-started checklist. The server needs outgoing HTTPS access; themes should call `wp_footer()`. Clear page/optimization caches after updating.
 
 ## Block, shortcode or widget?
 
-Add the Spelhubben Weather block, insert `[spelhubben_weather]` in a shortcode block, or add the classic widget under Appearance → Widgets. Per-instance controls override global defaults. On the admin Shortcodes page, use Quick Builder and live preview, then copy the generated shortcode.
+Add the Lumiri Weather block, insert `[spelhubben_weather]` (or `[lumiri_weather]`) in a shortcode block, or add the classic widget under Appearance → Widgets. Per-instance controls override global defaults. On the admin Shortcodes page, use Quick Builder and live preview, then copy the generated shortcode.
 
 ```text
 [spelhubben_weather place="Stockholm" layout="compact" map="1"]
@@ -66,6 +68,6 @@ English (`en_US`) is the source language. Swedish (`sv_SE`) and Norwegian Bokmå
 
 ## Support and voluntary reviews
 
-Support and bug reports: https://github.com/K3NT4/spelhubben-weather/issues. Reviews are voluntary: https://wordpress.org/plugins/spelhubben-weather/#reviews. A discreet settings link and a reminder 14 days after the first administrator visit after installation (or upgrading from a version without the reminder) appear only on the plugin’s own admin pages. Choose “No thanks” to permanently dismiss the reminder for the whole site, including after updates; the optional settings link remains. There is no frontend popup, tracking or background request for reviews; reviewing or dismissing has no effect on plugin functionality.
+Support and bug reports: https://github.com/K3NT4/lumiri-weather/issues. Reviews are voluntary: https://wordpress.org/plugins/spelhubben-weather/#reviews. A discreet settings link and a reminder 14 days after the first administrator visit after installation (or upgrading from a version without the reminder) appear only on the plugin’s own admin pages. Choose “No thanks” to permanently dismiss the reminder for the whole site, including after updates; the optional settings link remains. There is no frontend popup, tracking or background request for reviews; reviewing or dismissing has no effect on plugin functionality.
 
 On multisite, each site has its own reminder clock and dismissal.

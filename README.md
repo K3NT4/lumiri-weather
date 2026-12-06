@@ -1,12 +1,23 @@
-# Spelhubben Weather
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="Docs/brand/lumiri-weather-logo-dark.png">
+    <img src="Docs/brand/lumiri-weather-logo-light.png" alt="Lumiri Weather" width="320">
+  </picture>
+</p>
+
+# Lumiri Weather
+
+**Multiple sources. One weather experience.**
+
+> **Lumiri Weather, formerly Spelhubben Weather.** The plugin was renamed in 2.3.0 and is part of the Lumiri product family. It is the same plugin: the WordPress.org listing ([spelhubben-weather](https://wordpress.org/plugins/spelhubben-weather/)), plugin folder, text domain, settings, `[spelhubben_weather]` shortcode, block and widget are unchanged, and updates continue as before. See [Docs/rebranding-lumiri-weather.md](Docs/rebranding-lumiri-weather.md) for what changed and what was deliberately kept.
 
 WordPress weather plugin displaying current conditions, compact hourly forecasts and optional daily forecast using a simple consensus of **Open-Meteo**, **SMHI**, **Yr (MET Norway)**, **MET Norway Nowcast**, **FMI (Finland)**, **OpenWeatherMap**, and **WeatherAPI.com**. Includes a Gutenberg block, classic widget, shortcode, smart local map handling, responsive layouts, multiple icon themes, and local SVG icons.
 
 For common questions and troubleshooting see the FAQ: [Docs/FAQ.md](Docs/FAQ.md)
 
-**Version:** 2.2.5
+**Version:** 2.3.0
 
-**Update note:** Clear page caches after updating to 2.2.5 so the updated scripts and styles are loaded. 2.2.5 is a maintenance release; settings are kept and no new options are enabled.
+**Update note:** 2.3.0 renames the plugin to Lumiri Weather. Settings, shortcodes, blocks and widgets are kept and nothing needs to be changed. Clear page caches after updating so the updated scripts and styles are loaded.
 
 ## Requirements
 
@@ -18,13 +29,22 @@ For common questions and troubleshooting see the FAQ: [Docs/FAQ.md](Docs/FAQ.md)
 - The theme must call `wp_footer()` so the plugin's scripts can load.
 - With a caching/optimization plugin, clear its cache after changing settings.
 
-After activation, **Spelhubben Weather → Settings** shows a "Getting started & requirements" checklist that flags anything missing, and a one-time notice links to it.
+After activation, **Lumiri Weather → Settings** shows a "Getting started & requirements" checklist that flags anything missing, and a one-time notice links to it.
 
 ## Support and voluntary reviews
 
-Support and bug reports: https://github.com/K3NT4/spelhubben-weather/issues. Reviews are voluntary: https://wordpress.org/plugins/spelhubben-weather/#reviews. A discreet settings link and a reminder 14 days after the first administrator visit after installation (or upgrading from a version without the reminder) appear only on the plugin’s own admin pages. Choose “No thanks” to permanently dismiss the reminder for the whole site, including after updates; the optional settings link remains. There is no frontend popup, tracking or background request for reviews; reviewing or dismissing has no effect on plugin functionality.
+Support and bug reports: https://github.com/K3NT4/lumiri-weather/issues. Reviews are voluntary: https://wordpress.org/plugins/spelhubben-weather/#reviews. A discreet settings link and a reminder 14 days after the first administrator visit after installation (or upgrading from a version without the reminder) appear only on the plugin’s own admin pages. Choose “No thanks” to permanently dismiss the reminder for the whole site, including after updates; the optional settings link remains. There is no frontend popup, tracking or background request for reviews; reviewing or dismissing has no effect on plugin functionality.
 
 ## Changelog
+
+### 2.3.0 (unreleased)
+- **Changed:** Spelhubben Weather is now **Lumiri Weather** (*Multiple sources. One weather experience.*). Admin menu, page titles, block, widget, pattern category and WPBakery element use the new name. New icons and banners; branded admin header with a "Formerly Spelhubben Weather" note during the transition (filter `sv_vader_show_former_name` to hide it).
+- **Kept:** WordPress.org slug `spelhubben-weather`, plugin folder and main file, text domain, `sv_vader_options` and all other options, `[spelhubben_weather]`, block `spelhubben-weather/spelhubben-weather`, block patterns, widget, the `spelhubben` style preset key and CSS class, hooks, AJAX actions, admin page slugs and transient keys. No migration runs.
+- **Added:** `[lumiri_weather]` shortcode alias; `style_preset="lumiri"` alias for the brand style; block keywords `lumiri` and `spelhubben`.
+- **Changed:** One User-Agent, `Lumiri-Weather/<version> (+https://wordpress.org/plugins/spelhubben-weather/)`, for every provider and the WordPress.org plugin list (previously four fixed strings; the plugin list also sent the site URL). NOAA requests use `application=lumiri-weather`.
+- **Fixed:** Norwegian icon style hint was in Swedish. The shortcode preview no longer accepts the removed `[sv_vader]` tag.
+- **Release process:** WordPress.org readme/asset updates are manual only and refuse an unreleased Stable tag; release deploys run only for `vX.Y.Z` tags whose version matches the plugin. New `tests/rebrand_test.php` locks the backward-compatible identifiers.
+- **Translations:** Swedish and Norwegian Bokmål updated; the product name is not translated.
 
 ### 2.2.5 (2026-11-25)
 - **Fixed:** SMHI weather data loads again. SMHI retired the `pmp3g` forecast API (it now returns 404), so SMHI contributed no data. The provider now uses SMHI's `snow1g/version/1` point forecast; points outside SMHI's grid report "No coverage".
@@ -296,7 +316,7 @@ An independent administrator-only helper observes visible maps that have not rep
 ## Tide data FAQ
 
 - **Q:** How do I enable tide data?
-- **A:** Enable `Tides` under Settings → Spelhubben Weather, choose a provider (WorldTides, NOAA or Custom) and optionally enter an API key. The Shortcodes page includes an example when tides are enabled.
+- **A:** Enable `Tides` under Lumiri Weather → Settings, choose a provider (WorldTides, NOAA or Custom) and optionally enter an API key. The Shortcodes page includes an example when tides are enabled.
 
 - **Q:** How do I display tides in a shortcode?
 - **A:** Add `extras="tides"` or `tides="1"` to your shortcode, e.g. `[spelhubben_weather place="Gothenburg" extras="tides"]`.
@@ -498,13 +518,13 @@ Translations are available on [translate.wordpress.org](https://translate.wordpr
 
   ### Tide data
 
-  - **WorldTides** — Global tide API (https://www.worldtides.info). Often requires an API key and may have paid tiers for higher limits. If you choose WorldTides, add your API key in the plugin Settings (Spelhubben Weather → Tide provider).
+  - **WorldTides** — Global tide API (https://www.worldtides.info). Often requires an API key and may have paid tiers for higher limits. If you choose WorldTides, add your API key in the plugin Settings (Lumiri Weather → Settings → Tide provider).
   - **NOAA CO-OPS** — Free tide/station data for US coastal locations only. NOAA requires station lookup (not implemented automatically); use a custom endpoint or NOAA station ID when relevant.
   - **Custom endpoint** — If you operate a public tide API or proxy you can enter an HTTPS endpoint URL in Settings. Private and loopback network targets are blocked to prevent SSRF. The plugin calls the endpoint with `lat` and `lon` query parameters and accepts common JSON shapes including `extremes`, `events` or `data` arrays with `time`/`date`, `type` and optional `height` fields. If your endpoint requires a key, set it in the `API key` field in Settings.
 
   How to enable tides:
 
-  - Go to Settings → Spelhubben Weather.
+  - Go to Lumiri Weather → Settings.
   - Under "Tides" enable tide data and choose a provider (`WorldTides`, `NOAA` or `Custom`).
   - Add API key if required (WorldTides) and/or a `Custom endpoint` URL.
   - In shortcodes add `extras="tides"` or `tides="1"` to show tide events. In the Gutenberg block, enable "Show tides" in the block inspector.
@@ -535,7 +555,7 @@ Typical minimal response shape (JSON):
 }
 ```
 
-If you use WorldTides, add your API key in Settings → Spelhubben Weather → Tide provider, and choose `WorldTides` as the provider.
+If you use WorldTides, add your API key in Lumiri Weather → Settings → Tide provider, and choose `WorldTides` as the provider.
 
 For full transparency, see [Docs/CONSENT_API_AUDIT.md](Docs/CONSENT_API_AUDIT.md) in the repository root.
 
@@ -588,7 +608,7 @@ The new panels and style presets are off by default and available through shortc
 [spelhubben_weather preset="forecast-strip" style_preset="neutral" hourly="1"]
 ```
 
-`preset` selects a layout: `mini`, `hero`, `sidebar`, `dashboard`, `forecast-strip`. `style_preset` independently selects `light`, `dark`, `neutral`, `spelhubben` or `compact`; an empty/invalid value retains the default appearance. An explicit `theme="light|dark"` overrides a conflicting light/dark style. Compact styling adjusts spacing without removing data. Inline layout continues to omit the larger forecast and optional panels. Mini retains its existing compact behavior and hides map/forecast surfaces.
+`preset` selects a layout: `mini`, `hero`, `sidebar`, `dashboard`, `forecast-strip`. `style_preset` independently selects `light`, `dark`, `neutral`, `spelhubben` (labelled "Lumiri"; `lumiri` is an alias) or `compact`; an empty/invalid value retains the default appearance. An explicit `theme="light|dark"` overrides a conflicting light/dark style. Compact styling adjusts spacing without removing data. Inline layout continues to omit the larger forecast and optional panels. Mini retains its existing compact behavior and hides map/forecast surfaces.
 
 The astro panel calculates solar events locally for the solar cycle whose noon falls on the date in the **site timezone**, shown in the panel. Sunrise/sunset include dates and belong to the same cycle as day length, even when the place is far from the site's timezone. Polar conditions have explicit messages. Moon phases reuse the existing mean-month approximation; the next main-phase time is an estimate, not precision ephemeris data. A rounded current moon label can match an upcoming main phase. No astronomy API/key is needed.
 
