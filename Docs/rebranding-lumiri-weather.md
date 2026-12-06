@@ -1,6 +1,6 @@
 # Rebranding: Spelhubben Weather → Lumiri Weather
 
-Status: **Phase 0 – inventory and plan (awaiting approval)**
+Status: **Implemented on the branch; awaiting review. GitHub changes pending authentication. Not merged, not tagged, not published.**
 Branch: `chore/rebrand-lumiri-weather`
 Baseline: `main` @ `c5aa92c` (2.2.5)
 
@@ -131,7 +131,7 @@ Each step is one commit (or a few small ones). Tests run after every step.
 ### Step 1 – Central brand values
 - `SV_VADER_PLUGIN_NAME` = `Lumiri Weather`, `SV_VADER_AUTHOR` = `Lumiri`.
 - Add `SV_VADER_PLUGIN_FORMER_NAME` = `Spelhubben Weather` and `SV_VADER_TAGLINE`.
-- Plugin header: `Plugin Name: Lumiri Weather`, `Author: Lumiri`, `Description` starts with the tagline.
+- Plugin header: `Plugin Name: Lumiri Weather`, `Author: Lumiri`. (The description was left unchanged during implementation so its translations stay valid.)
 
 ### Step 2 – Admin UI, block, widget, patterns
 - Replace the visible name in all 20 strings. Page titles become `Lumiri Weather – Settings`, etc.
@@ -237,19 +237,25 @@ for sv_SE/nb_NO, no change to stored options or saved content, green CI.
 
 ---
 
-## 6. Decisions needed before implementation
+## 6. Decisions (2026-12-06)
 
-1. Approve the plan above (KEEP/CHANGE classification).
-2. Version number: 2.3.0 for the rename (feature issues move to 2.4.0) or 2.2.6.
-3. Author/copyright: `Author: Lumiri` and keep `Copyright (C) 2026 Spelhubben`, or change the copyright holder too.
-4. Showcase heading "Other plugins by …": the WordPress.org account is still `spelhubben`.
-5. `wporg-assets.yml`: change it so `readme.txt` is only published by the tag deploy, before merging this branch.
-6. GitHub rename and milestone/project changes: approve and log in with `gh auth login`.
+1. Plan and KEEP/CHANGE classification approved, including the aliases `[lumiri_weather]`, `style_preset="lumiri"` and the block keyword `spelhubben`. Documentation stays in `Docs/`.
+2. Version **2.3.0** for the rename. Work planned for 2.3.0 moves to 2.4.0; reasoning recorded in [ROADMAP.md](ROADMAP.md).
+3. `Author: Lumiri`. Copyright lines and licence terms unchanged until the rights holder is confirmed.
+4. Showcase heading "More plugins by Lumiri", technical link to the WordPress.org account `spelhubben` kept. Checked 2026-12-06: the account has one plugin (`spelhubben-weather`), which the showcase excludes, so no non-Lumiri product is listed.
+5. `wporg-assets.yml` change approved; no name, graphics or description may reach WordPress.org before the release. All deploy workflows reviewed.
+6. Repository rename to `lumiri-weather` approved (no new repository). Project title "Lumiri Weather – Roadmap".
+7. Official graphics delivered (`lumiri-weather-brand.zip`); integrated as described in [BRAND.md](BRAND.md).
+8. Screenshots are updated after 2.3.0 from a real WordPress installation; low priority, not blocking. A larger admin modernization is handled separately later.
+9. No merge to `main`, release tag or WordPress.org publishing before final approval.
 
 ## 7. Manual actions (cannot be done from the repository)
 
-- New WordPress.org banners (772×250 and 1544×500) with the Lumiri name.
-- Updated screenshots.
+- GitHub (after `gh auth login`): see "Pending GitHub changes" in [ROADMAP.md](ROADMAP.md). The social preview image can only be uploaded in the web UI (Settings → General → Social preview): `Docs/brand/github-social-preview.png`.
+- GitHub environment `wordpress-org`: both publishing workflows now run in it. GitHub creates it automatically on first use without protection; add yourself as required reviewer (Settings → Environments) so every WordPress.org publish needs an approval click.
+- Manual WordPress test (upgrade from 2.2.5, fresh install, editor, widget, providers), section 3.
+- WordPress Plugin Check on the built zip.
+- After the release: run "Update WordPress.org assets" only if assets change between releases (the release deploy already publishes readme and `.wordpress-org/`). Screenshots: see ROADMAP.md.
 - Optional: contact plugins@wordpress.org only if you later want the display name reviewed; a slug change is not possible and is not needed.
 
 ## 8. Log
@@ -257,3 +263,53 @@ for sv_SE/nb_NO, no change to stored options or saved content, green CI.
 | Date | Step | Result |
 |---|---|---|
 | 2026-12-06 | Inventory and plan | This document. Baseline tests: PHP suites pass (174 checks), map runtime passes |
+| 2026-12-06 | Plan approved | Decisions in section 6 |
+| 2026-12-06 | Brand constants, plugin header | `d088122` |
+| 2026-12-06 | Admin, block, widget, patterns, admin header | `7411055` |
+| 2026-12-06 | Aliases, User-Agent, NOAA app id | `5c3b812` |
+| 2026-12-06 | Translations | `ff11700` |
+| 2026-12-06 | Publishing safeguards | `6e785a6` |
+| 2026-12-06 | Graphics | `3a25134` |
+| 2026-12-06 | Docs, 2.3.0, rebrand tests | `86b8aa3` |
+| 2026-12-06 | Roadmap, brand guide, this report | see git log |
+
+## 9. Result
+
+### Changed
+Public name, author, admin menu and page titles, branded admin header (icon, slogan,
+"Formerly Spelhubben Weather", filter `sv_vader_show_former_name`), block title and keywords,
+widget, pattern category label, WPBakery name, showcase heading, style preset label "Lumiri",
+User-Agent `Lumiri-Weather/<version> (+plugin page)`, NOAA `application`, sv_SE/nb_NO
+catalogs, readme.txt, README.md, FAQ, consent audit, third-party notice, WordPress.org
+banners and icons, npm package name (private), version 2.3.0.
+
+### Kept (locked by `tests/rebrand_test.php`)
+Slug, plugin folder and main file `spelhubben-weather`; text domain and translation file
+names; block `spelhubben-weather/spelhubben-weather` and folder (translation hash); legacy
+block `sv/vader`; pattern names and category; editor script handle; `[spelhubben_weather]`
+(canonical) and WPBakery base; style preset key `spelhubben` and `.svv-style-spelhubben`;
+wrapper classes `.sv-vader .spelhubben-weather`; options `sv_vader_options` and others; settings
+group; admin page slugs `sv-vader*`; AJAX actions; widget id `sv_vader_widget`; hooks
+`sv_vader_*`; transient keys; uninstall prefixes; deploy `SLUG: spelhubben-weather`;
+`Contributors: spelhubben`; showcase account `spelhubben`; copyright lines.
+No data migration was needed: no stored key contains the brand.
+
+### Tests (local, PHP 8.5.13)
+- `php tests/run.php`: all 8 suites pass, 264 checks (baseline 174; +90 in `rebrand_test.php`).
+- `node tests/map_runtime_test.js`: pass (assets unchanged).
+- `php -l` on every PHP file: no errors.
+- Translations: `msgfmt -c` passes; `.po`, `.mo` and `.l10n.php` verified identical (533 messages each for sv_SE and nb_NO); no "Spelhubben" left in catalogs.
+- Admin header rendered with WordPress stubs; filter hides the former-name note.
+- Package simulated with `.distignore`: 2.0 MB, one brand file (`assets/brand/lumiri-weather-icon-128.png`), no `Docs/`, `.wordpress-org/` or WebP.
+- Not run locally: `tests/i18n_test.php` (needs a WordPress core download, which was not permitted in this session; runs in CI), `npm run check:release` (needs `npm ci` with network; runs in CI), WordPress Plugin Check, and a real WordPress upgrade/install test.
+
+### Remaining risks
+- `.l10n.php` and the block JSON were generated with a custom script instead of `wp i18n make-php/make-json`, because wp-cli could not be downloaded. They match the `.mo` files exactly, and CI's `i18n_test.php` checks them against WordPress' own reader.
+- The `.pot` was edited, not regenerated with `wp i18n make-pot`; line references are unchanged from 2.2.5. Regenerate with wp-cli before the release if possible.
+- Other languages on translate.wordpress.org show the English brand strings until translators update them.
+- Links in readme.txt, README.md and FAQ already point to `K3NT4/lumiri-weather`; they work only after the repository rename. Rename before merging.
+- The brand icon ships under GPLv3 (WordPress.org requires GPL-compatible files); trademark rights are separate.
+
+### Recommended version
+**2.3.0** (minor): visible rename and new aliases, no breaking change, no migration.
+Patch releases for fixes found during review: 2.3.1.
