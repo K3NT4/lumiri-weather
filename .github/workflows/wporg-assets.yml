@@ -1,20 +1,40 @@
 name: Update WordPress.org assets (no release)
 
+# Manual only. This workflow publishes readme.txt and .wordpress-org/ (banners,
+# icons, screenshots) to the live WordPress.org plugin page without a release.
+# It used to run on every push to main, which published the new name,
+# graphics and Stable tag before the release existed (Lumiri Weather rename,
+# 2.3.0). Releases publish the same files through deploy-wporg.yml.
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - main
-    paths:
-      - ".wordpress-org/**"
-      - "readme.txt"
+    inputs:
+      confirm_slug:
+        description: 'Type the WordPress.org slug (spelhubben-weather) to publish readme.txt and assets now'
+        required: true
+        type: string
 
 jobs:
   assets:
     runs-on: ubuntu-latest
+    environment: wordpress-org
     steps:
+      - name: Confirm target
+        if: ${{ inputs.confirm_slug != 'spelhubben-weather' }}
+        run: |
+          echo "Confirmation does not match the slug spelhubben-weather. Nothing was published."
+          exit 1
+
       - name: Checkout
         uses: actions/checkout@v6
+
+      - name: Refuse a Stable tag that has not been released
+        run: |
+          stable="$(sed -n 's/^Stable tag:[[:space:]]*//p' readme.txt | tr -d '\r')"
+          git fetch --tags --quiet
+          if ! git rev-parse -q --verify "refs/tags/v${stable}" >/dev/null && ! git rev-parse -q --verify "refs/tags/${stable}" >/dev/null; then
+            echo "readme.txt Stable tag ${stable} has no release tag yet. Publish it with the release deploy instead."
+            exit 1
+          fi
 
       - name: Update assets and readme on WordPress.org
         uses: 10up/action-wordpress-plugin-asset-update@stable
