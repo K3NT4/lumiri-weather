@@ -2321,3 +2321,15 @@ msgstr ""
 #, php-format
 msgid "Formerly %s"
 msgstr ""
+
+#: admin/admin.php
+msgid "The file is not a settings export."
+msgstr ""
+
+#: admin/page-settings.php
+msgid "Include API keys, tokens and contact details"
+msgstr ""
+
+#: admin/page-settings.php
+msgid "Only for moving settings to a site you control. Anyone who gets the file can use your API keys. Importing keeps the API keys already saved on a site when the file does not contain them."
+msgstr ""

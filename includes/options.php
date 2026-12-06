@@ -173,3 +173,104 @@ if (!function_exists('sv_vader_cache_salt')) {
 		return $val !== '' ? $val : '1';
 	}
 }
+
+/*
+ * Settings export and import (2.3.0).
+ *
+ * Exports leave out sensitive values unless the administrator opts in for that
+ * export. Imports keep the site's current sensitive values when the file does
+ * not contain them, never take cache_salt from a file, and drop non-scalar or
+ * unknown values before the regular sanitizer runs. Files exported by earlier
+ * versions (a flat options object, with keys) still import unchanged.
+ */
+
+if (!function_exists('sv_vader_sensitive_option_keys')) {
+	/**
+	 * Option keys that hold secrets or personal data.
+	 *
+	 * @return string[]
+	 */
+	function sv_vader_sensitive_option_keys() : array {
+		$keys = [
+			'owm_api_key',          // OpenWeatherMap API key.
+			'weatherapi_api_key',   // WeatherAPI.com API key.
+			'tide_api_key',         // WorldTides / custom tide API key.
+			'tide_custom_endpoint', // May carry a token in its query string.
+			'yr_contact',           // E-mail or URL sent to MET Norway (personal data).
+		];
+		if (function_exists('apply_filters')) {
+			$keys = (array) apply_filters('sv_vader_sensitive_option_keys', $keys);
+		}
+		return array_values(array_unique(array_filter(array_map('strval', $keys))));
+	}
+}
+
+if (!function_exists('sv_vader_build_settings_export')) {
+	/**
+	 * Build the settings export payload.
+	 *
+	 * @param array $options           Current options (sv_vader_get_options()).
+	 * @param bool  $include_sensitive Explicit per-export opt-in.
+	 * @return array
+	 */
+	function sv_vader_build_settings_export(array $options, bool $include_sensitive = false) : array {
+		$export  = $options;
+		$omitted = ['cache_salt'];
+		unset($export['cache_salt']);
+		if (!$include_sensitive) {
+			foreach (sv_vader_sensitive_option_keys() as $key) {
+				if (array_key_exists($key, $export)) {
+					unset($export[$key]);
+				}
+				$omitted[] = $key;
+			}
+		}
+		$export['_export'] = [
+			'format'    => 2,
+			'plugin'    => 'spelhubben-weather',
+			'version'   => defined('SV_VADER_VER') ? SV_VADER_VER : '',
+			'sensitive' => $include_sensitive ? 'included' : 'omitted',
+			'omitted'   => array_values(array_unique($omitted)),
+		];
+		return $export;
+	}
+}
+
+if (!function_exists('sv_vader_prepare_settings_import')) {
+	/**
+	 * Validate an imported settings file and merge it with the current options.
+	 *
+	 * Returns the array to pass to sv_vader_sanitize_options(), or null when the
+	 * data is not a settings export.
+	 *
+	 * @param mixed $data    Decoded JSON.
+	 * @param array $current Current options (sv_vader_get_options()).
+	 * @return array|null
+	 */
+	function sv_vader_prepare_settings_import($data, array $current) {
+		if (!is_array($data) || $data === [] || array_keys($data) === range(0, count($data) - 1)) {
+			return null;
+		}
+		$known = array_keys(sv_vader_default_options());
+		$in    = [];
+		foreach ($known as $key) {
+			if (array_key_exists($key, $data) && (is_scalar($data[$key]) || $data[$key] === null)) {
+				$in[$key] = $data[$key];
+			}
+		}
+		if ($in === []) {
+			return null; // Not one recognised setting: not a settings export.
+		}
+		// Sensitive values missing from the file keep the site's current value.
+		// A value that is present (also an empty string from an older full
+		// export) is imported as is, so a deliberate empty value still clears it.
+		foreach (sv_vader_sensitive_option_keys() as $key) {
+			if (!array_key_exists($key, $in) && array_key_exists($key, $current)) {
+				$in[$key] = $current[$key];
+			}
+		}
+		// The cache salt belongs to this site and is never imported.
+		$in['cache_salt'] = (string) ($current['cache_salt'] ?? '1');
+		return $in;
+	}
+}

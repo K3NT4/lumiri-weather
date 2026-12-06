@@ -121,7 +121,10 @@ if ( ! function_exists( 'sv_vader_handle_export_settings' ) ) {
 
 		check_admin_referer( 'svv_export_settings_action', 'svv_export_settings_nonce' );
 
-		$options  = sv_vader_get_options();
+		// Sensitive values (API keys, tokens, contact details) are only exported
+		// when the administrator ticks the opt-in for this export.
+		$include_sensitive = ! empty( $_POST['svv_export_include_sensitive'] );
+		$options  = sv_vader_build_settings_export( sv_vader_get_options(), $include_sensitive );
 		$json     = wp_json_encode( $options, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE );
 		$filename = 'spelhubben-weather-settings-' . gmdate( 'Ymd-His' ) . '.json';
 
@@ -140,6 +143,27 @@ if ( ! function_exists( 'sv_vader_handle_export_settings' ) ) {
 }
 
 // Import settings handler
+if ( ! function_exists( 'sv_vader_import_error_messages' ) ) {
+	/**
+	 * Fixed import error messages. The redirect carries only a code, so a
+	 * crafted link cannot show arbitrary text in an admin notice.
+	 *
+	 * @return array<string,string>
+	 */
+	function sv_vader_import_error_messages() {
+		return array(
+			'no_file'        => __( 'No file uploaded.', 'spelhubben-weather' ),
+			'invalid_upload' => __( 'Invalid upload.', 'spelhubben-weather' ),
+			'invalid_type'   => __( 'Invalid file type.', 'spelhubben-weather' ),
+			'upload_failed'  => __( 'Upload failed.', 'spelhubben-weather' ),
+			'invalid_size'   => __( 'Invalid file size.', 'spelhubben-weather' ),
+			'unreadable'     => __( 'Could not read file.', 'spelhubben-weather' ),
+			'invalid_json'   => __( 'Invalid JSON.', 'spelhubben-weather' ),
+			'not_settings'   => __( 'The file is not a settings export.', 'spelhubben-weather' ),
+		);
+	}
+}
+
 if ( ! function_exists( 'sv_vader_handle_import_settings' ) ) {
 	function sv_vader_handle_import_settings() {
 		if ( ! current_user_can( 'manage_options' ) ) {
@@ -151,7 +175,7 @@ if ( ! function_exists( 'sv_vader_handle_import_settings' ) ) {
 		$redirect = admin_url( 'admin.php?page=sv-vader' );
 
 		if ( empty( $_FILES['svv_import_file'] ) || ! isset( $_FILES['svv_import_file']['tmp_name'] ) ) {
-			wp_safe_redirect( add_query_arg( array( 'svv_import_status' => 'fail', 'svv_import_msg' => rawurlencode( __( 'No file uploaded.', 'spelhubben-weather' ) ) ), $redirect ) );
+			wp_safe_redirect( add_query_arg( array( 'svv_import_status' => 'fail', 'svv_import_error' => 'no_file' ), $redirect ) );
 			exit;
 		}
 
@@ -162,13 +186,13 @@ if ( ! function_exists( 'sv_vader_handle_import_settings' ) ) {
 
 		// Basic structure validation
 		if ( ! is_array( $file ) || empty( $file['tmp_name'] ) ) {
-			wp_safe_redirect( add_query_arg( array( 'svv_import_status' => 'fail', 'svv_import_msg' => rawurlencode( __( 'No file uploaded.', 'spelhubben-weather' ) ) ), $redirect ) );
+			wp_safe_redirect( add_query_arg( array( 'svv_import_status' => 'fail', 'svv_import_error' => 'no_file' ), $redirect ) );
 			exit;
 		}
 
 		// Ensure this really was uploaded via HTTP POST
 		if ( ! is_uploaded_file( $file['tmp_name'] ) ) {
-			wp_safe_redirect( add_query_arg( array( 'svv_import_status' => 'fail', 'svv_import_msg' => rawurlencode( __( 'Invalid upload.', 'spelhubben-weather' ) ) ), $redirect ) );
+			wp_safe_redirect( add_query_arg( array( 'svv_import_status' => 'fail', 'svv_import_error' => 'invalid_upload' ), $redirect ) );
 			exit;
 		}
 
@@ -176,34 +200,40 @@ if ( ! function_exists( 'sv_vader_handle_import_settings' ) ) {
 		$safe_name = isset( $file['name'] ) ? sanitize_file_name( $file['name'] ) : '';
 		$ext = pathinfo( $safe_name, PATHINFO_EXTENSION );
 		if ( $ext && ! in_array( strtolower( $ext ), array( 'json' ), true ) ) {
-			wp_safe_redirect( add_query_arg( array( 'svv_import_status' => 'fail', 'svv_import_msg' => rawurlencode( __( 'Invalid file type.', 'spelhubben-weather' ) ) ), $redirect ) );
+			wp_safe_redirect( add_query_arg( array( 'svv_import_status' => 'fail', 'svv_import_error' => 'invalid_type' ), $redirect ) );
 			exit;
 		}
 
 		if ( ! empty( $file['error'] ) ) {
-			wp_safe_redirect( add_query_arg( array( 'svv_import_status' => 'fail', 'svv_import_msg' => rawurlencode( __( 'Upload failed.', 'spelhubben-weather' ) ) ), $redirect ) );
+			wp_safe_redirect( add_query_arg( array( 'svv_import_status' => 'fail', 'svv_import_error' => 'upload_failed' ), $redirect ) );
 			exit;
 		}
 
 		$size = isset( $file['size'] ) ? intval( $file['size'] ) : 0;
 		if ( $size <= 0 || $size > 262144 ) { // 256 KB limit
-			wp_safe_redirect( add_query_arg( array( 'svv_import_status' => 'fail', 'svv_import_msg' => rawurlencode( __( 'Invalid file size.', 'spelhubben-weather' ) ) ), $redirect ) );
+			wp_safe_redirect( add_query_arg( array( 'svv_import_status' => 'fail', 'svv_import_error' => 'invalid_size' ), $redirect ) );
 			exit;
 		}
 
 		$payload = file_get_contents( $file['tmp_name'] );
 		if ( $payload === false ) {
-			wp_safe_redirect( add_query_arg( array( 'svv_import_status' => 'fail', 'svv_import_msg' => rawurlencode( __( 'Could not read file.', 'spelhubben-weather' ) ) ), $redirect ) );
+			wp_safe_redirect( add_query_arg( array( 'svv_import_status' => 'fail', 'svv_import_error' => 'unreadable' ), $redirect ) );
 			exit;
 		}
 
 		$data = json_decode( $payload, true );
 		if ( ! is_array( $data ) ) {
-			wp_safe_redirect( add_query_arg( array( 'svv_import_status' => 'fail', 'svv_import_msg' => rawurlencode( __( 'Invalid JSON.', 'spelhubben-weather' ) ) ), $redirect ) );
+			wp_safe_redirect( add_query_arg( array( 'svv_import_status' => 'fail', 'svv_import_error' => 'invalid_json' ), $redirect ) );
 			exit;
 		}
 
-		$sanitized = sv_vader_sanitize_options( $data );
+		$prepared = sv_vader_prepare_settings_import( $data, sv_vader_get_options() );
+		if ( null === $prepared ) {
+			wp_safe_redirect( add_query_arg( array( 'svv_import_status' => 'fail', 'svv_import_error' => 'not_settings' ), $redirect ) );
+			exit;
+		}
+
+		$sanitized = sv_vader_sanitize_options( $prepared );
 		update_option( 'sv_vader_options', $sanitized );
 
 		wp_safe_redirect( add_query_arg( array( 'svv_import_status' => 'ok' ), $redirect ) );

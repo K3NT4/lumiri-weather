@@ -241,3 +241,7 @@ button.svv-copy-btn.is-copied, .svv-preview-copy.is-copied{ border-color:var(--s
 .svv-brand-tagline{ margin:2px 0 0; color:var(--svv-muted); font-size:13px; }
 .svv-brand-former{ margin-left:6px; padding-left:8px; border-left:1px solid var(--svv-border); }
 @media (max-width:600px){ .svv-brand-former{ display:block; margin:2px 0 0; padding:0; border:0; } }
+
+/* Settings export: per-export opt-in for sensitive values (2.3.0) */
+.svv-export-sensitive{ display:inline-flex; align-items:center; gap:4px; margin-left:8px; }
+.svv-export-sensitive-help{ display:block; max-width:420px; margin-top:4px; font-size:12px; color:var(--svv-muted); }

@@ -18,8 +18,11 @@ if ( ! function_exists( 'sv_vader_render_settings_page' ) ) {
 			if ( $status === 'ok' ) {
 				echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'Settings imported.', 'spelhubben-weather' ) . '</p></div>';
 			} elseif ( $status === 'fail' ) {
-				$msg_raw = isset( $_GET['svv_import_msg'] ) ? rawurldecode( wp_unslash( $_GET['svv_import_msg'] ) ) : '';
-				$msg = $msg_raw !== '' ? sanitize_text_field( $msg_raw ) : __( 'Import failed.', 'spelhubben-weather' );
+				// Only known error codes map to a message; any other value (or
+				// the free-text parameter used before 2.3.0) shows the generic text.
+				$code     = isset( $_GET['svv_import_error'] ) ? sanitize_key( wp_unslash( $_GET['svv_import_error'] ) ) : '';
+				$messages = sv_vader_import_error_messages();
+				$msg      = isset( $messages[ $code ] ) ? $messages[ $code ] : __( 'Import failed.', 'spelhubben-weather' );
 				echo '<div class="notice notice-error is-dismissible"><p>' . esc_html( $msg ) . '</p></div>';
 			}
 
@@ -41,10 +44,17 @@ if ( ! function_exists( 'sv_vader_render_settings_page' ) ) {
 				<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" style="margin:0; display:inline-block;">
 					<input type="hidden" name="action" value="svv_export_settings" />
 					<?php wp_nonce_field( 'svv_export_settings_action', 'svv_export_settings_nonce' ); ?>
-					<button class="button button-secondary" name="svv_export_settings" value="1">
+					<button class="button button-secondary" name="svv_export_settings" value="1" aria-describedby="svv-export-sensitive-help">
 						<span class="dashicons dashicons-download" style="vertical-align:middle"></span>
 						<?php esc_html_e( 'Export Settings', 'spelhubben-weather' ); ?>
 					</button>
+					<label class="svv-export-sensitive">
+						<input type="checkbox" name="svv_export_include_sensitive" value="1" autocomplete="off" />
+						<?php esc_html_e( 'Include API keys, tokens and contact details', 'spelhubben-weather' ); ?>
+					</label>
+					<span id="svv-export-sensitive-help" class="svv-export-sensitive-help">
+						<?php esc_html_e( 'Only for moving settings to a site you control. Anyone who gets the file can use your API keys. Importing keeps the API keys already saved on a site when the file does not contain them.', 'spelhubben-weather' ); ?>
+					</span>
 				</form>
                 
 				<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" enctype="multipart/form-data" class="svv-import-form" style="margin:0 0 0 8px; display:inline-flex; gap:8px; align-items:center;">

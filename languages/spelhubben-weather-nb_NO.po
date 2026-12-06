@@ -2128,6 +2128,18 @@ msgstr "spelhubben"
 msgid "Formerly %s"
 msgstr "Tidligere %s"
 
+#: admin/admin.php
+msgid "The file is not a settings export."
+msgstr "Filen er ikke en innstillingseksport."
+
+#: admin/page-settings.php
+msgid "Include API keys, tokens and contact details"
+msgstr "Inkluder API-nøkler, tokener og kontaktinformasjon"
+
+#: admin/page-settings.php
+msgid "Only for moving settings to a site you control. Anyone who gets the file can use your API keys. Importing keeps the API keys already saved on a site when the file does not contain them."
+msgstr "Bare for å flytte innstillinger til et nettsted du selv kontrollerer. Alle som får filen, kan bruke API-nøklene dine. Ved import beholdes API-nøkler som allerede er lagret på nettstedet, hvis filen ikke inneholder dem."
+
 #~ msgid "Enable the Leaflet map to show station locations and interactive maps."
 #~ msgstr "Aktivera broschyrkartan för att visa stationsplatser och interaktiva kartor."
 
