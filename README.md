@@ -43,6 +43,7 @@ Support and bug reports: https://github.com/K3NT4/lumiri-weather/issues. Reviews
 - **Added:** `[lumiri_weather]` shortcode alias; `style_preset="lumiri"` alias for the brand style; block keywords `lumiri` and `spelhubben`.
 - **Changed:** One User-Agent, `Lumiri-Weather/<version> (+https://wordpress.org/plugins/spelhubben-weather/)`, for every provider and the WordPress.org plugin list (previously four fixed strings; the plugin list also sent the site URL). NOAA requests use `application=lumiri-weather`.
 - **Fixed:** Norwegian icon style hint was in Swedish. The shortcode preview no longer accepts the removed `[sv_vader]` tag.
+- **Fixed:** NOAA tide predictions (experimental) failed with HTTP 400 because NOAA now requires a datum; requests use `datum=MLLW`. New network-free `tests/noaa_test.php`.
 - **Release process:** WordPress.org readme/asset updates are manual only and refuse an unreleased Stable tag; release deploys run only for `vX.Y.Z` tags whose version matches the plugin. New `tests/rebrand_test.php` locks the backward-compatible identifiers.
 - **Translations:** Swedish and Norwegian Bokmål updated; the product name is not translated.
 

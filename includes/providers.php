@@ -873,6 +873,10 @@ if (!function_exists('sv_vader_provider_status_label')) {
             $pred_url = add_query_arg([
                 'product' => 'predictions',
                 'application' => 'lumiri-weather',
+                // Required by NOAA CO-OPS: without a datum the API answers
+                // HTTP 400 "Datum cannot be null or empty". MLLW is the
+                // standard chart datum for US tide predictions.
+                'datum' => 'MLLW',
                 'begin_date' => $start,
                 'end_date' => $end,
                 'station' => $station,
