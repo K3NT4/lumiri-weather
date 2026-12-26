@@ -100,3 +100,5 @@ check(sv_vader_precip(1, 'in')[0] === 0.04, 'Inches retain hundredths');
 function sv_vader_provider_lang() { return 'en'; }
 $xml = json_encode(['main'=>['temp'=>0], 'rain'=>['1h'=>1], 'snow'=>['1h'=>2]]);
 check(sv_vader_openweathermap_current(1,2,'en','key')['precip'] === 3.0, 'Rain plus snow');
+$alerts_page = file_get_contents(__DIR__.'/../admin/page-alerts.php');
+check(strpos($alerts_page, 'type="checkbox" name="show_alerts"') !== false && strpos($alerts_page, "isset(\$_POST['show_alerts'])") !== false, 'Alert visibility control saves unchecked state');

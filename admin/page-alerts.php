@@ -35,6 +35,7 @@ if ( ! function_exists( 'sv_vader_render_alerts_page' ) ) {
 		// Save settings if submitted
 		if ( isset( $_POST['svv_save_alert_settings'] ) && check_admin_referer( 'svv_save_alerts_action', 'svv_save_alerts_nonce' ) ) {
 			$o = sv_vader_alert_fields(sv_vader_get_options(), wp_unslash($_POST));
+			$o['show_alerts'] = isset($_POST['show_alerts']) ? 1 : 0;
 			update_option( 'sv_vader_options', $o );
 			echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'Alert settings saved.', 'spelhubben-weather' ) . '</p></div>';
 		}
@@ -116,6 +117,9 @@ if ( ! function_exists( 'sv_vader_render_alerts_page' ) ) {
 						</h2>
 						<form method="post" class="svv-form">
 							<?php wp_nonce_field( 'svv_save_alerts_action', 'svv_save_alerts_nonce' ); ?>
+							<label><input type="checkbox" name="show_alerts" value="1" <?php checked($opts['show_alerts']); ?> />
+								<?php esc_html_e('Show weather alerts', 'spelhubben-weather'); ?>
+							</label>
 							
 							<div class="svv-settings-group">
 								<?php /* translators: %s: temperature unit symbol, e.g. "°C" or "°F" */ ?>
