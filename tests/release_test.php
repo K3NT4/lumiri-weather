@@ -97,3 +97,6 @@ check(sv_vader_consensus([['cloud'=>90]])['code'] === 3, 'Cloud fallback');
 check(sv_vader_consensus([['temp'=>2],['temp'=>6]])['temp'] == 4, 'Even median');
 check(sv_vader_consensus(array_map(fn($angle)=>['wind_dir'=>$angle], [340,350,0,10,20]))['wind_dir'] == 0, 'North across wraparound');
 check(sv_vader_precip(1, 'in')[0] === 0.04, 'Inches retain hundredths');
+function sv_vader_provider_lang() { return 'en'; }
+$xml = json_encode(['main'=>['temp'=>0], 'rain'=>['1h'=>1], 'snow'=>['1h'=>2]]);
+check(sv_vader_openweathermap_current(1,2,'en','key')['precip'] === 3.0, 'Rain plus snow');

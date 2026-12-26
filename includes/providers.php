@@ -479,12 +479,13 @@ if (!function_exists('sv_vader_openweathermap_current')) {
         $wind = !empty($j['wind']) ? $j['wind'] : [];
         $clouds = !empty($j['clouds']) ? $j['clouds'] : [];
         $rain = !empty($j['rain']) ? $j['rain'] : [];
+        $snow = $j['snow'] ?? [];
 
         return [
             'temp'     => isset($main['temp']) ? floatval($main['temp']) : null,
             'wind'     => isset($wind['speed']) ? floatval($wind['speed']) : null,
             'wind_dir' => isset($wind['deg']) ? floatval($wind['deg']) : null,
-            'precip'   => isset($rain['1h']) ? floatval($rain['1h']) : null,
+            'precip'   => (isset($rain['1h']) || isset($snow['1h'])) ? (float)($rain['1h'] ?? 0) + (float)($snow['1h'] ?? 0) : null,
             'cloud'    => isset($clouds['all']) ? intval($clouds['all']) : null,
             'code'     => null,
             'desc'     => !empty($j['weather'][0]['main']) ? sanitize_text_field($j['weather'][0]['main']) : null,
