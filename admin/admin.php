@@ -407,7 +407,9 @@ if ( ! function_exists( 'sv_vader_register_settings' ) ) {
 			check_admin_referer( 'svv_reset_defaults', 'svv_reset_nonce' );
 
 			// Reset options to defaults
-			update_option( 'sv_vader_options', sv_vader_default_options() );
+			$defaults = sv_vader_default_options();
+			$defaults['cache_salt'] = wp_generate_uuid4();
+			update_option( 'sv_vader_options', $defaults );
 
 			// Redirect back with a success flag
 			$redirect = add_query_arg( array( 'svv_reset' => 'ok' ), admin_url( 'admin.php?page=sv-vader' ) );

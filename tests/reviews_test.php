@@ -14,7 +14,7 @@ function esc_html_e($value, $domain = null) { echo $value; }
 function esc_url($value) { return $value; }
 function admin_url($path) { return '/wp-admin/' . $path; }
 function wp_nonce_field($action) { echo '<input type="hidden" name="_wpnonce" value="test">'; }
-function check_admin_referer($action) { if ($action !== 'svv_review_dismiss' || empty($GLOBALS['nonce'])) throw new RuntimeException('nonce'); }
+function check_admin_referer($action) { if ($action !== ($GLOBALS['expected_action'] ?? 'svv_review_dismiss') || empty($GLOBALS['nonce'])) throw new RuntimeException('nonce'); }
 function wp_die($message, $title, $args) { throw new RuntimeException((string)$args['response']); }
 function wp_safe_redirect($url, $status) { if ($status !== 303) throw new RuntimeException('status'); throw new RuntimeException('redirect'); }
 function check($condition, $message) { if (!$condition) throw new RuntimeException($message); }
@@ -28,6 +28,34 @@ check(sv_vader_review_notice_due($started + 14*DAY_IN_SECONDS), 'Notice due afte
 sv_vader_review_start(); check($GLOBALS['options']['sv_vader_review_started_at'] === $started, 'Start is not reset');
 $GLOBALS['options']['sv_vader_review_started_at'] = time()-15*DAY_IN_SECONDS;
 $_GET['page'] = 'dashboard'; ob_start(); sv_vader_review_notice(); check(ob_get_clean() === '', 'No notice on unrelated admin pages');
+function get_current_screen() { return (object)['id'=>$GLOBALS['screen']]; }
+function wp_date($format) { return $GLOBALS['date']; }
+function render_notice() { ob_start(); sv_vader_review_notice(); return ob_get_clean(); }
+$date = '2027-01-31';
+$_GET['page'] = 'sv-vader';
+$screen = 'dashboard';
+check(!render_notice(), 'Dashboard excluded even with page query');
+$screen = 'toplevel_page_sv-vader';
+$admin = false;
+check(!render_notice(), 'No thanks for non-admin');
+$expected_action = 'svv_thanks_2026_dismiss';
+try { sv_vader_dismiss_thanks_2026_notice(); } catch (RuntimeException $e) { check($e->getMessage() === '403', 'Permission required'); }
+$admin = true;
+try { sv_vader_dismiss_thanks_2026_notice(); } catch (RuntimeException $e) { check($e->getMessage() === 'nonce', 'Nonce required'); }
+foreach (['sv-vader','sv-vader-alerts','sv-vader-performance','sv-vader-shortcodes'] as $page) {
+    $_GET['page'] = $page;
+    $screen = 'lumiri-weather_page_'.$page;
+    $html = render_notice();
+    check(strpos($html, 'Thanks, close') !== false && strpos($html, '_wpnonce') !== false && strpos($html, 'review') === false, 'Thanks takes priority on plugin screens');
+}
+$date = '2027-02-01';
+check(strpos(render_notice(), 'svv-review-notice') !== false, 'Review resumes after January');
+$date = '2026-12-26';
+$nonce = true;
+try { sv_vader_dismiss_thanks_2026_notice(); } catch (RuntimeException $e) { check($e->getMessage() === 'redirect', 'Dismissal redirects'); }
+check(get_option('sv_vader_thanks_2026_dismissed'), 'Dismissal persists');
+unset($expected_action, $nonce);
+$screen = 'toplevel_page_sv-vader';
 $_GET['page'] = 'sv-vader'; ob_start(); sv_vader_review_notice(); $html = ob_get_clean();
 check(strpos($html, 'svv-review-notice') !== false && strpos($html, 'https://wordpress.org/plugins/spelhubben-weather/#reviews') !== false, 'Own screen has neutral review link');
 check(strpos($html, '_wpnonce') !== false, 'Dismiss form includes nonce');

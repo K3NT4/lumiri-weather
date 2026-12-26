@@ -1,3 +1,4 @@
+import { defaults as defaultInteractions } from 'ol/interaction/defaults.js';
 import Map from 'ol/Map.js';
 import View from 'ol/View.js';
 import TileLayer from 'ol/layer/Tile.js';
@@ -14,6 +15,7 @@ export function createMap(target, options) {
 
   const map = new Map({
     target,
+    interactions: defaultInteractions({ mouseWheelZoom: false }),
     layers: [
       new TileLayer({
         source: new OSM({

@@ -49,7 +49,14 @@ function svv_noaa_check($condition, $message) {
 	echo "PASS: " . $message . "\n";
 }
 
+function get_transient($key) { return $GLOBALS[$key] ?? false; }
+function set_transient($key, $stations, $ttl) {
+    svv_noaa_check($ttl === 604800 && count($stations[0]) === 3, 'Compact weekly station cache');
+    $GLOBALS[$key] = $stations;
+}
 $res = sv_vader_tide_noaa(47.6062, -122.3321); // Seattle
+svv_noaa_check(strpos($svv_requests[0], '?type=tidepredictions') !== false, 'Prediction stations only');
+svv_noaa_check(sv_vader_tide_noaa(59.33, 18.06) === null && count($svv_requests) === 2, 'No remote station or extra request for Stockholm');
 $pred = end($GLOBALS['svv_requests']);
 parse_str((string) parse_url($pred, PHP_URL_QUERY), $q);
 

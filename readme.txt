@@ -4,7 +4,7 @@ Tags: weather, weather forecast, weather widget, weather block, shortcode
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.3.0
+Stable tag: 2.3.1
 Donate link: https://www.paypal.com/donate/?hosted_button_id=CV74CEXY5XEAU
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -116,6 +116,24 @@ See the [user FAQ](https://github.com/K3NT4/lumiri-weather/blob/main/Docs/FAQ.md
 
 == Changelog ==
 
+= 2.3.1 =
+
+Thank you for a great year! ❤️
+
+Thank you to everyone who used, tested, translated and helped improve Lumiri Weather throughout 2026. Your feedback makes a difference. Happy New Year!
+
+- Fixed weather alert thresholds for all supported units.
+- Improved tide predictions, station selection and local times.
+- Improved weather data accuracy from FMI, Yr and OpenWeatherMap.
+- Fixed weather icons and wind direction calculations.
+- Improved reliability during temporary API outages.
+- Reduced the OpenLayers map script size by 68%.
+- Fixed maps disappearing when weather cards are moved.
+- Improved accessibility and map scrolling.
+- Added an option to enable or disable weather alerts.
+- Improved settings reset and multisite uninstall.
+- Updated Swedish and Norwegian translations.
+
 = 2.3.0 =
 
 - Spelhubben Weather becomes Lumiri Weather. Includes the new visual identity, Lumiri card style and primary `[lumiri_weather]` shortcode.
@@ -125,6 +143,9 @@ See the [user FAQ](https://github.com/K3NT4/lumiri-weather/blob/main/Docs/FAQ.md
 - For earlier releases, see the [release history](https://github.com/K3NT4/lumiri-weather/blob/main/Docs/CHANGELOG.md).
 
 == Upgrade Notice ==
+
+= 2.3.1 =
+Our final update of 2026! Improved weather accuracy, alerts, maps and reliability. If you use °F, km/h, mph, knots or inches, please check your saved alert limits under Lumiri Weather → Alerts. Thank you for using Lumiri Weather. Happy New Year!
 
 = 2.3.0 =
 Spelhubben Weather is now Lumiri Weather. Existing settings, blocks, widgets and shortcodes still work. Settings exports omit sensitive values by default.

@@ -122,7 +122,7 @@ class SV_Vader_API {
 			'provider_statuses' => $statuses,
 		];
 
-		sv_vader_cache_set($cache_key, $out, MINUTE_IN_SECONDS * $this->cache_minutes);
+		sv_vader_cache_set($cache_key, $out, MINUTE_IN_SECONDS * (in_array('request_failed', $statuses, true) ? 2 : $this->cache_minutes));
 		sv_vader_stats_miss($attempted, $name ?? $ort, $lat, $lon);
 		return $out;
 	}
@@ -152,7 +152,7 @@ class SV_Vader_API {
 		}
 
 		$list = sv_vader_openmeteo_daily($lat, $lon, $days, $api_lang);
-		sv_vader_cache_set($cache_key, $list, MINUTE_IN_SECONDS * $this->cache_minutes);
+		sv_vader_cache_set($cache_key, $list, MINUTE_IN_SECONDS * ($list ? $this->cache_minutes : 2));
 		sv_vader_stats_miss(1, $name, $lat, $lon);
 		return $list;
 	}
@@ -182,7 +182,7 @@ class SV_Vader_API {
 		}
 
 		$list = sv_vader_openmeteo_hourly($lat, $lon, $hours, $api_lang);
-		sv_vader_cache_set($cache_key, $list, MINUTE_IN_SECONDS * $this->cache_minutes);
+		sv_vader_cache_set($cache_key, $list, MINUTE_IN_SECONDS * ($list ? $this->cache_minutes : 2));
 		sv_vader_stats_miss(1, $name, $lat, $lon);
 		return $list;
 	}
@@ -196,11 +196,12 @@ class SV_Vader_API {
 		$lat = trim((string)$lat);
 		$lon = trim((string)$lon);
 
-		$cache_key = 'sv_vader_tides_res_' . md5(json_encode([$ort,$lat,$lon]));
+		$opts = sv_vader_get_options();
+		$cache_key = 'sv_vader_tides_res_' . md5(json_encode([$ort,$lat,$lon,$opts['tide_provider'] ?? 'custom',$opts['tide_custom_endpoint'] ?? '']));
 		$cached = sv_vader_cache_get($cache_key);
 		if ($cached !== false) {
 			sv_vader_stats_hit();
-			return $cached;
+			return $cached === [] ? null : $cached;
 		}
 
 		if ($lat === '' || $lon === '') {
@@ -214,7 +215,10 @@ class SV_Vader_API {
 		}
 
 		$tides = sv_vader_fetch_tides($lat, $lon);
-		if ($tides === null) return null;
+		if ($tides === null) {
+			sv_vader_cache_set($cache_key, [], 2 * MINUTE_IN_SECONDS);
+			return null;
+		}
 
 		sv_vader_cache_set($cache_key, $tides, MINUTE_IN_SECONDS * max(5, intval(sv_vader_get_options()['tide_cache_minutes'] ?? 60)));
 		sv_vader_stats_miss(1, $name, $lat, $lon);

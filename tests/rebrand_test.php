@@ -52,6 +52,7 @@ svv_rebrand_check(strpos($readme, "=== Lumiri Weather ===") === 0, 'readme.txt t
 svv_rebrand_check(preg_match('/^Contributors: spelhubben$/m', $readme) === 1, 'readme.txt keeps the WordPress.org contributor account');
 svv_rebrand_check(preg_match('/^Stable tag: (\S+)$/m', $readme, $m) === 1 && preg_match('/^ \* Version: (\S+)$/m', $main, $v) === 1 && $m[1] === $v[1], 'readme Stable tag equals plugin Version');
 svv_rebrand_check(preg_match("/define\\( 'SV_VADER_VER', '([^']+)' \\)/", $main, $c) === 1 && $c[1] === $v[1], 'SV_VADER_VER equals plugin Version');
+svv_rebrand_check((require __DIR__ . '/../blocks/spelhubben-weather/index.asset.php')['version'] === $c[1], 'Block asset matches SV_VADER_VER');
 // WordPress.org pairs caption N with .wordpress-org/screenshot-N.*
 preg_match('/== Screenshots ==\n(.*?)\n== /s', $readme, $sc);
 $captions = preg_match_all('/^(\d+)\. \S/m', $sc[1] ?? '', $cm) ? array_map('intval', $cm[1]) : [];

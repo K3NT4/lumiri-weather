@@ -6,6 +6,18 @@ if (!class_exists('SV_Vader_Renderer')) {
 
 class SV_Vader_Renderer {
 
+	public static function upcoming_tides(array $events, int $now): array {
+		$upcoming = [];
+		foreach ($events as $event) {
+			$time = strtotime($event['time'] ?? '');
+			if (!$time || $time < $now) continue;
+			$event['label'] = wp_date(get_option('time_format') . ' ' . get_option('date_format'), $time);
+			$upcoming[] = $event;
+			if (count($upcoming) === 5) break;
+		}
+		return $upcoming;
+	}
+
 	public function render_shortcode($atts = []) {
 		$opts = sv_vader_get_options();
 
@@ -229,7 +241,7 @@ class SV_Vader_Renderer {
 				case 'inline': ?>
 					<div class="svv-row svv-row-inline">
 						<?php if (in_array('icon', $show, true) && $icon_url): ?>
-							<img class="svv-icon" src="<?php echo esc_url($icon_url); ?>" alt="" width="40" height="40" loading="eager" fetchpriority="high">
+							<img class="svv-icon" src="<?php echo esc_url($icon_url); ?>" alt="<?php echo esc_attr($desc); ?>" width="40" height="40" loading="eager" fetchpriority="high">
 						<?php endif; ?>
 						<?php if (in_array('temp', $show, true) && $t_val !== null): ?>
 						<div class="svv-temp"><?php echo esc_html( sv_vader_num($t_val) ); ?><?php echo esc_html($t_sym); ?></div>
@@ -302,7 +314,7 @@ class SV_Vader_Renderer {
 								<?php if ($p_val !== null): ?>
 									<?php
 									/* translators: 1: precipitation value, 2: precipitation unit (e.g. 1.2, mm) */
-									$precip_str = sprintf( __( 'Precipitation: %1$s %2$s', 'spelhubben-weather' ), sv_vader_num($p_val, 1), $p_u );
+									$precip_str = sprintf( __( 'Precipitation: %1$s %2$s', 'spelhubben-weather' ), sv_vader_num($p_val, $p_u === 'in' ? 2 : 1), $p_u );
 									?>
 									<span class="svv-precip"><?php echo esc_html( $precip_str ); ?></span>
 								<?php endif; ?>
@@ -364,7 +376,9 @@ class SV_Vader_Renderer {
 				$map_messages = sv_vader_map_translations();
 				$map_message = !$valid_coords ? $map_messages['invalidCoords'] : ($map_engine === 'static' ? $map_messages['staticMode'] : __('Interactive map is unavailable or has not started. Use the location below.', 'spelhubben-weather'));
 			?>
-				<div class="svv-map"
+				<div class="svv-map" role="region"
+					 <?php /* translators: %s: location name or coordinates. */ ?>
+					 aria-label="<?php echo esc_attr(sprintf(__('Map of %s', 'spelhubben-weather'), $name ?: $lat . ', ' . $lon)); ?>"
 					 data-lat="<?php echo esc_attr($lat); ?>"
 					 data-lon="<?php echo esc_attr($lon); ?>"
 					 data-name="<?php echo esc_attr($name); ?>"
@@ -394,13 +408,12 @@ class SV_Vader_Renderer {
 				<?php endif; ?>
 			<?php endif; ?>
 
-			<?php if (!empty($tide_data) && $layout !== 'inline'): ?>
+			<?php if ($layout !== 'inline' && !empty($tide_data['events']) && ($upcoming = self::upcoming_tides($tide_data['events'], time()))): ?>
 				<div class="svv-tides">
-					<strong><?php echo esc_html__( 'Tides', 'spelhubben-weather' ); ?></strong>
+					<strong><?php echo esc_html__( 'Tides', 'spelhubben-weather' ) . ' (' . esc_html(wp_timezone_string()) . ')'; ?></strong>
 					<ul class="svv-tide-list">
-						<?php foreach (array_slice($tide_data['events'] ?? [], 0, 5) as $ev):
-							$ts = strtotime($ev['time']);
-							$lbl = $ts ? date_i18n(get_option('time_format') . ' ' . get_option('date_format'), $ts) : ($ev['time'] ?? '');
+						<?php foreach ($upcoming as $ev):
+							$lbl = $ev['label'];
 						?>
 							<li><?php echo esc_html( ucfirst($ev['type'] ?? 'event') . ': ' . $lbl . (isset($ev['height']) ? (' — ' . sv_vader_num($ev['height'], 2) . ' m') : '') ); ?></li>
 						<?php endforeach; ?>
@@ -427,10 +440,10 @@ class SV_Vader_Renderer {
 							<div class="svv-hour">
 								<div class="svv-hour-date"><?php echo esc_html($ts ? (function_exists('wp_date') ? wp_date('j M', $ts) : date_i18n('j M', $ts)) : ''); ?></div>
 								<time class="svv-hour-time" datetime="<?php echo esc_attr($h['time'] ?? ''); ?>"><?php echo esc_html($lbl); ?></time>
-								<?php if ($icon): ?><img class="svv-hour-icon" src="<?php echo esc_url($icon); ?>" alt="" width="28" height="28"><?php endif; ?>
+								<?php if ($icon): ?><img class="svv-hour-icon" src="<?php echo esc_url($icon); ?>" alt="<?php echo esc_attr(isset($h['code']) ? sv_vader_wmo_text($h['code']) : ''); ?>" width="28" height="28"><?php endif; ?>
 								<?php if ($h_temp !== null): ?><div class="svv-hour-temp"><?php echo esc_html(sv_vader_num($h_temp)); ?><?php echo esc_html($h_temp_sym); ?></div><?php endif; ?>
 								<div class="svv-hour-meta">
-									<?php if ($h_precip !== null): ?><span><?php echo esc_html(__('Precipitation', 'spelhubben-weather') . ': ' . sv_vader_num($h_precip, 1) . ' ' . $h_precip_unit); ?></span><?php endif; ?>
+									<?php if ($h_precip !== null): ?><span><?php echo esc_html(__('Precipitation', 'spelhubben-weather') . ': ' . sv_vader_num($h_precip, $h_precip_unit === 'in' ? 2 : 1) . ' ' . $h_precip_unit); ?></span><?php endif; ?>
 									<?php if ($h_wind !== null): ?><span><?php echo esc_html(__('Wind', 'spelhubben-weather') . ': ' . sv_vader_num($h_wind) . ' ' . $h_wind_unit); ?></span><?php endif; ?>
 								</div>
 							</div>
@@ -448,7 +461,7 @@ class SV_Vader_Renderer {
 					?>
 					<div class="svv-daycard">
 						<div class="svv-daylabel"><?php echo esc_html($lbl); ?></div>
-						<?php if ($icon): ?><img class="svv-dayicon" src="<?php echo esc_url($icon); ?>" alt="" width="36" height="36"><?php endif; ?>
+						<?php if ($icon): ?><img class="svv-dayicon" src="<?php echo esc_url($icon); ?>" alt="<?php echo esc_attr(empty($d['desc']) && isset($d['code']) ? sv_vader_wmo_text($d['code']) : ''); ?>" width="36" height="36"><?php endif; ?>
 						<?php if (!empty($show_moon_daily)): ?>
 						<?php
 						// Moon info for this forecast day
@@ -541,7 +554,7 @@ class SV_Vader_Renderer {
 								</div>
 							<?php endif; ?>
 							<?php if ($p_val !== null): ?>
-								<div><?php esc_html_e('Precip:', 'spelhubben-weather'); ?> <?php echo esc_html(sv_vader_num($p_val, 1)); ?> <?php echo esc_html($p_u); ?></div>
+								<div><?php esc_html_e('Precip:', 'spelhubben-weather'); ?> <?php echo esc_html(sv_vader_num($p_val, $p_u === 'in' ? 2 : 1)); ?> <?php echo esc_html($p_u); ?></div>
 								<?php endif; ?>
 								<?php if ($cloud !== null): ?>
 									<div><?php esc_html_e('Cloud:', 'spelhubben-weather'); ?> <?php echo esc_html($cloud); ?>%</div>

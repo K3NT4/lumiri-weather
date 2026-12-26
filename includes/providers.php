@@ -277,7 +277,7 @@ if (!function_exists('sv_vader_yr_current')) {
             'wind_dir' => isset($inst['wind_from_direction']) ? floatval($inst['wind_from_direction']) : null,
             'precip'   => isset($next1h['precipitation_amount']) ? floatval($next1h['precipitation_amount']) : null,
             'cloud'    => isset($inst['cloud_area_fraction']) ? intval(round($inst['cloud_area_fraction'])) : null,
-            'code'     => null,
+            'code'     => sv_vader_symbol_code_to_wmo($nearest['data']['next_1_hours']['summary']['symbol_code'] ?? ''),
             'desc'     => null,
         ];
     }
@@ -411,33 +411,44 @@ if (!function_exists('sv_vader_fmi_current')) {
         $xml = wp_remote_retrieve_body($res);
         if (!is_string($xml) || $xml==='') return ['_status' => 'no_data'];
 
-        // Safely load XML with LIBXML_NOCDATA to avoid entity expansion attacks
+        // Merge CDATA into text nodes for SimpleXML.
         $old_errors = libxml_use_internal_errors(true);
-        $sx = simplexml_load_string($xml, null, LIBXML_NOCDATA);
+        $sx = simplexml_load_string($xml, 'SimpleXMLElement', LIBXML_NOCDATA | LIBXML_NONET);
         libxml_use_internal_errors($old_errors);
         
-        if (!$sx) return ['_status' => 'no_data'];
+        if ($sx === false) return ['_status' => 'no_data'];
         $sx->registerXPathNamespace('wml2','http://www.opengis.net/waterml/2.0');
         $sx->registerXPathNamespace('gml', 'http://www.opengis.net/gml/3.2');
 
         $out = ['temp'=>null,'wind'=>null,'wind_dir'=>null,'precip'=>null,'cloud'=>null,'code'=>null,'desc'=>null];
-        $series = $sx->xpath('//wml2:MeasurementTimeseries');
-        if (is_array($series)) {
-            foreach ($series as $ts) {
-                $attrs = $ts->attributes('gml', true);
-                $gid   = isset($attrs['id']) ? strtolower((string)$attrs['id']) : '';
-                $vals  = $ts->xpath('.//wml2:point/wml2:MeasurementTVP/wml2:value');
-                if (!$vals || !count($vals)) continue;
-                $val = (string)$vals[count($vals)-1];
-
-                if (strpos($gid,'t2m')!==false)          $out['temp']     = is_numeric($val)?(float)$val:null;
-                elseif (strpos($gid,'ws_10min')!==false) $out['wind']     = is_numeric($val)?(float)$val:null;
-                elseif (strpos($gid,'wd_10min')!==false) $out['wind_dir'] = is_numeric($val)?(float)$val:null;
-                elseif (strpos($gid,'r_1h')!==false)     $out['precip']   = is_numeric($val)?(float)$val:null;
-                elseif (strpos($gid,'n_man')!==false) {
-                    $oktas = is_numeric($val)?(float)$val:null;
-                    $out['cloud'] = ($oktas!==null) ? (int)round(($oktas/8)*100) : null;
-                }
+        $stations = [];
+        foreach ($sx->xpath('//wml2:MeasurementTimeseries') as $ts) {
+            $feature = $ts->xpath('../../om:featureOfInterest')[0] ?? null;
+            if ($feature === null) continue;
+            $id = (string)($feature->xpath('.//gml:identifier')[0] ?? '');
+            $position = trim((string)($feature->xpath('.//gml:pos')[0] ?? ''));
+            $coords = preg_split('/\s+/', $position);
+            if ($id === '' || !is_numeric($coords[0]) || !is_numeric($coords[1] ?? null)) continue;
+            $stations[$id]['distance'] = sv_vader_distance_km($lat, $lon, $coords[0], $coords[1]);
+            $stations[$id]['series'][] = $ts;
+        }
+        if (!$stations) return ['_status' => 'no_data'];
+        $distances = array_column($stations, 'distance');
+        $nearest = array_values($stations)[array_search(min($distances), $distances, true)];
+        $fields = ['t2m'=>'temp','ws_10min'=>'wind','wd_10min'=>'wind_dir','r_1h'=>'precip','n_man'=>'cloud'];
+        $latest = [];
+        $now = time();
+        foreach ($nearest['series'] as $ts) {
+            $gid = (string)$ts->attributes('gml', true)['id'];
+            $field = $fields[substr(strrchr($gid, '-'), 1)] ?? null;
+            if (!$field) continue;
+            foreach ($ts->xpath('.//wml2:MeasurementTVP') as $point) {
+                $reading = $point->children('wml2', true);
+                $value = trim((string)$reading->value);
+                $time = strtotime((string)$reading->time);
+                if (!is_numeric($value) || !$time || $time > $now || $time < $now - 7200 || $time <= ($latest[$field] ?? 0)) continue;
+                $latest[$field] = $time;
+                $out[$field] = $field === 'cloud' ? (int)round((float)$value * 12.5) : (float)$value;
             }
         }
         return ($out['temp']===null && $out['wind']===null && $out['wind_dir']===null && $out['precip']===null && $out['cloud']===null) ? ['_status' => 'no_data'] : $out;
@@ -468,12 +479,13 @@ if (!function_exists('sv_vader_openweathermap_current')) {
         $wind = !empty($j['wind']) ? $j['wind'] : [];
         $clouds = !empty($j['clouds']) ? $j['clouds'] : [];
         $rain = !empty($j['rain']) ? $j['rain'] : [];
+        $snow = $j['snow'] ?? [];
 
         return [
             'temp'     => isset($main['temp']) ? floatval($main['temp']) : null,
             'wind'     => isset($wind['speed']) ? floatval($wind['speed']) : null,
             'wind_dir' => isset($wind['deg']) ? floatval($wind['deg']) : null,
-            'precip'   => isset($rain['1h']) ? floatval($rain['1h']) : null,
+            'precip'   => (isset($rain['1h']) || isset($snow['1h'])) ? (float)($rain['1h'] ?? 0) + (float)($snow['1h'] ?? 0) : null,
             'cloud'    => isset($clouds['all']) ? intval($clouds['all']) : null,
             'code'     => null,
             'desc'     => !empty($j['weather'][0]['main']) ? sanitize_text_field($j['weather'][0]['main']) : null,
@@ -569,9 +581,16 @@ if (!function_exists('sv_vader_consensus')) {
                 return $s[$k] ?? null;
             }, $samples), function($v){ return $v !== null; }));
             if ($vals) {
+                if ($k === 'wind_dir') {
+                    $angles = array_map('deg2rad', $vals);
+                    $x = array_sum(array_map('cos', $angles));
+                    $y = array_sum(array_map('sin', $angles));
+                    $out[$k] = hypot($x, $y) < 1e-10 ? null : fmod(rad2deg(atan2($y, $x)) + 360, 360);
+                    continue;
+                }
                 sort($vals, SORT_NUMERIC);
-                $mid = (int) floor((count($vals) - 1) / 2);
-                $out[$k] = $vals[$mid]; // median
+                $mid = intdiv(count($vals), 2);
+                $out[$k] = count($vals) % 2 ? $vals[$mid] : ($vals[$mid-1] + $vals[$mid]) / 2;
             } else {
                 $out[$k] = null;
             }
@@ -582,27 +601,15 @@ if (!function_exists('sv_vader_consensus')) {
         foreach ($samples as $s) {
             if (isset($s['code']) && $s['code'] !== null) { $om = $s['code']; break; }
         }
-        if ($om !== null) {
-            $out['code'] = $om;
-            $out['desc'] = sv_vader_wmo_text($om);
-        } else {
-            $cloud = $out['cloud'];
-            $prec  = $out['precip'];
-            if ($prec !== null && $prec >= 0.1) {
-                $out['desc'] = __('Precipitation', 'spelhubben-weather');
-            } elseif ($cloud !== null) {
-                if ($cloud <= 20) {
-                    $out['desc'] = __('Clear sky', 'spelhubben-weather');
-                } elseif ($cloud <= 60) {
-                    $out['desc'] = __('Partly cloudy', 'spelhubben-weather');
-                } else {
-                    $out['desc'] = __('Overcast', 'spelhubben-weather');
-                }
-            } else {
-                $out['desc'] = '';
+        if ($om === null) {
+            if ($out['precip'] >= 0.1) {
+                $om = $out['temp'] !== null && $out['temp'] < 0 ? 71 : 61;
+            } elseif ($out['cloud'] !== null) {
+                $om = $out['cloud'] <= 20 ? 0 : ($out['cloud'] <= 60 ? 2 : 3);
             }
-            $out['code'] = null;
         }
+        $out['code'] = $om;
+        $out['desc'] = $om === null ? '' : sv_vader_wmo_text($om);
         return $out;
     }
 }
@@ -731,7 +738,7 @@ if (!function_exists('sv_vader_provider_status_label')) {
             if (empty($opts['tides_enabled'])) return null;
 
             $prov = $opts['tide_provider'] ?? 'custom';
-            $cache_key = 'sv_vader_tides_' . md5($lat . '|' . $lon . '|' . $prov . '|' . sv_vader_cache_salt());
+            $cache_key = 'sv_vader_tides_' . md5($lat . '|' . $lon . '|' . $prov . '|' . ($opts['tide_custom_endpoint'] ?? '') . '|' . sv_vader_cache_salt());
             $cached = sv_vader_cache_get($cache_key);
             if ($cached !== false) return $cached;
 
@@ -839,36 +846,42 @@ if (!function_exists('sv_vader_provider_status_label')) {
         }
     }
 
+    function sv_vader_distance_km($lat, $lon, $other_lat, $other_lon) {
+        $a = sin(deg2rad($other_lat - $lat) / 2) ** 2
+            + cos(deg2rad($lat)) * cos(deg2rad($other_lat)) * sin(deg2rad($other_lon - $lon) / 2) ** 2;
+        return 12742 * asin(sqrt(min(1, $a)));
+    }
+
     if (!function_exists('sv_vader_tide_noaa')) {
         function sv_vader_tide_noaa($lat, $lon) {
             $lat = floatval($lat); $lon = floatval($lon);
             if (!$lat && !$lon) return null;
 
-            // Try to find nearby NOAA stations using MDAPI (bounding box).
-            $d = 0.5; // ~50 km box
-            $minlon = $lon - $d; $minlat = $lat - $d; $maxlon = $lon + $d; $maxlat = $lat + $d;
-            $mdapi = add_query_arg([
-                'bbox' => sprintf('%s,%s,%s,%s', $minlon, $minlat, $maxlon, $maxlat),
-            ], 'https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations.json');
-
-            $res = sv_vader_http_get($mdapi, []);
-            if (is_wp_error($res) || wp_remote_retrieve_response_code($res) !== 200) return null;
-            $j = json_decode(wp_remote_retrieve_body($res), true);
-            if (empty($j['stations']) || !is_array($j['stations'])) return null;
-
-            // Find nearest station that supports tides (type contains 'TIDE' or has id)
-            $best = null; $bestd = PHP_INT_MAX;
-            foreach ($j['stations'] as $s) {
-                if (empty($s['id']) || empty($s['lat']) || empty($s['lng'])) continue;
-                // prefer tidal stations
-                $stype = strtoupper($s['type'] ?? '');
-                $slat = floatval($s['lat']); $slon = floatval($s['lng']);
-                $dist = pow($slat - $lat, 2) + pow($slon - $lon, 2);
-                if ($dist < $bestd) { $bestd = $dist; $best = $s; }
+            $key = 'sv_vader_noaa_prediction_stations';
+            $stations = get_transient($key);
+            if ($stations === false) {
+                $res = sv_vader_http_get('https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations.json?type=tidepredictions', []);
+                if (is_wp_error($res) || wp_remote_retrieve_response_code($res) !== 200) return null;
+                $data = json_decode(wp_remote_retrieve_body($res), true);
+                $stations = [];
+                foreach ($data['stations'] ?? [] as $s) {
+                    if (empty($s['id']) || !is_numeric($s['lat'] ?? null) || !is_numeric($s['lng'] ?? null)) continue;
+                    $stations[] = [(string)$s['id'], (float)$s['lat'], (float)$s['lng']];
+                }
+                if (!$stations) return null;
+                set_transient($key, $stations, 7 * DAY_IN_SECONDS);
             }
-            if (!$best || empty($best['id'])) return null;
 
-            $station = $best['id'];
+            $station = null;
+            $nearest = 50;
+            foreach ($stations as [$id, $slat, $slon]) {
+                $distance = sv_vader_distance_km($lat, $lon, $slat, $slon);
+                if ($distance <= $nearest) {
+                    $nearest = $distance;
+                    $station = $id;
+                }
+            }
+            if ($station === null) return null;
             // Request high/low predictions for today..+2 days
             $start = gmdate('Ymd', time());
             $end = gmdate('Ymd', time() + 2 * DAY_IN_SECONDS);

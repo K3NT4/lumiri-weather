@@ -101,7 +101,7 @@ if (!function_exists('sv_vader_precip')) {
 		if ($mm === null) return [null, $unit];
 		if ($unit === 'in') {
 			$val = $mm / 25.4;
-			return [ (float) round($val, $dec), 'in' ];
+			return [ (float) round($val, max(2, $dec)), 'in' ];
 		}
 		return [ (float) round($mm, $dec), 'mm' ];
 	}
@@ -234,25 +234,17 @@ if (!function_exists('sv_vader_get_alerts')) {
 		$alerts = [];
 		$opts   = sv_vader_get_options();
 
-		// Resolve units based on settings
-		$units = sv_vader_resolve_units($opts);
-
-		// Convert raw weather data (metric) to user-selected units for comparison
-		list($temp)   = sv_vader_temp($weather['temp'] ?? null, $units['temp'], 1);
-		list($wind)   = sv_vader_wind($weather['wind'] ?? null, $units['wind'], 1);
-		list($precip) = sv_vader_precip($weather['precip'] ?? null, $units['precip'], 1);
-
-		// Convert configured alert thresholds (stored in plugin options, metric base)
-		// into the resolved units so comparisons are meaningful regardless of unit prefs.
-		$th_cold_extreme = sv_vader_temp(floatval($opts['alert_cold_extreme'] ?? 0), $units['temp'], 1)[0];
-		$th_cold_freezing = sv_vader_temp(floatval($opts['alert_cold_freezing'] ?? 0), $units['temp'], 1)[0];
-		$th_heat_extreme = sv_vader_temp(floatval($opts['alert_heat_extreme'] ?? 0), $units['temp'], 1)[0];
-		$th_heat_warm = sv_vader_temp(floatval($opts['alert_heat_warm'] ?? 0), $units['temp'], 1)[0];
-
-		$th_wind_storm = sv_vader_wind(floatval($opts['alert_wind_storm'] ?? 0), $units['wind'], 1)[0];
-		$th_wind_strong = sv_vader_wind(floatval($opts['alert_wind_strong'] ?? 0), $units['wind'], 1)[0];
-
-		$th_precip_heavy = sv_vader_precip(floatval($opts['alert_precip_heavy'] ?? 0), $units['precip'], 1)[0];
+		// Compare in metric units before any display rounding.
+		$temp = isset($weather['temp']) ? round((float)$weather['temp'], 1) : null;
+		$wind = isset($weather['wind']) ? round((float)$weather['wind'], 1) : null;
+		$precip = isset($weather['precip']) ? round((float)$weather['precip'], 1) : null;
+		$th_cold_extreme = round((float)($opts['alert_cold_extreme'] ?? 0), 1);
+		$th_cold_freezing = round((float)($opts['alert_cold_freezing'] ?? 0), 1);
+		$th_heat_extreme = round((float)($opts['alert_heat_extreme'] ?? 0), 1);
+		$th_heat_warm = round((float)($opts['alert_heat_warm'] ?? 0), 1);
+		$th_wind_storm = round((float)($opts['alert_wind_storm'] ?? 0), 1);
+		$th_wind_strong = round((float)($opts['alert_wind_strong'] ?? 0), 1);
+		$th_precip_heavy = round((float)($opts['alert_precip_heavy'] ?? 0), 1);
 
 		if ($temp !== null) {
 			if ($temp < $th_cold_extreme) {
