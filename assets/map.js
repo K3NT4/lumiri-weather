@@ -254,9 +254,11 @@
   }, 50);
 
   function cleanupNode(node) {
-    if (!node || node.nodeType !== 1) return;
-    var cards = node.querySelectorAll ? node.querySelectorAll('.sv-vader[data-svv-ro="1"], .spelhubben-weather[data-svv-ro="1"]') : [];
-    Array.prototype.forEach.call(cards, function (card) {
+    if (!node || node.nodeType !== 1 || node.isConnected) return;
+    var selector = '.sv-vader[data-svv-ro="1"], .spelhubben-weather[data-svv-ro="1"]';
+    var cards = Array.prototype.slice.call(node.querySelectorAll(selector));
+    if (node.matches(selector)) cards.push(node);
+    cards.forEach(function (card) {
       if (card._svvResizeObserver) {
         card._svvResizeObserver.disconnect();
         delete card._svvResizeObserver;
@@ -266,6 +268,7 @@
         if (mapEl._svvMapEngine === 'leaflet' && mapEl._svvMap.remove) mapEl._svvMap.remove();
         if (mapEl._svvMapEngine === 'openlayers' && mapEl._svvMap.setTarget) mapEl._svvMap.setTarget(null);
         delete mapEl._svvMap;
+        delete mapEl.dataset.inited;
       }
       delete card._svvObserved;
     });

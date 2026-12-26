@@ -30,13 +30,30 @@ function run(engine, lat = '59.3', lon = '18.1', libraries = {}, file = 'assets/
   const window = { getComputedStyle: () => ({ height: '240px' }), ...libraries };
   vm.runInNewContext(fs.readFileSync(file, 'utf8'), {
     window, document, console, setTimeout: () => 1, clearTimeout() {},
-    MutationObserver: class { observe() {} }, CustomEvent: class { constructor(type) { this.type = type; } }
+    MutationObserver: class { constructor(fn) { window.mutate = fn; } observe() {} }, CustomEvent: class { constructor(type) { this.type = type; } }
   });
   return { el, window };
 }
 const ol = { SVVOpenLayers: { createMap: () => ({ setTarget() {} }) } };
 const leaflet = { L: { map: () => ({ setView() {}, invalidateSize() {}, remove() {} }), tileLayer: () => ({ addTo() {} }) } };
 for (const file of ['assets/map.js', 'assets/map.min.js']) {
+  const moved = run('auto', '59', '18', ol, file);
+  const card = new Element();
+  card.matches = () => true;
+  card.querySelector = () => moved.el;
+  card.querySelectorAll = selector => selector === '.svv-map' ? [moved.el] : [];
+  const original = moved.el._svvMap;
+  card.isConnected = true;
+  const mutate = (removedNodes, addedNodes) => moved.window.mutate([{ removedNodes, addedNodes }]);
+  mutate([card], [card]);
+  assert.equal(moved.el._svvMap, original);
+  card.isConnected = false;
+  mutate([card], []);
+  assert.equal(moved.el._svvMap, undefined);
+  assert.equal(moved.el.dataset.inited, undefined);
+  card.isConnected = true;
+  mutate([], [card]);
+  assert.ok(moved.el._svvMap && moved.el._svvMap !== original);
   for (const engine of ['auto', 'openlayers', 'leaflet', 'static']) {
     const { el } = run(engine, '0', '0', { ...ol, ...leaflet }, file);
     assert.equal(el.dataset.activeEngine, engine === 'auto' ? 'openlayers' : engine);
