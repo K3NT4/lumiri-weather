@@ -7,9 +7,8 @@ This file mirrors the GitHub Project **Lumiri Weather – Roadmap**
 The project board is the working copy; this file records the reasoning, priorities and
 acceptance criteria so they are reviewed with the code.
 
-Last reviewed: 2026-12-06, against branch `chore/rebrand-lumiri-weather` (2.3.0) and the
-project board (read with the GitHub CLI). Board statuses: Done, In Progress, Next, Todo,
-Later / Under consideration; the "Target version" field is now filled for planned work.
+Release status updated on 2026-12-26 for [PR #49](https://github.com/K3NT4/lumiri-weather/pull/49).
+The project board snapshot below dates from 2026-12-06.
 
 ## Version planning change (2.3.0 → 2.4.0)
 
@@ -41,9 +40,18 @@ by `tests/` (regression, astro, insights, presets, map diagnostics, map runtime,
 
 Published on WordPress.org with the new identity, [13 screenshots](SCREENSHOTS.md), compatible settings, blocks, widgets and shortcodes, and safer settings exports.
 
-### 2.3.1 – Year-end maintenance (in review)
+### 2.3.1 – Year-end maintenance (awaiting approval)
 
-Alert units, station selection, local tide times, short failure caches, map reliability, accessible labels, reset and uninstall fixes, and a seasonal thank-you. See [release history](CHANGELOG.md). Configuration and fallback data remain scheduled for 2.4.0.
+[PR #49](https://github.com/K3NT4/lumiri-weather/pull/49) prepares the final update of 2026. See the [full changelog](CHANGELOG.md) and [WordPress.org upgrade notice](../readme.txt).
+
+- [x] Correct alert units, weather readings, tide station selection and local tide times. Retry failed requests after two minutes.
+- [x] Reduce the OpenLayers script by 68%, preserve maps when cards move and improve accessibility.
+- [x] Confirm resets, clean up multisite settings on uninstall and thank users in English, Swedish and Norwegian.
+- [x] Verify a fresh installation and an upgrade from 2.3.0 with saved settings on WordPress 7.1.5. Plugin Check reported no errors.
+- [ ] Obtain release approval, merge the reviewed candidate and follow the [publishing checklist](RELEASING.md).
+- [ ] Verify the update on WordPress.org and record the release here.
+
+The next planned release is 2.4.0. Configuration work and the last successful weather report during outages remain in that release.
 
 ### Later: admin interface modernization (separate, future version)
 

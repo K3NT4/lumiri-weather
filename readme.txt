@@ -118,18 +118,21 @@ See the [user FAQ](https://github.com/K3NT4/lumiri-weather/blob/main/Docs/FAQ.md
 
 = 2.3.1 =
 
-- Thank you to everyone who used, tested, translated and gave feedback on Lumiri Weather this year. Happy new year!
-- Fixes alert thresholds on sites that use °F, km/h, mph, knots or inches. Please check your saved limits.
-- Tides (experimental) use a nearby NOAA station or none at all, show the site's local time and skip past events.
-- FMI uses the nearest weather station and the latest valid readings.
-- Short outages no longer hide forecasts for the full cache time or slow down pages with tides.
-- Maps keep working when a slider or page builder moves the weather card.
-- Settings ask for confirmation before a reset.
-- Improves weather icons, wind direction and median readings across providers.
-- Shows hundredths of an inch and includes OpenWeatherMap snow in precipitation.
-- Reduces map download size and lets the page scroll over maps.
-- Adds an alert visibility setting and accessible labels for maps and icons.
-- Clears saved settings across multisite on uninstall.
+Thank you for a great year! ❤️
+
+Thank you to everyone who used, tested, translated and helped improve Lumiri Weather throughout 2026. Your feedback makes a difference. Happy New Year!
+
+- Fixed weather alert thresholds for all supported units.
+- Improved tide predictions, station selection and local times.
+- Improved weather data accuracy from FMI, Yr and OpenWeatherMap.
+- Fixed weather icons and wind direction calculations.
+- Improved reliability during temporary API outages.
+- Reduced the OpenLayers map script size by 68%.
+- Fixed maps disappearing when weather cards are moved.
+- Improved accessibility and map scrolling.
+- Added an option to enable or disable weather alerts.
+- Improved settings reset and multisite uninstall.
+- Updated Swedish and Norwegian translations.
 
 = 2.3.0 =
 
@@ -142,7 +145,7 @@ See the [user FAQ](https://github.com/K3NT4/lumiri-weather/blob/main/Docs/FAQ.md
 == Upgrade Notice ==
 
 = 2.3.1 =
-Fixes alert limits for °F, km/h, mph, knots and inches. Check your limits under Lumiri Weather → Alerts after updating. Also improves tides, FMI data and maps. Thank you for using Lumiri Weather this year!
+Our final update of 2026! Improved weather accuracy, alerts, maps and reliability. If you use °F, km/h, mph, knots or inches, please check your saved alert limits under Lumiri Weather → Alerts. Thank you for using Lumiri Weather. Happy New Year!
 
 = 2.3.0 =
 Spelhubben Weather is now Lumiri Weather. Existing settings, blocks, widgets and shortcodes still work. Settings exports omit sensitive values by default.
