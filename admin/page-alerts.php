@@ -2,26 +2,44 @@
 // admin/page-alerts.php
 if ( ! defined( 'ABSPATH' ) ) exit;
 
+// With submitted fields, return updated metric options. Otherwise format for display.
+function sv_vader_alert_fields(array $options, ?array $submitted = null): array {
+	$units = sv_vader_resolve_units($options);
+	$wind = ['kmh'=>3.6, 'mph'=>2.23693629, 'kn'=>1.94384449, 'knt'=>1.94384449];
+	$fahrenheit = $units['temp'] === 'F';
+	$inches = $units['precip'] === 'in';
+	$groups = [
+		[['cold_extreme','cold_freezing','heat_extreme','heat_warm'], $fahrenheit ? 1.8 : 1, $fahrenheit ? 32 : 0, 1],
+		[['wind_storm','wind_strong'], $wind[$units['wind']] ?? 1, 0, 1],
+		[['precip_heavy'], $inches ? 1/25.4 : 1, 0, $inches ? 2 : 1],
+	];
+	foreach ($groups as [$names, $factor, $offset, $precision]) {
+		foreach ($names as $name) {
+			$key = 'alert_' . $name;
+			if (!isset($options[$key])) continue;
+			$value = number_format($options[$key] * $factor + $offset, $precision, '.', '');
+			if ($submitted === null) {
+				$options[$key] = $value;
+			} elseif (is_numeric($submitted[$key] ?? null) && (float)$submitted[$key] !== (float)$value) {
+				$options[$key] = ((float)$submitted[$key] - $offset) / $factor;
+			}
+		}
+	}
+	return $options;
+}
+
 if ( ! function_exists( 'sv_vader_render_alerts_page' ) ) {
 	function sv_vader_render_alerts_page() {
 		if ( ! current_user_can( 'manage_options' ) ) return;
 
 		// Save settings if submitted
 		if ( isset( $_POST['svv_save_alert_settings'] ) && check_admin_referer( 'svv_save_alerts_action', 'svv_save_alerts_nonce' ) ) {
-			$o = sv_vader_get_options();
-			$o['alert_cold_extreme']  = isset( $_POST['alert_cold_extreme'] ) ? floatval( sanitize_text_field( wp_unslash( $_POST['alert_cold_extreme'] ) ) ) : $o['alert_cold_extreme'];
-			$o['alert_cold_freezing'] = isset( $_POST['alert_cold_freezing'] ) ? floatval( sanitize_text_field( wp_unslash( $_POST['alert_cold_freezing'] ) ) ) : $o['alert_cold_freezing'];
-			$o['alert_heat_extreme']  = isset( $_POST['alert_heat_extreme'] ) ? floatval( sanitize_text_field( wp_unslash( $_POST['alert_heat_extreme'] ) ) ) : $o['alert_heat_extreme'];
-			$o['alert_heat_warm']     = isset( $_POST['alert_heat_warm'] ) ? floatval( sanitize_text_field( wp_unslash( $_POST['alert_heat_warm'] ) ) ) : $o['alert_heat_warm'];
-			$o['alert_wind_storm']    = isset( $_POST['alert_wind_storm'] ) ? floatval( sanitize_text_field( wp_unslash( $_POST['alert_wind_storm'] ) ) ) : $o['alert_wind_storm'];
-			$o['alert_wind_strong']   = isset( $_POST['alert_wind_strong'] ) ? floatval( sanitize_text_field( wp_unslash( $_POST['alert_wind_strong'] ) ) ) : $o['alert_wind_strong'];
-			$o['alert_precip_heavy']  = isset( $_POST['alert_precip_heavy'] ) ? floatval( sanitize_text_field( wp_unslash( $_POST['alert_precip_heavy'] ) ) ) : $o['alert_precip_heavy'];
-			
+			$o = sv_vader_alert_fields(sv_vader_get_options(), wp_unslash($_POST));
 			update_option( 'sv_vader_options', $o );
 			echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'Alert settings saved.', 'spelhubben-weather' ) . '</p></div>';
 		}
 
-		$opts = sv_vader_get_options();
+		$opts = sv_vader_alert_fields(sv_vader_get_options());
 		$api  = new SV_Vader_API( (int) $opts['cache_minutes'] );
 		
 		// Resolve units for labels
@@ -135,7 +153,7 @@ if ( ! function_exists( 'sv_vader_render_alerts_page' ) ) {
 								<div class="svv-field-row">
 									<?php /* translators: %s: precipitation unit, e.g. "mm" or "in" */ ?>
 									<label><?php printf( esc_html__( 'Heavy Rain (%s)', 'spelhubben-weather' ), esc_html( $p_unit ) ); ?></label>
-									<input type="number" step="0.1" name="alert_precip_heavy" value="<?php echo esc_attr( $opts['alert_precip_heavy'] ); ?>" />
+									<input type="number" step="<?php echo $p_unit === 'in' ? '0.01' : '0.1'; ?>" name="alert_precip_heavy" value="<?php echo esc_attr( $opts['alert_precip_heavy'] ); ?>" />
 								</div>
 							</div>
 
