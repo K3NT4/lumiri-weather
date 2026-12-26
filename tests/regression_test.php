@@ -847,6 +847,11 @@ foreach (['91','abc','59junk','Infinity','0x10',null] as $lat) {
 $html = $renderer->render_shortcode(['map' => '1', 'layout' => 'inline']);
 assert_true(strpos($html, 'class="svv-map"') === false, 'inline layout still omits maps');
 
+$html = $renderer->render_shortcode(['ort'=>'Stockholm','map'=>'1','show'=>'icon']);
+assert_true(strpos($html, 'aria-label="Map of Stockholm"') !== false, 'Map region names the location');
+$html = $renderer->render_shortcode(['layout'=>'inline','show'=>'icon']);
+assert_true(strpos($html, 'alt="Clear sky"') !== false, 'Inline icon conveys hidden description');
+
 // Provider contract: UTC timestamps, explicit m/s and missing measurements retained.
 $GLOBALS['svv_remote_responses'] = [['response'=>['code'=>200], 'body'=>json_encode(['hourly'=>[
 	'time'=>[1782043200,1782046800,1782050400,1782054000], 'temperature_2m'=>[0,null,'invalid'],
