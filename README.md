@@ -9,7 +9,7 @@
 
 **Multiple sources. One weather experience.**
 
-![Version 2.3.0](https://img.shields.io/badge/version-2.3.0-526779?style=flat-square)
+![Version 2.3.1](https://img.shields.io/badge/version-2.3.1-526779?style=flat-square)
 [![License GPLv3 or later](https://img.shields.io/badge/license-GPLv3%2B-526779?style=flat-square)](LICENSE)
 ![WordPress 6.8 or later](https://img.shields.io/badge/WordPress-6.8%2B-526779?style=flat-square)
 ![PHP 7.4 or later](https://img.shields.io/badge/PHP-7.4%2B-526779?style=flat-square)

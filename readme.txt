@@ -4,7 +4,7 @@ Tags: weather, weather forecast, weather widget, weather block, shortcode
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.3.0
+Stable tag: 2.3.1
 Donate link: https://www.paypal.com/donate/?hosted_button_id=CV74CEXY5XEAU
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
