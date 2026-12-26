@@ -82,3 +82,8 @@ foreach ([$near.$far,$far.$near] as $body) {
     $fmi = sv_vader_fmi_current(60.175,24.944);
     check($fmi['temp'] === 5.3 && $fmi['precip'] === 1.0 && $fmi['wind'] === null, 'Nearest station and latest fresh numeric values only');
 }
+
+$settings = file_get_contents(__DIR__.'/../admin/page-settings.php');
+$admin = file_get_contents(__DIR__.'/../admin/admin.php');
+check(preg_match('/^\t\tif .*svv_reset/m', $settings) && strpos($settings, 'onsubmit="return confirm(') !== false && strpos($settings, 'deletes your API keys') !== false, 'Independent reset notice and confirmation');
+check(strpos($admin, "['cache_salt'] = wp_generate_uuid4()") !== false, 'Reset rotates cache salt');

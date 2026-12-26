@@ -25,14 +25,9 @@ if ( ! function_exists( 'sv_vader_render_settings_page' ) ) {
 				$msg      = isset( $messages[ $code ] ) ? $messages[ $code ] : __( 'Import failed.', 'spelhubben-weather' );
 				echo '<div class="notice notice-error is-dismissible"><p>' . esc_html( $msg ) . '</p></div>';
 			}
-
-				// Reset notice
-				if ( isset( $_GET['svv_reset'] ) ) {
-					$reset = sanitize_text_field( wp_unslash( $_GET['svv_reset'] ) );
-					if ( $reset === 'ok' ) {
-						echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'Settings reset to defaults.', 'spelhubben-weather' ) . '</p></div>';
-					}
-			}
+		}
+		if ( isset( $_GET['svv_reset'] ) && $_GET['svv_reset'] === 'ok' ) {
+			echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'Settings reset to defaults.', 'spelhubben-weather' ) . '</p></div>';
 		}
 		// phpcs:enable WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
 		?>
@@ -84,7 +79,7 @@ if ( ! function_exists( 'sv_vader_render_settings_page' ) ) {
 						<h2 class="svv-card-title" style="display:flex; align-items:center; gap:8px;">
 							<span class="dashicons dashicons-admin-generic"></span>
 							<?php esc_html_e( 'General', 'spelhubben-weather' ); ?>
-							<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" style="margin-left:auto;">
+							<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" style="margin-left:auto;" onsubmit="return confirm(<?php echo esc_attr( wp_json_encode( __( 'Reset all settings? This also deletes your API keys.', 'spelhubben-weather' ) ) ); ?>)">
 								<?php wp_nonce_field( 'svv_reset_defaults', 'svv_reset_nonce' ); ?>
 								<input type="hidden" name="action" value="svv_reset_defaults" />
 								<button type="submit" class="svv-tag button" style="cursor:pointer"><?php esc_html_e( 'Reset to defaults', 'spelhubben-weather' ); ?></button>
