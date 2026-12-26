@@ -6,6 +6,18 @@ if (!class_exists('SV_Vader_Renderer')) {
 
 class SV_Vader_Renderer {
 
+	public static function upcoming_tides(array $events, int $now): array {
+		$upcoming = [];
+		foreach ($events as $event) {
+			$time = strtotime($event['time'] ?? '');
+			if (!$time || $time < $now) continue;
+			$event['label'] = wp_date(get_option('time_format') . ' ' . get_option('date_format'), $time);
+			$upcoming[] = $event;
+			if (count($upcoming) === 5) break;
+		}
+		return $upcoming;
+	}
+
 	public function render_shortcode($atts = []) {
 		$opts = sv_vader_get_options();
 
@@ -394,13 +406,12 @@ class SV_Vader_Renderer {
 				<?php endif; ?>
 			<?php endif; ?>
 
-			<?php if (!empty($tide_data) && $layout !== 'inline'): ?>
+			<?php if ($layout !== 'inline' && !empty($tide_data['events']) && ($upcoming = self::upcoming_tides($tide_data['events'], time()))): ?>
 				<div class="svv-tides">
-					<strong><?php echo esc_html__( 'Tides', 'spelhubben-weather' ); ?></strong>
+					<strong><?php echo esc_html__( 'Tides', 'spelhubben-weather' ) . ' (' . esc_html(wp_timezone_string()) . ')'; ?></strong>
 					<ul class="svv-tide-list">
-						<?php foreach (array_slice($tide_data['events'] ?? [], 0, 5) as $ev):
-							$ts = strtotime($ev['time']);
-							$lbl = $ts ? date_i18n(get_option('time_format') . ' ' . get_option('date_format'), $ts) : ($ev['time'] ?? '');
+						<?php foreach ($upcoming as $ev):
+							$lbl = $ev['label'];
 						?>
 							<li><?php echo esc_html( ucfirst($ev['type'] ?? 'event') . ': ' . $lbl . (isset($ev['height']) ? (' — ' . sv_vader_num($ev['height'], 2) . ' m') : '') ); ?></li>
 						<?php endforeach; ?>

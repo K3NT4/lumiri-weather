@@ -14,3 +14,14 @@ check($display['alert_precip_heavy'] === '0.20', 'Two decimal inches');
 check(sv_vader_alert_fields($options, $display) === $options, 'Unchanged values retain precision');
 $options = sv_vader_alert_fields($options, ['alert_cold_extreme'=>'5']);
 check($options['alert_cold_extreme'] == -15 && sv_vader_get_alerts(['temp'=>-16])[0]['level'] === 'danger' && !sv_vader_get_alerts(['temp'=>0]), 'Fahrenheit limits');
+
+require __DIR__.'/../includes/class-renderer.php';
+function get_option($key) { return $key === 'time_format' ? 'H:i' : 'Y-m-d'; }
+function wp_date($format, $time) {
+    return (new DateTimeImmutable('@'.$time))->setTimezone(new DateTimeZone('Europe/Stockholm'))->format($format);
+}
+$events = array_fill(0, 6, ['time'=>'2026-12-25T12:00Z']);
+$now = strtotime('2026-12-26T11:00Z');
+check(!SV_Vader_Renderer::upcoming_tides($events, $now), 'No past tides');
+$events[] = ['time'=>'2026-12-26T12:00Z'];
+check(SV_Vader_Renderer::upcoming_tides($events, $now)[0]['label'] === '13:00 2026-12-26', 'Local tide after six past events');
