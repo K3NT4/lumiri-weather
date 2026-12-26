@@ -15,11 +15,41 @@ function sv_vader_review_notice_due(?int $timestamp = null): bool {
 		&& !get_option('sv_vader_review_dismissed', false);
 }
 
+function sv_vader_dismiss_thanks_2026_notice() {
+	if (!current_user_can('manage_options')) {
+		wp_die(esc_html__('You do not have permission to dismiss this notice.', 'spelhubben-weather'), '', ['response'=>403]);
+		return;
+	}
+	check_admin_referer('svv_thanks_2026_dismiss');
+	update_option('sv_vader_thanks_2026_dismissed', 1, false);
+	wp_safe_redirect(admin_url('admin.php?page=sv-vader'), 303);
+	exit;
+}
+
+add_action('admin_post_svv_dismiss_thanks_2026_notice', 'sv_vader_dismiss_thanks_2026_notice');
+
 function sv_vader_review_notice() {
 	// The query only selects a whitelisted informational screen, never a write.
 	// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 	$page = isset($_GET['page']) && is_string($_GET['page']) ? sanitize_key(wp_unslash($_GET['page'])) : '';
-	if (!current_user_can('manage_options') || !in_array($page, ['sv-vader','sv-vader-alerts','sv-vader-shortcodes','sv-vader-performance'], true) || !sv_vader_review_notice_due()) return;
+	if (!current_user_can('manage_options') || !in_array($page, ['sv-vader','sv-vader-alerts','sv-vader-shortcodes','sv-vader-performance'], true)) return;
+	$screen = get_current_screen();
+	if (!$screen || ($screen->id !== 'toplevel_page_sv-vader' && substr($screen->id, -strlen('_page_' . $page)) !== '_page_' . $page)) return;
+	if (wp_date('Y-m-d') < '2027-02-01' && !get_option('sv_vader_thanks_2026_dismissed')) {
+		?>
+		<div class="notice notice-info">
+			<p><strong><?php esc_html_e('Thank you for a great year!', 'spelhubben-weather'); ?></strong></p>
+			<p><?php esc_html_e('Thank you for using Lumiri Weather. Every question, bug report, translation and idea has helped make it better. We wish you a happy new year with plenty of clear skies!', 'spelhubben-weather'); ?></p>
+			<form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>">
+				<input type="hidden" name="action" value="svv_dismiss_thanks_2026_notice">
+				<?php wp_nonce_field('svv_thanks_2026_dismiss'); ?>
+				<p><button type="submit" class="button button-secondary"><?php esc_html_e('Thanks, close', 'spelhubben-weather'); ?></button></p>
+			</form>
+		</div>
+		<?php
+		return;
+	}
+	if (!sv_vader_review_notice_due()) return;
 	?>
 	<div class="notice notice-info svv-review-notice">
 		<p><strong><?php esc_html_e('Share your experience', 'spelhubben-weather'); ?></strong></p>
