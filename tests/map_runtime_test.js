@@ -114,3 +114,4 @@ checkReporter().catch((error) => { console.error(error); process.exitCode = 1; }
 
 assert.ok(fs.statSync('assets/openlayers.js').size < 260000, 'OpenLayers bundle stays minified');
 assert.match(fs.readFileSync('licenses/openlayers-BSD-2-Clause.txt', 'utf8'), /OpenLayers Contributors/);
+assert.match(fs.readFileSync('assets/openlayers-entry.js', 'utf8'), /mouseWheelZoom:\s*false/, 'Wheel scrolling stays with the page');
