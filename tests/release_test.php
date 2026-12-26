@@ -87,3 +87,10 @@ $settings = file_get_contents(__DIR__.'/../admin/page-settings.php');
 $admin = file_get_contents(__DIR__.'/../admin/admin.php');
 check(preg_match('/^\t\tif .*svv_reset/m', $settings) && strpos($settings, 'onsubmit="return confirm(') !== false && strpos($settings, 'deletes your API keys') !== false, 'Independent reset notice and confirmation');
 check(strpos($admin, "['cache_salt'] = wp_generate_uuid4()") !== false, 'Reset rotates cache salt');
+
+function sv_vader_user_agent() { return 'Test'; }
+function current_time() { return time(); }
+$xml = json_encode(['properties'=>['timeseries'=>[['time'=>gmdate('c'),'data'=>['next_1_hours'=>['summary'=>['symbol_code'=>'fog_day']]]]]]]);
+check(sv_vader_yr_current(1,2)['code'] === 45, 'Yr symbol');
+check(sv_vader_consensus([['temp'=>-1,'precip'=>2]])['code'] === 71, 'Snow below freezing');
+check(sv_vader_consensus([['cloud'=>90]])['code'] === 3, 'Cloud fallback');

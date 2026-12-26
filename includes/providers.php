@@ -277,7 +277,7 @@ if (!function_exists('sv_vader_yr_current')) {
             'wind_dir' => isset($inst['wind_from_direction']) ? floatval($inst['wind_from_direction']) : null,
             'precip'   => isset($next1h['precipitation_amount']) ? floatval($next1h['precipitation_amount']) : null,
             'cloud'    => isset($inst['cloud_area_fraction']) ? intval(round($inst['cloud_area_fraction'])) : null,
-            'code'     => null,
+            'code'     => sv_vader_symbol_code_to_wmo($nearest['data']['next_1_hours']['summary']['symbol_code'] ?? ''),
             'desc'     => null,
         ];
     }
@@ -593,27 +593,15 @@ if (!function_exists('sv_vader_consensus')) {
         foreach ($samples as $s) {
             if (isset($s['code']) && $s['code'] !== null) { $om = $s['code']; break; }
         }
-        if ($om !== null) {
-            $out['code'] = $om;
-            $out['desc'] = sv_vader_wmo_text($om);
-        } else {
-            $cloud = $out['cloud'];
-            $prec  = $out['precip'];
-            if ($prec !== null && $prec >= 0.1) {
-                $out['desc'] = __('Precipitation', 'spelhubben-weather');
-            } elseif ($cloud !== null) {
-                if ($cloud <= 20) {
-                    $out['desc'] = __('Clear sky', 'spelhubben-weather');
-                } elseif ($cloud <= 60) {
-                    $out['desc'] = __('Partly cloudy', 'spelhubben-weather');
-                } else {
-                    $out['desc'] = __('Overcast', 'spelhubben-weather');
-                }
-            } else {
-                $out['desc'] = '';
+        if ($om === null) {
+            if ($out['precip'] >= 0.1) {
+                $om = $out['temp'] !== null && $out['temp'] < 0 ? 71 : 61;
+            } elseif ($out['cloud'] !== null) {
+                $om = $out['cloud'] <= 20 ? 0 : ($out['cloud'] <= 60 ? 2 : 3);
             }
-            $out['code'] = null;
         }
+        $out['code'] = $om;
+        $out['desc'] = $om === null ? '' : sv_vader_wmo_text($om);
         return $out;
     }
 }
