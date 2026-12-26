@@ -94,3 +94,5 @@ $xml = json_encode(['properties'=>['timeseries'=>[['time'=>gmdate('c'),'data'=>[
 check(sv_vader_yr_current(1,2)['code'] === 45, 'Yr symbol');
 check(sv_vader_consensus([['temp'=>-1,'precip'=>2]])['code'] === 71, 'Snow below freezing');
 check(sv_vader_consensus([['cloud'=>90]])['code'] === 3, 'Cloud fallback');
+check(sv_vader_consensus([['temp'=>2],['temp'=>6]])['temp'] == 4, 'Even median');
+check(sv_vader_consensus(array_map(fn($angle)=>['wind_dir'=>$angle], [340,350,0,10,20]))['wind_dir'] == 0, 'North across wraparound');

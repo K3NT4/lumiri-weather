@@ -580,9 +580,16 @@ if (!function_exists('sv_vader_consensus')) {
                 return $s[$k] ?? null;
             }, $samples), function($v){ return $v !== null; }));
             if ($vals) {
+                if ($k === 'wind_dir') {
+                    $angles = array_map('deg2rad', $vals);
+                    $x = array_sum(array_map('cos', $angles));
+                    $y = array_sum(array_map('sin', $angles));
+                    $out[$k] = hypot($x, $y) < 1e-10 ? null : fmod(rad2deg(atan2($y, $x)) + 360, 360);
+                    continue;
+                }
                 sort($vals, SORT_NUMERIC);
-                $mid = (int) floor((count($vals) - 1) / 2);
-                $out[$k] = $vals[$mid]; // median
+                $mid = intdiv(count($vals), 2);
+                $out[$k] = count($vals) % 2 ? $vals[$mid] : ($vals[$mid-1] + $vals[$mid]) / 2;
             } else {
                 $out[$k] = null;
             }
