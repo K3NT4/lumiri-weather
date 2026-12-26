@@ -1,8 +1,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Lumiri Weather\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/spelhubben-weather\n"
-"POT-Creation-Date: 2026-08-13T14:41:30+00:00\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/spelhubben-"
+"weather\n"
+"POT-Creation-Date: 2026-12-26T14:56:34+00:00\n"
 "PO-Revision-Date: 2026-05-03 10:28+0200\n"
 "Last-Translator: Kenta Mattsson <kenta@spelhubben.se>\n"
 "Language-Team: \n"
@@ -15,456 +16,518 @@ msgstr ""
 "X-Poedit-Flags-xgettext: --add-comments=translators:\n"
 "X-Poedit-WPHeader: spelhubben-weather.php\n"
 "X-Poedit-SourceCharset: UTF-8\n"
-"X-Poedit-KeywordsList: __;_e;_n:1,2;_x:1,2c;_ex:1,2c;_nx:4c,1,2;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;_n_noop:1,2;_nx_noop:3c,1,2;__ngettext_noop:1,2\n"
+"X-Poedit-KeywordsList: "
+"__;_e;_n:1,2;_x:1,2c;_ex:1,2c;_nx:4c,1,2;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;_n_noop:1,2;_nx_noop:3c,1,2;__ngettext_noop:1,2\n"
 "X-Poedit-SearchPath-0: .\n"
 "X-Poedit-SearchPathExcluded-0: *.min.js\n"
 "X-Poedit-SearchPathExcluded-1: assets/vendor\n"
 
 #. Plugin Name of the plugin
-#: spelhubben-weather.php admin/admin.php:276 admin/admin.php:277
-#: includes/class-block.php:115 includes/integrations/vc.php:9
+#: spelhubben-weather.php:3 admin/admin.php:308 admin/admin.php:309
+#: includes/class-block.php:117 includes/integrations/vc.php:9
 #: includes/Widget/class-widget.php:19
 msgid "Lumiri Weather"
 msgstr "Lumiri Weather"
 
+#. Description of the plugin
+#: spelhubben-weather.php:4
+msgid ""
+"Current weather and forecasts with smart maps, sun and moon information, "
+"forecast insights, layouts and style presets. Supports shortcodes, Gutenberg "
+"blocks and patterns, and classic widgets."
+msgstr ""
+"Gjeldende vær og varsler med smarte kart, sol- og måneinformasjon, "
+"værinnsikt, oppsett og stilprofiler. Støtter kortkoder, Gutenberg-blokker og "
+"blokkmønstre samt klassiske widgeter."
+
 #. Author of the plugin
-#: spelhubben-weather.php
+#: spelhubben-weather.php:6 includes/presets.php:18
+#: blocks/spelhubben-weather/index.js:51
 msgid "Lumiri"
 msgstr "Lumiri"
 
-#: admin/admin.php:68
+#: admin/admin.php:69
 msgid "Copied!"
 msgstr "Kopiert!"
 
-#: admin/admin.php:69 admin/page-shortcodes.php:113
-#: admin/page-shortcodes.php:125 admin/page-shortcodes.php:153
+#: admin/admin.php:70 admin/page-shortcodes.php:117
+#: admin/page-shortcodes.php:129 admin/page-shortcodes.php:157
 msgid "Copy"
 msgstr "Kopier"
 
-#: admin/admin.php:70 admin/page-shortcodes.php:159
+#: admin/admin.php:71 admin/page-shortcodes.php:163
 msgid "Expand"
 msgstr "Utvid"
 
-#: admin/admin.php:71
+#: admin/admin.php:72
 msgid "Collapse"
 msgstr "Slå sammen"
 
-#: admin/admin.php:72
+#: admin/admin.php:73
 msgid "Rendering…"
 msgstr "Gjengivelse…"
 
-#: admin/admin.php:73 admin/page-performance.php:104
-#: admin/page-performance.php:105 includes/providers.php:674
+#: admin/admin.php:74 admin/page-performance.php:107
+#: admin/page-performance.php:108 includes/providers.php:716
 msgid "OK"
 msgstr "OK"
 
-#: admin/admin.php:74
+#: admin/admin.php:75
 msgid "Failed"
 msgstr "Mislyktes"
 
-#: admin/admin.php:75
+#: admin/admin.php:76
 msgid "Preview failed"
 msgstr "Forhåndsvisning mislyktes"
 
-#: admin/admin.php:78 admin/page-settings.php:109
+#: admin/admin.php:79 admin/page-settings.php:119
 msgid "Show HTML"
 msgstr "Vis HTML"
 
-#: admin/admin.php:79
+#: admin/admin.php:80
 msgid "Hide HTML"
 msgstr "Skjul HTML"
 
-#: admin/admin.php:82 admin/page-settings.php:112
+#: admin/admin.php:83 admin/page-settings.php:122
 msgid "Check attribution"
 msgstr "Sjekk attribusjon"
 
-#: admin/admin.php:83
+#: admin/admin.php:84
 msgid "Checking…"
 msgstr "Sjekker…"
 
 #. translators: %s: URL where attribution was found
-#: admin/admin.php:85
+#: admin/admin.php:86
 #, php-format
 msgid "Attribution found on %s"
 msgstr "Attribusjon funnet på %s"
 
-#: admin/admin.php:86
+#: admin/admin.php:87
 msgid "Attribution not found on recent pages"
 msgstr "Attribusjon ikke funnet på nylige sider"
 
-#: admin/admin.php:87
+#: admin/admin.php:88
 msgid "Check failed"
 msgstr "Sjekken mislyktes"
 
-#: admin/admin.php:117 admin/admin.php:144 admin/admin.php:372
+#: admin/admin.php:119 admin/admin.php:170 admin/admin.php:404
 msgid "Insufficient permissions."
 msgstr "Utilstrekkelige tillatelser."
 
-#: admin/admin.php:152 admin/admin.php:163
+#: admin/admin.php:155
 msgid "No file uploaded."
 msgstr "Ingen fil lastet opp."
 
-#: admin/admin.php:169
+#: admin/admin.php:156
 msgid "Invalid upload."
 msgstr "Ugyldig opplasting."
 
-#: admin/admin.php:177
+#: admin/admin.php:157
 msgid "Invalid file type."
 msgstr "Ugyldig filtype."
 
-#: admin/admin.php:182
+#: admin/admin.php:158
 msgid "Upload failed."
 msgstr "Opplastingen mislyktes."
 
-#: admin/admin.php:188
+#: admin/admin.php:159
 msgid "Invalid file size."
 msgstr "Ugyldig filstørrelse."
 
-#: admin/admin.php:194
+#: admin/admin.php:160
 msgid "Could not read file."
 msgstr "Kunne ikke lese filen."
 
-#: admin/admin.php:200
+#: admin/admin.php:161
 msgid "Invalid JSON."
 msgstr "Ugyldig JSON."
 
-#: admin/admin.php:288 admin/admin.php:289 includes/class-plugin.php:103
+#: admin/admin.php:162
+msgid "The file is not a settings export."
+msgstr "Filen er ikke en innstillingseksport."
+
+#: admin/admin.php:320 admin/admin.php:321 includes/class-plugin.php:107
 msgid "Settings"
 msgstr "Innstillinger"
 
-#: admin/admin.php:298 admin/admin.php:299 admin/page-settings.php:138
+#: admin/admin.php:330 admin/admin.php:331 admin/page-settings.php:148
 msgid "Alerts"
 msgstr "Varsler"
 
-#: admin/admin.php:308 admin/admin.php:309 admin/page-settings.php:137
+#: admin/admin.php:340 admin/admin.php:341 admin/page-settings.php:147
 msgid "Shortcodes"
 msgstr "Kortkode"
 
-#: admin/admin.php:318 admin/admin.php:319 admin/page-settings.php:139
+#: admin/admin.php:350 admin/admin.php:351 admin/page-settings.php:149
 msgid "Performance"
 msgstr "Ytelse"
 
-#: admin/admin.php:341
+#: admin/admin.php:373
 msgid "Default settings"
 msgstr "Standardinnstillinger"
 
-#: admin/admin.php:343
+#: admin/admin.php:375
 msgid "Default place"
 msgstr "Standardsted"
 
-#: admin/admin.php:344 admin/admin.php:584
+#: admin/admin.php:376 admin/admin.php:618
 msgid "Cache TTL (minutes)"
 msgstr "Cache-TTL (minutter)"
 
-#: admin/admin.php:345
+#: admin/admin.php:377
 msgid "Default fields"
 msgstr "Standardfelt"
 
-#: admin/admin.php:346
+#: admin/admin.php:378
 msgid "Default layout"
 msgstr "Standardoppsett"
 
-#: admin/admin.php:347
+#: admin/admin.php:379
 msgid "Show map by default"
 msgstr "Vis kart som standard"
 
-#: admin/admin.php:348 blocks/spelhubben-weather/index.js:126
+#: admin/admin.php:380 blocks/spelhubben-weather/index.js:152
 msgid "Map height (px)"
 msgstr "Karthøyde (px)"
 
-#: admin/admin.php:349 blocks/spelhubben-weather/index.js:134
+#: admin/admin.php:381 blocks/spelhubben-weather/index.js:160
 msgid "Map engine"
 msgstr "Kartmotor"
 
-#: admin/admin.php:350
+#: admin/admin.php:382
 msgid "Icon style"
 msgstr "Ikonstil"
 
-#: admin/admin.php:351
+#: admin/admin.php:383
 msgid "Data providers"
 msgstr "Dataleverandører"
 
-#: admin/admin.php:352
+#: admin/admin.php:384
 msgid "Yr contact/UA"
 msgstr "Yr kontakt/UA"
 
-#: admin/admin.php:354
-msgid "Tides (tidvatten)"
+#: admin/admin.php:386 admin/page-shortcodes.php:207
+#: includes/class-renderer.php:413
+msgid "Tides"
 msgstr "Tidevann"
 
-#: admin/admin.php:357 admin/page-shortcodes.php:289
-#: blocks/spelhubben-weather/index.js:159
+#: admin/admin.php:389 admin/page-shortcodes.php:303
+#: blocks/spelhubben-weather/index.js:185
 msgid "Units & format"
 msgstr "Enheter og format"
 
-#: admin/admin.php:358 blocks/spelhubben-weather/index.js:90
-#: blocks/spelhubben-weather/index.js:161
+#: admin/admin.php:390 blocks/spelhubben-weather/index.js:99
+#: blocks/spelhubben-weather/index.js:187
 msgid "Preset"
 msgstr "Forhåndsinnstilt"
 
-#: admin/admin.php:359
+#: admin/admin.php:391
 msgid "Overrides (optional)"
 msgstr "Overstyringer (valgfritt)"
 
-#: admin/admin.php:360
+#: admin/admin.php:392
 msgid "Date format (PHP)"
 msgstr "Datoformat (PHP)"
 
-#: admin/admin.php:361
+#: admin/admin.php:393
 msgid "Tide provider"
 msgstr "Tidevannsleverandør"
 
-#: admin/admin.php:363
+#: admin/admin.php:395
 msgid "Tide admin UI"
 msgstr "Tide admin brukergrensesnitt"
 
-#: admin/admin.php:393 blocks/spelhubben-weather/index.js:66
+#: admin/admin.php:427 blocks/spelhubben-weather/index.js:75
 msgid "e.g. Stockholm"
 msgstr "f.eks. Oslo"
 
-#: admin/admin.php:407
+#: admin/admin.php:441
 msgid "How long weather data is cached (transients)."
 msgstr "Hvor lenge værdata lagres i mellomlagring (transienter)."
 
-#: admin/admin.php:414 includes/Widget/class-widget.php:194
-#: blocks/spelhubben-weather/index.js:98
+#: admin/admin.php:448 includes/Widget/class-widget.php:204
+#: blocks/spelhubben-weather/index.js:123
 msgid "Temperature"
 msgstr "Temperatur"
 
-#: admin/admin.php:415 includes/Widget/class-widget.php:195
-#: blocks/spelhubben-weather/index.js:99
+#: admin/admin.php:449 includes/Widget/class-widget.php:205
+#: blocks/spelhubben-weather/index.js:124
 msgid "Wind speed"
 msgstr "Vindhastighet"
 
-#: admin/admin.php:416 includes/Widget/class-widget.php:196
-#: blocks/spelhubben-weather/index.js:100
+#: admin/admin.php:450 includes/Widget/class-widget.php:206
+#: blocks/spelhubben-weather/index.js:125
 msgid "Wind direction"
 msgstr "Vindretning"
 
-#: admin/admin.php:417 includes/Widget/class-widget.php:197
-#: blocks/spelhubben-weather/index.js:101
+#: admin/admin.php:451 includes/Widget/class-widget.php:207
+#: blocks/spelhubben-weather/index.js:126
 msgid "Weather icon"
 msgstr "Værikon"
 
-#: admin/admin.php:432
+#: admin/admin.php:466
 msgid "Choose which fields to show by default."
 msgstr "Velg hvilke felt som skal vises som standard."
 
-#: admin/admin.php:438
+#: admin/admin.php:472
 msgctxt "layout label"
 msgid "Inline"
 msgstr "Innebygd"
 
-#: admin/admin.php:439
+#: admin/admin.php:473
 msgctxt "layout label"
 msgid "Compact"
 msgstr "Kompakt"
 
-#: admin/admin.php:440
+#: admin/admin.php:474
 msgctxt "layout label"
 msgid "Card"
 msgstr "Kort"
 
-#: admin/admin.php:441
+#: admin/admin.php:475
 msgctxt "layout label"
 msgid "Detailed"
 msgstr "Detaljert"
 
-#: admin/admin.php:460
+#: admin/admin.php:494
 msgid "Enable map as default."
 msgstr "Aktiver kart som standard."
 
-#: admin/admin.php:475
+#: admin/admin.php:509
 msgid "Auto (OpenLayers first, Leaflet legacy fallback)"
 msgstr "Auto (OpenLayers først, eldre Leaflet som reserve)"
 
-#: admin/admin.php:476 blocks/spelhubben-weather/index.js:32
+#: admin/admin.php:510 blocks/spelhubben-weather/index.js:32
 msgid "OpenLayers"
 msgstr "OpenLayers"
 
-#: admin/admin.php:477 blocks/spelhubben-weather/index.js:33
+#: admin/admin.php:511 blocks/spelhubben-weather/index.js:33
 msgid "Leaflet legacy"
 msgstr "Eldre Leaflet"
 
-#: admin/admin.php:478 blocks/spelhubben-weather/index.js:34
+#: admin/admin.php:512 blocks/spelhubben-weather/index.js:34
 msgid "Static fallback"
 msgstr "Statisk reserve"
 
-#: admin/admin.php:490
-msgid "Auto uses the new OpenLayers engine first and falls back to legacy Leaflet or a static map status if an engine is unavailable."
-msgstr "Auto bruker først den nye OpenLayers-motoren og faller tilbake til eldre Leaflet eller statisk kartstatus hvis en motor ikke er tilgjengelig."
+#: admin/admin.php:524
+msgid ""
+"Auto uses the new OpenLayers engine first and falls back to legacy Leaflet "
+"or a static map status if an engine is unavailable."
+msgstr ""
+"Auto bruker først den nye OpenLayers-motoren og faller tilbake til eldre "
+"Leaflet eller statisk kartstatus hvis en motor ikke er tilgjengelig."
 
-#: admin/admin.php:496
+#: admin/admin.php:530
 msgid "Classic"
 msgstr "Klassisk"
 
-#: admin/admin.php:497
+#: admin/admin.php:531
 msgid "Modern Flat"
 msgstr "Moderne leilighet"
 
-#: admin/admin.php:498
+#: admin/admin.php:532
 msgid "Modern Gradient"
 msgstr "Moderne gradient"
 
-#: admin/admin.php:499
+#: admin/admin.php:533
 msgid "Modern 2026"
 msgstr "Moderne 2026"
 
-#: admin/admin.php:500
+#: admin/admin.php:534
 msgid "Modern 3D"
 msgstr "Moderne 3D"
 
-#: admin/admin.php:512
+#: admin/admin.php:546
 msgid "Choose your preferred weather icon theme."
 msgstr "Velg ditt foretrukne værikontema."
 
-#: admin/admin.php:527
+#: admin/admin.php:561
+msgid ""
+"OpenWeatherMap and WeatherAPI require API keys and are disabled by default "
+"on fresh installs. Keys are stored server-side and never exposed to frontend "
+"visitors."
+msgstr ""
+"OpenWeatherMap og WeatherAPI krever API-nøkler og er deaktivert som standard "
+"ved nyinstallasjon. Nøklene lagres på serversiden og eksponeres aldri for "
+"besøkende."
 
-msgid "OpenWeatherMap and WeatherAPI require API keys and are disabled by default on fresh installs. Keys are stored server-side and never exposed to frontend visitors."
-msgstr "OpenWeatherMap og WeatherAPI krever API-nøkler og er deaktivert som standard ved nyinstallasjon. Nøklene lagres på serversiden og eksponeres aldri for besøkende."
-
-#: admin/admin.php:530
+#: admin/admin.php:564
 msgid "OpenWeatherMap API key"
 msgstr "OpenWeatherMap API-nøkkel"
 
-#: admin/admin.php:535
+#: admin/admin.php:569
 msgid "WeatherAPI key"
 msgstr "WeatherAPI-nøkkel"
 
-#: admin/admin.php:546
+#: admin/admin.php:580
 msgid "Recommended by MET Norway: include an email or URL in your User-Agent."
-msgstr "Anbefalt av MET Norge: inkluder en e-postadresse eller URL i brukeragenten din."
+msgstr ""
+"Anbefalt av MET Norge: inkluder en e-postadresse eller URL i brukeragenten "
+"din."
 
-#: admin/admin.php:555
+#: admin/admin.php:589
 msgid "Enable tide data (experimental)."
 msgstr "Aktiver tidevannsdata (eksperimentelt)."
 
-#: admin/admin.php:557
-msgid "Tide data requires a provider or a custom API endpoint. Some providers may require an API key and/or paid plan."
-msgstr "Tidevannsdata krever en leverandør eller et tilpasset API-endepunkt. Noen leverandører kan kreve en API-nøkkel og/eller et betalt abonnement."
+#: admin/admin.php:591
+msgid ""
+"Tide data requires a provider or a custom API endpoint. Some providers may "
+"require an API key and/or paid plan."
+msgstr ""
+"Tidevannsdata krever en leverandør eller et tilpasset API-endepunkt. Noen "
+"leverandører kan kreve en API-nøkkel og/eller et betalt abonnement."
 
-#: admin/admin.php:566
-msgid "Tide provider settings are hidden. Enable \"Tide admin UI\" to configure."
-msgstr "Innstillingene for tidevannsleverandøren er skjult. Aktiver «Tide admin UI» for å konfigurere."
+#: admin/admin.php:600
+msgid ""
+"Tide provider settings are hidden. Enable \"Tide admin UI\" to configure."
+msgstr ""
+"Innstillingene for tidevannsleverandøren er skjult. Aktiver «Tide admin UI» "
+"for å konfigurere."
 
-#: admin/admin.php:572
+#: admin/admin.php:606
 msgid "WorldTides (global, often paid)"
 msgstr "WorldTides (global, ofte betalt)"
 
-#: admin/admin.php:573
+#: admin/admin.php:607
 msgid "NOAA Tides (US only)"
 msgstr "NOAA Tides (kun USA)"
 
-#: admin/admin.php:574 admin/admin.php:581
+#: admin/admin.php:608 admin/admin.php:615
 msgid "Custom endpoint"
 msgstr "Tilpasset endepunkt"
 
-#: admin/admin.php:576
+#: admin/admin.php:610
 msgid "Choose a tide provider or use a custom API endpoint."
 msgstr "Velg en tidevannsleverandør eller bruk et tilpasset API-endepunkt."
 
-#: admin/admin.php:578
+#: admin/admin.php:612
 msgid "API key (if required)"
 msgstr "API-nøkkel (hvis nødvendig)"
 
 #. translators: 1: WorldTides URL, 2: NOAA Tides & Currents API URL.
-#: admin/admin.php:589
+#: admin/admin.php:623
 #, php-format
-msgid "Need an API key? See <a href=\"%1$s\" target=\"_blank\" rel=\"noopener noreferrer\">WorldTides</a> (commercial) or NOAA docs for US stations: <a href=\"%2$s\" target=\"_blank\" rel=\"noopener noreferrer\">NOAA Tides & Currents API</a>."
-msgstr "Trenger du en API-nøkkel? Se <a href=\"%1$s\" target=\"_blank\" rel=\"noopener noreferrer\">WorldTides</a> (kommersiell) eller NOAA-dokumentasjon for amerikanske stasjoner: <a href=\"%2$s\" target=\"_blank\" rel=\"noopener noreferrer\">NOAA Tides & Currents API</a>."
+msgid ""
+"Need an API key? See <a href=\"%1$s\" target=\"_blank\" rel=\"noopener "
+"noreferrer\">WorldTides</a> (commercial) or NOAA docs for US stations: <a "
+"href=\"%2$s\" target=\"_blank\" rel=\"noopener noreferrer\">NOAA Tides & "
+"Currents API</a>."
+msgstr ""
+"Trenger du en API-nøkkel? Se <a href=\"%1$s\" target=\"_blank\" "
+"rel=\"noopener noreferrer\">WorldTides</a> (kommersiell) eller NOAA-"
+"dokumentasjon for amerikanske stasjoner: <a href=\"%2$s\" target=\"_blank\" "
+"rel=\"noopener noreferrer\">NOAA Tides & Currents API</a>."
 
-#: admin/admin.php:601
+#: admin/admin.php:635
 msgid "Show tide examples & notices in admin (for testing)"
-msgstr "Vis tidevannseksempler og varsler i administrasjonspanelet (for testing)"
+msgstr ""
+"Vis tidevannseksempler og varsler i administrasjonspanelet (for testing)"
 
-#: admin/admin.php:603
-msgid "Toggle visibility of experimental tide UI elements in the admin pages. Useful to hide notices/examples while testing with selected users."
-msgstr "Aktiver/deaktiver synligheten av eksperimentelle Tide UI-elementer på administratorsidene. Nyttig for å skjule varsler/eksempler under testing med utvalgte brukere."
+#: admin/admin.php:637
+msgid ""
+"Toggle visibility of experimental tide UI elements in the admin pages. "
+"Useful to hide notices/examples while testing with selected users."
+msgstr ""
+"Aktiver/deaktiver synligheten av eksperimentelle Tide UI-elementer på "
+"administratorsidene. Nyttig for å skjule varsler/eksempler under testing med "
+"utvalgte brukere."
 
-#: admin/admin.php:609 includes/integrations/vc.php:53
+#: admin/admin.php:643 includes/integrations/vc.php:53
 #: blocks/spelhubben-weather/index.js:17
 msgid "Metric (°C, m/s, mm)"
 msgstr "Metrisk (°C, m/s, mm)"
 
-#: admin/admin.php:610 includes/integrations/vc.php:54
+#: admin/admin.php:644 includes/integrations/vc.php:54
 #: blocks/spelhubben-weather/index.js:18
 msgid "Metric (°C, km/h, mm)"
 msgstr "Metrisk (°C, km/t, mm)"
 
-#: admin/admin.php:611 includes/integrations/vc.php:55
+#: admin/admin.php:645 includes/integrations/vc.php:55
 #: blocks/spelhubben-weather/index.js:19
 msgid "Metric (°C, knt, mm)"
 msgstr "Metrisk (°C, knt, mm)"
 
-#: admin/admin.php:612 includes/integrations/vc.php:56
+#: admin/admin.php:646 includes/integrations/vc.php:56
 #: blocks/spelhubben-weather/index.js:20
 msgid "Imperial (°F, mph, in)"
 msgstr "Imperial (°F, mph, in)"
 
-#: admin/admin.php:630
+#: admin/admin.php:664
 msgid "Temp unit"
 msgstr "Temp-enhet"
 
-#: admin/admin.php:635
+#: admin/admin.php:669
 msgid "Wind unit"
 msgstr "Vindenhet"
 
-#: admin/admin.php:640
+#: admin/admin.php:674
 msgid "Precip unit"
 msgstr "Nedbørsenhet"
 
-#: admin/admin.php:651
+#: admin/admin.php:685
 msgid "Used for forecast day labels."
 msgstr "Brukes til etiketter for prognosedag."
 
-#: admin/page-alerts.php:21
+#. translators: %s: former plugin name, "Spelhubben Weather".
+#: admin/admin.php:787
+#, php-format
+msgid "Formerly %s"
+msgstr "Tidligere %s"
+
+#: admin/page-alerts.php:40
 msgid "Alert settings saved."
 msgstr "Varselinnstillingene er lagret."
 
-#: admin/page-alerts.php:38
+#: admin/page-alerts.php:59
 msgid "Lumiri Weather – Alerts"
 msgstr "Lumiri Weather – Varsler"
 
-#: admin/page-alerts.php:39
-msgid "Lumiri Weather generates alerts from weather data and the thresholds below. Check your local weather authority for official warnings."
-msgstr "Lumiri Weather lager varsler basert på værdata og tersklene nedenfor. Se din lokale værmyndighet for offisielle varsler."
+#: admin/page-alerts.php:60
+msgid ""
+"Lumiri Weather generates alerts from weather data and the thresholds below. "
+"Check your local weather authority for official warnings."
+msgstr ""
+"Lumiri Weather lager varsler basert på værdata og tersklene nedenfor. Se din "
+"lokale værmyndighet for offisielle varsler."
 
 #. translators: %s: place name, e.g. "Stockholm"
-#: admin/page-alerts.php:48
+#: admin/page-alerts.php:69
 #, php-format
 msgid "Current Alerts for %s"
 msgstr "Gjeldende varsler for %s"
 
-#: admin/page-alerts.php:55
+#: admin/page-alerts.php:76
 msgid "No threshold alerts for this location."
 msgstr "Ingen terskelbaserte varsler for dette stedet."
 
-#: admin/page-alerts.php:77
+#: admin/page-alerts.php:98
 msgid "How it works"
 msgstr "Hvordan det fungerer"
 
-#: admin/page-alerts.php:79
-msgid "An alert appears when temperature, wind speed, or precipitation crosses a configured threshold."
-msgstr "Et varsel vises når temperaturen, vindhastigheten eller nedbøren passerer en angitt terskel."
+#: admin/page-alerts.php:100
+msgid ""
+"An alert appears when temperature, wind speed, or precipitation crosses a "
+"configured threshold."
+msgstr ""
+"Et varsel vises når temperaturen, vindhastigheten eller nedbøren passerer en "
+"angitt terskel."
 
-#: admin/page-alerts.php:81
+#: admin/page-alerts.php:102
 msgid "Extreme Cold:"
 msgstr "Ekstrem kulde:"
 
 #. translators: %s: temperature with unit, e.g. "-20°C"
 #. translators: %s: temperature with unit, e.g. "0°C"
-#: admin/page-alerts.php:81 admin/page-alerts.php:82
+#: admin/page-alerts.php:102 admin/page-alerts.php:103
 #, php-format
 msgid "Below %s"
 msgstr "Under %s"
 
-#. translators: %s: temperature with unit, e.g. "-20°C"
-#: admin/page-alerts.php:82
+#: admin/page-alerts.php:103
 msgid "Freezing:"
 msgstr "Frysing:"
 
-#. translators: %s: temperature with unit, e.g. "0°C"
-#: admin/page-alerts.php:83
+#: admin/page-alerts.php:104
 msgid "Extreme Heat:"
 msgstr "Ekstrem varme:"
 
@@ -472,132 +535,144 @@ msgstr "Ekstrem varme:"
 #. translators: %s: wind speed with unit, e.g. "25 m/s"
 #. translators: %s: wind speed with unit, e.g. "15 m/s"
 #. translators: %s: precipitation with unit, e.g. "10 mm"
-#: admin/page-alerts.php:83 admin/page-alerts.php:84 admin/page-alerts.php:85
-#: admin/page-alerts.php:86
+#: admin/page-alerts.php:104 admin/page-alerts.php:105
+#: admin/page-alerts.php:106 admin/page-alerts.php:107
 #, php-format
 msgid "Above %s"
 msgstr "Over %s"
 
-#. translators: %s: temperature with unit, e.g. "35°C"
-#: admin/page-alerts.php:84
+#: admin/page-alerts.php:105
 msgid "Storm:"
 msgstr "Storm:"
 
-#. translators: %s: wind speed with unit, e.g. "25 m/s"
-#: admin/page-alerts.php:85
+#: admin/page-alerts.php:106
 msgid "Strong Wind:"
 msgstr "Sterk vind:"
 
-#. translators: %s: wind speed with unit, e.g. "15 m/s"
-#: admin/page-alerts.php:86
+#: admin/page-alerts.php:107
 msgid "Heavy Rain:"
 msgstr "Kraftig Regn:"
 
-#: admin/page-alerts.php:95
+#: admin/page-alerts.php:116
 msgid "Alert Thresholds"
 msgstr "Varselterskler"
 
+#: admin/page-alerts.php:121 includes/Widget/class-widget.php:353
+#: blocks/spelhubben-weather/index.js:171
+msgid "Show weather alerts"
+msgstr "Vis værvarsler"
+
 #. translators: %s: temperature unit symbol, e.g. "°C" or "°F"
-#: admin/page-alerts.php:102
+#: admin/page-alerts.php:126
 #, php-format
 msgid "Temperature (%s)"
 msgstr "Temperatur (%s)"
 
-#: admin/page-alerts.php:104
+#: admin/page-alerts.php:128
 msgid "Extreme Cold (Danger)"
 msgstr "Ekstrem kulde (fare)"
 
-#: admin/page-alerts.php:108
+#: admin/page-alerts.php:132
 msgid "Freezing (Warning)"
 msgstr "Frysing (Advarsel)"
 
-#: admin/page-alerts.php:112
+#: admin/page-alerts.php:136
 msgid "Extreme Heat (Danger)"
 msgstr "Ekstrem varme (fare)"
 
-#: admin/page-alerts.php:116
+#: admin/page-alerts.php:140
 msgid "Warm/Nice (Info)"
 msgstr "Varm/Fint (Info)"
 
-#: admin/page-alerts.php:122
+#: admin/page-alerts.php:146
 msgid "Wind & Rain"
 msgstr "Vind og regn"
 
 #. translators: %s: wind unit, e.g. "m/s" or "km/h"
-#: admin/page-alerts.php:125
+#: admin/page-alerts.php:149
 #, php-format
 msgid "Storm Wind (%s)"
 msgstr "Stormvind (%s)"
 
 #. translators: %s: wind unit, e.g. "m/s" or "km/h"
-#: admin/page-alerts.php:130
+#: admin/page-alerts.php:154
 #, php-format
 msgid "Strong Wind (%s)"
 msgstr "Sterk vind (%s)"
 
 #. translators: %s: precipitation unit, e.g. "mm" or "in"
-#: admin/page-alerts.php:135
+#: admin/page-alerts.php:159
 #, php-format
 msgid "Heavy Rain (%s)"
 msgstr "Kraftig regn (%s)"
 
-#: admin/page-alerts.php:142
+#: admin/page-alerts.php:166
 msgid "Save Alert Settings"
 msgstr "Lagre varslingsinnstillinger"
 
-#: admin/page-alerts.php:151
+#: admin/page-alerts.php:175
 msgid "Preview Messages"
 msgstr "Forhåndsvis meldinger"
 
-#: admin/page-alerts.php:153
+#: admin/page-alerts.php:177
 msgid "Here are some examples of messages that can appear:"
 msgstr "Her er noen eksempler på meldinger som kan vises:"
 
-#: admin/page-alerts.php:158 includes/format.php:293
+#: admin/page-alerts.php:182 includes/format.php:285
 msgid "Wind above storm threshold"
 msgstr "Vind over stormterskelen"
 
-#: admin/page-alerts.php:159 includes/format.php:294
-msgid "Storm force winds detected! Stay indoors if possible and secure loose objects."
-msgstr "Stormstyrke oppdaget! Hold deg innendørs hvis mulig og sikre løse gjenstander."
+#: admin/page-alerts.php:183 includes/format.php:286
+msgid ""
+"Storm force winds detected! Stay indoors if possible and secure loose "
+"objects."
+msgstr ""
+"Stormstyrke oppdaget! Hold deg innendørs hvis mulig og sikre løse "
+"gjenstander."
 
-#: admin/page-alerts.php:164 includes/format.php:261
+#: admin/page-alerts.php:188 includes/format.php:253
 msgid "Extreme Cold"
 msgstr "Ekstrem kulde"
 
-#: admin/page-alerts.php:165 includes/format.php:262
-msgid "It is freezing cold outside! Dress warmly, preferably in layers, or you might turn into an icicle."
-msgstr "Det er iskaldt ute! Kle deg varmt, helst i lag, ellers kan du bli til en istapp."
+#: admin/page-alerts.php:189 includes/format.php:254
+msgid ""
+"It is freezing cold outside! Dress warmly, preferably in layers, or you "
+"might turn into an icicle."
+msgstr ""
+"Det er iskaldt ute! Kle deg varmt, helst i lag, ellers kan du bli til en "
+"istapp."
 
-#: admin/page-alerts.php:170 includes/format.php:300
+#: admin/page-alerts.php:194 includes/format.php:292
 msgid "Strong Wind"
 msgstr "Sterk vind"
 
-#: admin/page-alerts.php:171 includes/format.php:301
+#: admin/page-alerts.php:195 includes/format.php:293
 msgid "It is very windy outside. Hold on to your hat!"
 msgstr "Det er veldig vindfullt ute. Hold på hatten!"
 
-#: admin/page-alerts.php:176
+#: admin/page-alerts.php:200
 msgid "Heavy Rain"
 msgstr "Kraftig Regn"
 
-#: admin/page-alerts.php:177
-msgid "It is pouring down! Don't forget your umbrella or stay inside with a cup of coffee."
+#: admin/page-alerts.php:201
+msgid ""
+"It is pouring down! Don't forget your umbrella or stay inside with a cup of "
+"coffee."
 msgstr "Det øser ned! Ikke glem paraplyen eller bli inne med en kopp kaffe."
 
-#: admin/page-alerts.php:182
+#: admin/page-alerts.php:206
 msgid "Icy Conditions"
 msgstr "Isete forhold"
 
-#: admin/page-alerts.php:183
+#: admin/page-alerts.php:207
 msgid "The temperature has dropped below freezing. Watch out for icy patches!"
 msgstr "Temperaturen har sunket under frysepunktet. Se opp for isete flekker!"
 
-#: admin/page-alerts.php:188 includes/format.php:282
+#: admin/page-alerts.php:212 includes/format.php:274
 msgid "Lovely Weather"
 msgstr "Nydelig vær"
 
-#: admin/page-alerts.php:189 includes/format.php:283
+#: admin/page-alerts.php:213 includes/format.php:275
 msgid "It is warm and pleasant outside. Don't forget the sunscreen!"
 msgstr "Det er varmt og behagelig ute. Ikke glem solkremen!"
 
@@ -609,732 +684,1192 @@ msgstr "Hurtigbufferen er tømt."
 msgid "Statistics cleared."
 msgstr "Statistikken er ryddet."
 
-#: admin/page-performance.php:54
+#: admin/page-performance.php:57
 msgid "Lumiri Weather – Performance"
 msgstr "Lumiri Weather – Ytelse"
 
-#: admin/page-performance.php:55
+#: admin/page-performance.php:58
 msgid "Cache efficiency, API usage and recent updates."
 msgstr "Hurtigbuffereffektivitet, API-bruk og nylige oppdateringer."
 
-#: admin/page-performance.php:62
+#: admin/page-performance.php:65
 msgid "Clear cache (transients)"
 msgstr "Tøm hurtigbufferen (transienter)"
 
-#: admin/page-performance.php:67
+#: admin/page-performance.php:70
 msgid "Are you sure you want to clear all statistics?"
 msgstr "Er du sikker på at du vil slette all statistikk?"
 
-#: admin/page-performance.php:69
+#: admin/page-performance.php:72
 msgid "Clear statistics"
 msgstr "Tydelig statistikk"
 
-#: admin/page-performance.php:77
+#: admin/page-performance.php:80
 msgid "Cache & API"
 msgstr "Hurtigbuffer og API"
 
-#: admin/page-performance.php:79
+#: admin/page-performance.php:82
 msgid "Cache hit rate"
 msgstr "Treffrate for hurtigbuffer"
 
-#: admin/page-performance.php:80
+#: admin/page-performance.php:83
 msgid "Total hits"
 msgstr "Totalt antall treff"
 
-#: admin/page-performance.php:81
+#: admin/page-performance.php:84
 msgid "Total misses"
 msgstr "Totalt antall bom"
 
-#: admin/page-performance.php:82
+#: admin/page-performance.php:85
 msgid "API calls today"
 msgstr "API-kall i dag"
 
-#: admin/page-performance.php:87
+#: admin/page-performance.php:90
 msgid "Active providers"
 msgstr "Aktive leverandører"
 
-#: admin/page-performance.php:93
+#: admin/page-performance.php:96
 msgid "(missing key)"
 msgstr "(mangler nøkkel)"
 
-#: admin/page-performance.php:101
+#: admin/page-performance.php:104
 msgid "Map diagnostics"
 msgstr "Kartdiagnostikk"
 
-#: admin/page-performance.php:103
+#: admin/page-performance.php:106
 msgid "Configured engine"
 msgstr "Konfigurert motor"
 
-#: admin/page-performance.php:104
+#: admin/page-performance.php:107
 msgid "OpenLayers assets"
 msgstr "OpenLayers-ressurser"
 
-#: admin/page-performance.php:104 admin/page-performance.php:105
+#: admin/page-performance.php:107 admin/page-performance.php:108
 msgid "Missing"
 msgstr "Mangler"
 
-#: admin/page-performance.php:105
+#: admin/page-performance.php:108
 msgid "Leaflet legacy assets"
 msgstr "Eldre Leaflet-ressurser"
 
-#: admin/page-performance.php:107
-msgid "If a cache or optimization plugin delays scripts, set the map engine to Static fallback temporarily or exclude Lumiri Weather map assets from delay/defer rules."
-msgstr "Hvis en hurtigbuffer eller optimaliseringsplugin forsinker skript, sett kartmotoren midlertidig til statisk reserve eller ekskluder Lumiri Weather-kartressurser fra forsinkelses-/utsettelsesregler."
+#: admin/page-performance.php:109
+msgid "Last browser-reported engine"
+msgstr "Sist rapporterte motor fra nettleseren"
 
-#: admin/page-performance.php:113
+#: admin/page-performance.php:109 admin/page-performance.php:113
+msgid "Not reported"
+msgstr "Ikke rapportert"
+
+#: admin/page-performance.php:112
+msgid "Latest reported map error"
+msgstr "Sist rapporterte kartfeil"
+
+#: admin/page-performance.php:112
+msgid "Latest browser report"
+msgstr "Siste nettleserrapport"
+
+#: admin/page-performance.php:115
+msgid ""
+"Reports come from administrator visits to the frontend, expire after seven "
+"days and may describe an instance-specific engine override. No report does "
+"not prove that maps work or fail. Cache or optimization rules may delay "
+"scripts; the exact blocking theme or plugin cannot be identified here."
+msgstr ""
+"Rapporter kommer fra administratorbesøk på nettstedet, utløper etter sju "
+"dager og kan gjelde et motorvalg for et enkelt kart. En manglende rapport "
+"beviser ikke at kart fungerer eller feiler. Hurtigbuffer- eller "
+"optimaliseringsregler kan forsinke skript; nøyaktig hvilket tema eller "
+"tillegg som blokkerer dem kan ikke identifiseres her."
+
+#: admin/page-performance.php:116
+msgid ""
+"If a cache or optimization plugin delays scripts, set the map engine to "
+"Static fallback temporarily or exclude Lumiri Weather map assets from delay/"
+"defer rules."
+msgstr ""
+"Hvis en hurtigbuffer eller optimaliseringsplugin forsinker skript, sett "
+"kartmotoren midlertidig til statisk reserve eller ekskluder Lumiri Weather-"
+"kartressurser fra forsinkelses-/utsettelsesregler."
+
+#: admin/page-performance.php:122
 msgid "Recent updates"
 msgstr "Nylige oppdateringer"
 
-#: admin/page-performance.php:115
+#: admin/page-performance.php:124
 msgid "No recent misses recorded yet."
 msgstr "Ingen nylige bom registrert ennå."
 
-#: admin/page-performance.php:120 includes/class-wporg-plugins.php:319
-#: includes/providers.php:680
+#: admin/page-performance.php:129 includes/class-wporg-plugins.php:320
+#: includes/providers.php:722
 msgid "Unknown"
 msgstr "Ukjent"
 
 #. translators: %s: human-readable time difference, e.g. "2 hours"
-#: admin/page-performance.php:123
+#: admin/page-performance.php:132
 #, php-format
 msgid "%s ago"
 msgstr "%s siden"
 
-#: admin/page-settings.php:16
+#: admin/page-settings.php:19
 msgid "Settings imported."
 msgstr "Innstillinger importert."
 
-#: admin/page-settings.php:19
+#: admin/page-settings.php:25
 msgid "Import failed."
 msgstr "Importen mislyktes."
 
-#: admin/page-settings.php:27
+#: admin/page-settings.php:30
 msgid "Settings reset to defaults."
 msgstr "Innstillingene tilbakestilles til standardinnstillinger."
 
-#: admin/page-settings.php:33
+#: admin/page-settings.php:35
 msgid "Lumiri Weather – Settings"
 msgstr "Lumiri Weather – Innstillinger"
 
-#: admin/page-settings.php:34
-msgid "Tune defaults, providers and formatting. Shortcodes now live on their own page."
-msgstr "Juster standardinnstillinger, leverandører og formatering. Kortkoder finnes nå på sin egen side."
+#: admin/page-settings.php:36
+msgid ""
+"Tune defaults, providers and formatting. Shortcodes now live on their own "
+"page."
+msgstr ""
+"Juster standardinnstillinger, leverandører og formatering. Kortkoder finnes "
+"nå på sin egen side."
 
-#: admin/page-settings.php:42
+#: admin/page-settings.php:44
 msgid "Export Settings"
 msgstr "Eksportinnstillinger"
 
+#: admin/page-settings.php:48
+msgid "Include API keys, tokens and contact details"
+msgstr "Inkluder API-nøkler, tokener og kontaktinformasjon"
+
 #: admin/page-settings.php:51
+msgid ""
+"Only for moving settings to a site you control. Anyone who gets the file can "
+"use your API keys. Importing keeps the API keys already saved on a site when "
+"the file does not contain them."
+msgstr ""
+"Bare for å flytte innstillinger til et nettsted du selv kontrollerer. Alle "
+"som får filen, kan bruke API-nøklene dine. Ved import beholdes API-nøkler "
+"som allerede er lagret på nettstedet, hvis filen ikke inneholder dem."
+
+#: admin/page-settings.php:60
 msgid "Choose File"
 msgstr "Velg fil"
 
-#: admin/page-settings.php:54
+#: admin/page-settings.php:63
 msgid "No file chosen"
 msgstr "Ingen fil valgt"
 
-#: admin/page-settings.php:57
+#: admin/page-settings.php:66
 msgid "Import Settings"
 msgstr "Importinnstillinger"
 
-#: admin/page-settings.php:62
+#: admin/page-settings.php:71 admin/page-setup.php:143
 msgid "Open Shortcodes"
 msgstr "Åpne kortkoder"
 
-#: admin/page-settings.php:71
+#: admin/page-settings.php:81
 msgid "General"
 msgstr "Generelt"
 
-#: admin/page-settings.php:75
+#: admin/page-settings.php:82
+msgid "Reset all settings? This also deletes your API keys."
+msgstr "Tilbakestille alle innstillinger? Dette sletter også API-nøklene dine."
+
+#: admin/page-settings.php:85
 msgid "Reset to defaults"
 msgstr "Tilbakestill til standardinnstillinger"
 
-#: admin/page-settings.php:91
+#: admin/page-settings.php:101
 msgid "Attribution"
 msgstr "Attribusjon"
 
-#: admin/page-settings.php:94
+#: admin/page-settings.php:104
 msgid "License requirements"
 msgstr "Lisenskrav"
 
-#: admin/page-settings.php:98
+#: admin/page-settings.php:108
 msgid "Locked"
 msgstr "Låst"
 
-#: admin/page-settings.php:99
+#: admin/page-settings.php:109
 msgid "OSM / ODbL"
 msgstr "OSM / ODbL"
 
-#: admin/page-settings.php:105
+#: admin/page-settings.php:115
 msgctxt "aria label"
 msgid "Attribution (HTML)"
 msgstr "Attribusjon (HTML)"
 
-#: admin/page-settings.php:107
+#: admin/page-settings.php:117
 msgid "Copy attribution (HTML)"
 msgstr "Kopiattribusjon (HTML)"
 
-#: admin/page-settings.php:108
+#: admin/page-settings.php:118
 msgid "Copy plain text"
 msgstr "Kopier ren tekst"
 
-#: admin/page-settings.php:122
+#: admin/page-settings.php:132
 msgid "Why locked?"
 msgstr "Hvorfor låst?"
 
-#: admin/page-settings.php:123
-msgid "To ensure proper crediting of data sources per ODbL and respective API policies."
-msgstr "For å sikre riktig kreditering av datakilder i henhold til ODbL og respektive API-policyer."
+#: admin/page-settings.php:133
+msgid ""
+"To ensure proper crediting of data sources per ODbL and respective API "
+"policies."
+msgstr ""
+"For å sikre riktig kreditering av datakilder i henhold til ODbL og "
+"respektive API-policyer."
 
-#: admin/page-settings.php:132
+#: admin/page-settings.php:142
 msgid "Tips"
 msgstr "Tips"
 
-#: admin/page-settings.php:134 admin/page-settings.php:150
-msgid "Use the Shortcodes page to quickly copy examples and see supported attributes."
-msgstr "Bruk siden med kortkoder for å raskt kopiere eksempler og se støttede attributter."
+#: admin/page-settings.php:144 admin/page-settings.php:160
+msgid ""
+"Use the Shortcodes page to quickly copy examples and see supported "
+"attributes."
+msgstr ""
+"Bruk siden med kortkoder for å raskt kopiere eksempler og se støttede "
+"attributter."
 
-#: admin/page-settings.php:142
+#: admin/page-settings.php:152
 msgid "Shortcode"
 msgstr "Kortkode"
 
-#: admin/page-settings.php:143 admin/page-shortcodes.php:288
-#: includes/integrations/vc.php:79 blocks/spelhubben-weather/index.js:185
+#: admin/page-settings.php:153 admin/page-shortcodes.php:302
+#: includes/integrations/vc.php:79 blocks/spelhubben-weather/index.js:211
 msgid "Forecast"
 msgstr "Prognose"
 
-#: admin/page-settings.php:144
+#: admin/page-settings.php:154
 msgid "Smart map"
 msgstr "Smartkart"
 
-#: admin/page-settings.php:151
-msgid "Change icon style in Settings → Lumiri Weather → Icon style to try different themes."
-msgstr "Endre ikonstil i Innstillinger → Lumiri Weather → Ikonstil for å prøve ulike temaer."
+#: admin/page-settings.php:161
+msgid ""
+"Change icon style in Settings → Lumiri Weather → Icon style to try different "
+"themes."
+msgstr ""
+"Endre ikonstil i Innstillinger → Lumiri Weather → Ikonstil for å prøve ulike "
+"temaer."
 
-#: admin/page-settings.php:152
-msgid "Enable the smart map to use OpenLayers first, Leaflet legacy when selected, or a static fallback if scripts are blocked."
-msgstr "Aktiver smartkartet til å bruke OpenLayers først, Leaflet-eldre når det er valgt, eller en statisk reserve hvis skript er blokkert."
+#: admin/page-settings.php:162
+msgid ""
+"Enable the smart map to use OpenLayers first, Leaflet legacy when selected, "
+"or a static fallback if scripts are blocked."
+msgstr ""
+"Aktiver smartkartet til å bruke OpenLayers først, Leaflet-eldre når det er "
+"valgt, eller en statisk reserve hvis skript er blokkert."
 
-#: admin/page-settings.php:153
-msgid "Shortcodes support a `layout` attribute to switch between compact and detailed views."
-msgstr "Kortkoder stöder attributet `layout` för att växla mellan kompakta och detaljerade vyer."
+#: admin/page-settings.php:163
+msgid ""
+"Shortcodes support a `layout` attribute to switch between compact and "
+"detailed views."
+msgstr ""
+"Kortkoder stöder attributet `layout` för att växla mellan kompakta och "
+"detaljerade vyer."
 
-#: admin/page-settings.php:175
+#: admin/page-settings.php:183 includes/reviews.php:55
+msgid "Share your experience"
+msgstr "Del din opplevelse"
+
+#: admin/page-settings.php:184 includes/reviews.php:56
+msgid ""
+"Have you tried Lumiri Weather? We would appreciate an honest rating or "
+"review on WordPress.org. Your feedback helps us improve the plugin."
+msgstr ""
+"Har du prøvd Lumiri Weather? Vi setter pris på en ærlig vurdering eller "
+"omtale på WordPress.org. Tilbakemeldingen din hjelper oss å forbedre "
+"utvidelsen."
+
+#: admin/page-settings.php:185 includes/reviews.php:60
+msgid "Leave a review"
+msgstr "Skriv en omtale"
+
+#: admin/page-settings.php:191
 msgid "Loading more plugins by Lumiri…"
 msgstr "Laster inn flere programtillegg fra Lumiri …"
 
-#: admin/page-settings.php:196
+#: admin/page-settings.php:212
 msgid "Could not load plugin showcase."
 msgstr "Kunne ikke laste inn programtilleggsvisningen."
 
-#: admin/page-shortcodes.php:42
+#. translators: %s: PHP version number.
+#: admin/page-setup.php:26
+#, php-format
+msgid "PHP %s"
+msgstr "PHP %s"
+
+#: admin/page-setup.php:27
+msgid "Requires PHP 7.4 or newer."
+msgstr "Krever PHP 7.4 eller nyere."
+
+#: admin/page-setup.php:27
+msgid "The plugin requires PHP 7.4 or newer. Ask your host to upgrade PHP."
+msgstr ""
+"Utvidelsen krever PHP 7.4 eller nyere. Be vertstjenesten oppgradere PHP."
+
+#. translators: %s: WordPress version number.
+#: admin/page-setup.php:35
+#, php-format
+msgid "WordPress %s"
+msgstr "WordPress %s"
+
+#: admin/page-setup.php:36
+msgid "Requires WordPress 6.8 or newer."
+msgstr "Krever WordPress 6.8 eller nyere."
+
+#: admin/page-setup.php:36
+msgid "The plugin requires WordPress 6.8 or newer."
+msgstr "Utvidelsen krever WordPress 6.8 eller nyere."
+
+#: admin/page-setup.php:43
+msgid "Server can reach weather services"
+msgstr "Serveren kan nå værtjenester"
+
+#: admin/page-setup.php:45
+msgid ""
+"WP_HTTP_BLOCK_EXTERNAL is enabled, which blocks all weather requests. Allow "
+"the provider hosts via WP_ACCESSIBLE_HOSTS or disable the block."
+msgstr ""
+"WP_HTTP_BLOCK_EXTERNAL er aktivert og blokkerer alle værforespørsler. Tillat "
+"leverandørenes verter via WP_ACCESSIBLE_HOSTS, eller deaktiver blokkeringen."
+
+#: admin/page-setup.php:46
+msgid ""
+"Weather data is fetched from your server, so it needs outgoing HTTPS access "
+"(firewalls may block it)."
+msgstr ""
+"Værdata hentes fra serveren din, som derfor trenger utgående HTTPS-tilgang "
+"(brannmurer kan blokkere den)."
+
+#: admin/page-setup.php:53
+msgid "At least one weather provider is enabled"
+msgstr "Minst én værleverandør er aktivert"
+
+#: admin/page-setup.php:55
+msgid ""
+"Enable a provider under Providers below. Open-Meteo, SMHI and Yr need no API "
+"key."
+msgstr ""
+"Aktiver en leverandør under Leverandører nedenfor. Open-Meteo, SMHI og Yr "
+"trenger ingen API-nøkkel."
+
+#: admin/page-setup.php:56
+msgid "Open-Meteo, SMHI, Yr, MET Nowcast and FMI need no API key."
+msgstr "Open-Meteo, SMHI, Yr, MET Nowcast og FMI trenger ingen API-nøkkel."
+
+#. translators: %s: weather provider name.
+#: admin/page-setup.php:69
+#, php-format
+msgid "%s needs an API key"
+msgstr "%s trenger en API-nøkkel"
+
+#: admin/page-setup.php:70
+msgid ""
+"The provider is enabled but no API key is saved, so it is skipped. Add the "
+"key or disable the provider."
+msgstr ""
+"Leverandøren er aktivert, men ingen API-nøkkel er lagret, så den hoppes "
+"over. Legg til nøkkelen eller deaktiver leverandøren."
+
+#: admin/page-setup.php:80
+msgid "Contact for Yr / MET Norway is empty"
+msgstr "Kontaktinformasjon for Yr / MET Norge er tom"
+
+#: admin/page-setup.php:81
+msgid ""
+"MET Norway asks API users to identify themselves. Enter an email or website "
+"URL in \"Yr contact\" to avoid being rate limited."
+msgstr ""
+"MET Norge ber API-brukere om å identifisere seg. Oppgi en e-postadresse "
+"eller nettadresse i «Yr-kontakt» for å unngå begrensning av antall "
+"forespørsler."
+
+#: admin/page-setup.php:89
+msgid "No default place set"
+msgstr "Ingen standardplass er angitt"
+
+#: admin/page-setup.php:90
+msgid ""
+"Set a default place, or always give place or lat/lon in the block, shortcode "
+"or widget."
+msgstr ""
+"Angi et standardsted, eller oppgi alltid sted eller lat/lon i blokken, "
+"kortkoden eller widgeten."
+
+#: admin/page-setup.php:114
+msgid "Getting started & requirements"
+msgstr "Kom i gang og krav"
+
+#: admin/page-setup.php:119
+msgid "Everything the plugin needs is in place."
+msgstr "Alt utvidelsen trenger er på plass."
+
+#: admin/page-setup.php:120
+msgid "Fix the items marked below so the weather can be shown."
+msgstr "Rett punktene som er merket nedenfor, slik at været kan vises."
+
+#: admin/page-setup.php:135
+msgid "Show the weather on your site"
+msgstr "Vis været på nettstedet ditt"
+
+#: admin/page-setup.php:137
+msgid "Block: edit a page, click Add block and search for \"Lumiri Weather\"."
+msgstr ""
+"Blokk: rediger en side, klikk på Legg til blokk og søk etter «Lumiri "
+"Weather»."
+
+#: admin/page-setup.php:138
+msgid ""
+"Shortcode: paste <code>[lumiri_weather place=\"Stockholm\"]</code> in a "
+"page, post or text widget."
+msgstr ""
+"Kortkode: lim inn <code>[lumiri_weather place=\"Stockholm\"]</code> på en "
+"side, i et innlegg eller i en tekstwidget."
+
+#: admin/page-setup.php:139
+msgid ""
+"Widget: go to Appearance → Widgets and add \"Lumiri Weather\" to a sidebar."
+msgstr ""
+"Widget: gå til Utseende → Widgeter og legg til «Lumiri Weather» i et "
+"sidefelt."
+
+#: admin/page-setup.php:142
+msgid ""
+"Good to know: maps need no API key, but visitors load map tiles from "
+"OpenStreetMap. If you use a caching or optimization plugin, clear its cache "
+"after changing settings. Your theme must call wp_footer() for scripts to "
+"load."
+msgstr ""
+"Greit å vite: kart trenger ingen API-nøkkel, men besøkende laster kartfliser "
+"fra OpenStreetMap. Hvis du bruker en hurtigbuffer- eller "
+"optimaliseringsutvidelse, tøm hurtigbufferen etter at du har endret "
+"innstillinger. Temaet må kalle wp_footer() for at skript skal lastes."
+
+#: admin/page-setup.php:167
+msgid "Lumiri Weather is installed."
+msgstr "Lumiri Weather er installert."
+
+#: admin/page-setup.php:168
+msgid ""
+"Open the settings to check the requirements, pick your place and providers, "
+"and see how to add the weather to your site."
+msgstr ""
+"Åpne innstillingene for å kontrollere kravene, velge sted og leverandører og "
+"se hvordan du legger til været på nettstedet."
+
+#: admin/page-setup.php:169
+msgid "Get started"
+msgstr "Kom i gang"
+
+#: admin/page-shortcodes.php:44
 msgid "Basic example"
 msgstr "Grunnleggende eksempel"
 
-#: admin/page-shortcodes.php:43
+#: admin/page-shortcodes.php:45
 msgid "Compact with map & animation"
 msgstr "Kompakt med kart og animasjon"
 
-#: admin/page-shortcodes.php:44
+#: admin/page-shortcodes.php:46
 msgid "Inline without map"
 msgstr "Innebygd uten kart"
 
-#: admin/page-shortcodes.php:45
+#: admin/page-shortcodes.php:47
 msgid "Detailed with daily forecast & km/h"
 msgstr "Detaljert med daglig værmelding og km/t"
 
-#: admin/page-shortcodes.php:46
+#: admin/page-shortcodes.php:48
 msgid "Only temperature + wind, imperial"
 msgstr "Kun temperatur + vind, imperial"
 
-#: admin/page-shortcodes.php:47
+#: admin/page-shortcodes.php:49
 msgid "Show temperature, wind speed & direction"
 msgstr "Vis temperatur, vindhastighet og -retning"
 
-#: admin/page-shortcodes.php:48
+#: admin/page-shortcodes.php:50
 msgid "Force dark theme (example)"
 msgstr "Tving mørkt tema (eksempel)"
 
-#: admin/page-shortcodes.php:49
+#: admin/page-shortcodes.php:51
 msgid "Show moon phase (example)"
 msgstr "Vis månefase (eksempel)"
 
-#: admin/page-shortcodes.php:50
+#: admin/page-shortcodes.php:52
 msgid "Show moon in daily forecast (example)"
 msgstr "Vis månen i daglig værmelding (eksempel)"
 
-#: admin/page-shortcodes.php:51
+#: admin/page-shortcodes.php:53
 msgid "Hourly forecast (24h)"
 msgstr "Timevarsel (24 timer)"
 
-#: admin/page-shortcodes.php:52
+#: admin/page-shortcodes.php:54
 msgid "OpenLayers map engine"
 msgstr "OpenLayers-kartmotor"
 
-#: admin/page-shortcodes.php:53
+#: admin/page-shortcodes.php:55 admin/page-shortcodes.php:204
+#: admin/page-shortcodes.php:328 includes/class-block.php:146
+#: includes/class-panels.php:16 includes/class-panels.php:17
+#: includes/Widget/class-widget.php:281 blocks/spelhubben-weather/index.js:111
+msgid "Sun and moon"
+msgstr "Sol og måne"
+
+#: admin/page-shortcodes.php:56 admin/page-shortcodes.php:205
+#: admin/page-shortcodes.php:329 includes/class-panels.php:47
+#: includes/class-panels.php:48 includes/Widget/class-widget.php:281
+#: blocks/spelhubben-weather/index.js:116
+msgid "Forecast insights"
+msgstr "Værinnsikt"
+
+#: admin/page-shortcodes.php:57
 msgid "Dashboard preset"
 msgstr "Dashbord-forhåndsvalg"
 
-#: admin/page-shortcodes.php:54
+#: admin/page-shortcodes.php:58
 msgid "Provider comparison mode"
 msgstr "Leverandørsammenligningsmodus"
 
-#: admin/page-shortcodes.php:55
+#: admin/page-shortcodes.php:59
 msgid "With weather alerts enabled"
 msgstr "Med værvarsler aktivert"
 
-#: admin/page-shortcodes.php:56
+#: admin/page-shortcodes.php:60
 msgid "Custom map height (400px)"
 msgstr "Tilpasset karthøyde (400 piksler)"
 
-#: admin/page-shortcodes.php:57
+#: admin/page-shortcodes.php:61
 msgid "Long forecast (10 days)"
 msgstr "Langtidsvarsel (10 dager)"
 
-#: admin/page-shortcodes.php:58
+#: admin/page-shortcodes.php:62
 msgid "Specific providers only (SMHI, Yr & MET Nowcast)"
 msgstr "Kun spesifikke leverandører (SMHI, Yr og MET Nowcast)"
 
-#: admin/page-shortcodes.php:62
+#: admin/page-shortcodes.php:66
 msgid "Tide events (experimental)"
 msgstr "Tidevannshendelser (eksperimentelle)"
 
-#: admin/page-shortcodes.php:66
+#: admin/page-shortcodes.php:70
 msgid "Lumiri Weather – Shortcodes"
 msgstr "Lumiri Weather – Kortkoder"
 
-#: admin/page-shortcodes.php:67
-msgid "Copy & paste ready-made snippets. Click “Copy” to put a shortcode on your clipboard."
-msgstr "Kopier og lim inn ferdige utdrag. Klikk på «Kopier» for å legge inn en kortkode på utklippstavlen."
+#: admin/page-shortcodes.php:71
+msgid ""
+"Copy & paste ready-made snippets. Click “Copy” to put a shortcode on your "
+"clipboard."
+msgstr ""
+"Kopier og lim inn ferdige utdrag. Klikk på «Kopier» for å legge inn en "
+"kortkode på utklippstavlen."
 
-#: admin/page-shortcodes.php:72 admin/page-shortcodes.php:273
+#: admin/page-shortcodes.php:76 admin/page-shortcodes.php:287
 msgid "Tide data (experimental)"
 msgstr "Tidevannsdata (eksperimentell)"
 
-#: admin/page-shortcodes.php:72
-msgid "Tide support is experimental. Enable and configure under Settings → Lumiri Weather → Tide provider. Use extras=\"tides\" or tides=\"1\" in shortcodes to display tide events."
-msgstr "Støtte for tidevann er eksperimentell. Aktiver og konfigurer under Innstillinger → Lumiri Weather → Tidevannsleverandør. Bruk extras=\"tides\" eller tides=\"1\" i kortkoder for å vise tidevannshendelser."
+#: admin/page-shortcodes.php:76
+msgid ""
+"Tide support is experimental. Enable and configure under Settings → Lumiri "
+"Weather → Tide provider. Use extras=\"tides\" or tides=\"1\" in shortcodes "
+"to display tide events."
+msgstr ""
+"Støtte for tidevann er eksperimentell. Aktiver og konfigurer under "
+"Innstillinger → Lumiri Weather → Tidevannsleverandør. Bruk extras=\"tides\" "
+"eller tides=\"1\" i kortkoder for å vise tidevannshendelser."
 
-#: admin/page-shortcodes.php:80 admin/page-shortcodes.php:335
+#: admin/page-shortcodes.php:84 admin/page-shortcodes.php:352
 msgid "Back to Settings"
 msgstr "Tilbake til innstillinger"
 
-#: admin/page-shortcodes.php:85
+#: admin/page-shortcodes.php:89
 msgid "Search examples… e.g. inline, map, imperial"
 msgstr "Søkeeksempler… f.eks. innebygd, kart, imperial"
 
-#: admin/page-shortcodes.php:91
+#: admin/page-shortcodes.php:95
 msgid "Copy all (visible)"
 msgstr "Kopier alle (synlige)"
 
-#: admin/page-shortcodes.php:101
+#: admin/page-shortcodes.php:105
 msgid "Quick start – shortcodes"
 msgstr "Hurtigstart – kortkoder"
 
-#: admin/page-shortcodes.php:121 admin/page-shortcodes.php:123
+#: admin/page-shortcodes.php:125 admin/page-shortcodes.php:127
 msgid "Wind unit examples"
 msgstr "Eksempler på vindenheter"
 
-#: admin/page-shortcodes.php:145
+#: admin/page-shortcodes.php:149
 msgid "Preview"
 msgstr "Forhåndsvisning"
 
-#: admin/page-shortcodes.php:148
+#: admin/page-shortcodes.php:152
 msgid "Click a snippet to send it here. You can edit, copy or expand the box."
-msgstr "Klikk på et utdrag for å sende det hit. Du kan redigere, kopiere eller utvide boksen."
+msgstr ""
+"Klikk på et utdrag for å sende det hit. Du kan redigere, kopiere eller "
+"utvide boksen."
 
-#: admin/page-shortcodes.php:156 includes/i18n.php:47
+#: admin/page-shortcodes.php:160 includes/i18n.php:133
 msgid "Clear"
 msgstr "Fjerne"
 
-#: admin/page-shortcodes.php:163
+#: admin/page-shortcodes.php:167
 msgid "Shortcode preview"
 msgstr "Forhåndsvisning av kortkode"
 
-#: admin/page-shortcodes.php:167
+#: admin/page-shortcodes.php:171
 msgid "Quick Builder"
 msgstr "Hurtigbygger"
 
-#: admin/page-shortcodes.php:170
+#: admin/page-shortcodes.php:174
 msgid "Show fields:"
 msgstr "Vis felt:"
 
-#: admin/page-shortcodes.php:172
+#: admin/page-shortcodes.php:176
 msgid "Temp"
 msgstr "Temp"
 
-#: admin/page-shortcodes.php:173
+#: admin/page-shortcodes.php:177 includes/class-renderer.php:447
 msgid "Wind"
 msgstr "Vind"
 
-#: admin/page-shortcodes.php:174
+#: admin/page-shortcodes.php:178
 msgid "Wind Dir"
 msgstr "Vindretning"
 
-#: admin/page-shortcodes.php:175
+#: admin/page-shortcodes.php:179
 msgid "Icon"
 msgstr "Ikon"
 
-#: admin/page-shortcodes.php:179 includes/Widget/class-widget.php:220
+#: admin/page-shortcodes.php:183 includes/Widget/class-widget.php:230
 msgid "Layout:"
 msgstr "Oppsett:"
 
-#: admin/page-shortcodes.php:188 includes/Widget/class-widget.php:237
+#: admin/page-shortcodes.php:192 includes/Widget/class-widget.php:247
 msgid "Theme:"
 msgstr "Tema:"
 
-#: admin/page-shortcodes.php:196
+#: admin/page-shortcodes.php:200
 msgid "Extras:"
 msgstr "Ekstra:"
 
-#: admin/page-shortcodes.php:198
+#: admin/page-shortcodes.php:202
 msgid "Map"
 msgstr "Kart"
 
-#: admin/page-shortcodes.php:199
+#: admin/page-shortcodes.php:203
 msgid "Animate"
 msgstr "Animer"
 
-#: admin/page-shortcodes.php:200 includes/Widget/class-widget.php:312
-#: blocks/spelhubben-weather/index.js:196
+#: admin/page-shortcodes.php:206 includes/class-renderer.php:429
+#: includes/Widget/class-widget.php:334 blocks/spelhubben-weather/index.js:222
 msgid "Hourly forecast"
 msgstr "Timevarsel"
 
-#: admin/page-shortcodes.php:201 includes/class-renderer.php:361
-msgid "Tides"
-msgstr "Tidevann"
-
-#: admin/page-shortcodes.php:202
+#: admin/page-shortcodes.php:208
 msgid "Moon (meta)"
 msgstr "Månen (meta)"
 
-#: admin/page-shortcodes.php:203
+#: admin/page-shortcodes.php:209
 msgid "Moon (daily forecast)"
 msgstr "Månen (daglig værmelding)"
 
-#: admin/page-shortcodes.php:207
+#: admin/page-shortcodes.php:213
 msgid "Hours:"
 msgstr "Timer:"
 
-#: admin/page-shortcodes.php:211
+#: admin/page-shortcodes.php:217
 msgid "Providers:"
 msgstr "Leverandører:"
 
-#: admin/page-shortcodes.php:219 includes/Widget/class-widget.php:254
+#: admin/page-shortcodes.php:225 includes/Widget/class-widget.php:264
 msgid "Preset:"
 msgstr "Forhåndsinnstilt:"
 
-#: admin/page-shortcodes.php:221 blocks/spelhubben-weather/index.js:38
+#: admin/page-shortcodes.php:227 blocks/spelhubben-weather/index.js:38
+#: blocks/spelhubben-weather/index.js:47
 msgid "(none)"
 msgstr "(ingen)"
 
-#: admin/page-shortcodes.php:230 includes/Widget/class-widget.php:277
+#: admin/page-shortcodes.php:236 includes/Widget/class-widget.php:274
+#: blocks/spelhubben-weather/index.js:105
+msgid "Style preset"
+msgstr "Stilprofil"
+
+#: admin/page-shortcodes.php:244 includes/Widget/class-widget.php:299
 msgid "Map engine:"
 msgstr "Kartmotor:"
 
-#: admin/page-shortcodes.php:239
+#: admin/page-shortcodes.php:253
 msgid "Wind unit (override):"
 msgstr "Vindenhet (overstyring):"
 
-#: admin/page-shortcodes.php:241 includes/Widget/class-widget.php:350
+#: admin/page-shortcodes.php:255 includes/Widget/class-widget.php:372
 msgid "(use site default)"
 msgstr "(bruk standardnettstedet)"
 
-#: admin/page-shortcodes.php:249
+#: admin/page-shortcodes.php:263
 msgid "Update Shortcode"
 msgstr "Oppdater kortkode"
 
-#: admin/page-shortcodes.php:255
+#: admin/page-shortcodes.php:269
 msgid "Live preview"
 msgstr "Direkte forhåndsvisning"
 
-#: admin/page-shortcodes.php:259
+#: admin/page-shortcodes.php:273
 msgid "Shortcode live preview"
 msgstr "Forhåndsvisning av kortkode i sanntid"
 
-#: admin/page-shortcodes.php:267
+#: admin/page-shortcodes.php:281
 msgid "Attributes – overview"
 msgstr "Attributter – oversikt"
 
-#: admin/page-shortcodes.php:274
-msgid "Enable tide data in Settings → Lumiri Weather. Supported providers: WorldTides (global), NOAA (US only) or a custom endpoint."
-msgstr "Aktiver tidevannsdata i Innstillinger → Lumiri Weather. Støttede leverandører: WorldTides (global), NOAA (kun USA) eller et tilpasset endepunkt."
+#: admin/page-shortcodes.php:288
+msgid ""
+"Enable tide data in Settings → Lumiri Weather. Supported providers: "
+"WorldTides (global), NOAA (US only) or a custom endpoint."
+msgstr ""
+"Aktiver tidevannsdata i Innstillinger → Lumiri Weather. Støttede "
+"leverandører: WorldTides (global), NOAA (kun USA) eller et tilpasset "
+"endepunkt."
 
-#: admin/page-shortcodes.php:275
+#: admin/page-shortcodes.php:289
 msgid "Shortcode examples:"
 msgstr "Eksempler på kortkoder:"
 
-#: admin/page-shortcodes.php:277
+#: admin/page-shortcodes.php:291
 msgid "Show tide events for a place."
 msgstr "Vis tidevannshendelser for et sted."
 
-#: admin/page-shortcodes.php:278
+#: admin/page-shortcodes.php:292
 msgid "Show tide events using coordinates."
 msgstr "Vis tidevannshendelser ved hjelp av koordinater."
 
-#: admin/page-shortcodes.php:279
+#: admin/page-shortcodes.php:293
 msgid "Combine tides with forecast and moon extras."
 msgstr "Kombiner tidevann med prognoser og månetillegg."
 
-#: admin/page-shortcodes.php:281
-msgid "Tide responses are cached; if nothing appears verify provider settings and API key. NOAA is US-only; prefer WorldTides or a custom endpoint for non-US locations."
-msgstr "Tidevannsresponser lagres i mellomlagre. Hvis ingenting vises, bekreft leverandørinnstillingene og API-nøkkelen. NOAA er kun for USA. Foretrekk WorldTides eller et tilpasset endepunkt for steder utenfor USA."
+#: admin/page-shortcodes.php:295
+msgid ""
+"Tide responses are cached; if nothing appears verify provider settings and "
+"API key. NOAA is US-only; prefer WorldTides or a custom endpoint for non-US "
+"locations."
+msgstr ""
+"Tidevannsresponser lagres i mellomlagre. Hvis ingenting vises, bekreft "
+"leverandørinnstillingene og API-nøkkelen. NOAA er kun for USA. Foretrekk "
+"WorldTides eller et tilpasset endepunkt for steder utenfor USA."
 
-#: admin/page-shortcodes.php:286 blocks/spelhubben-weather/index.js:61
+#: admin/page-shortcodes.php:300 blocks/spelhubben-weather/index.js:70
 msgid "Location"
 msgstr "Lokasjon"
 
-#: admin/page-shortcodes.php:287 blocks/spelhubben-weather/index.js:82
+#: admin/page-shortcodes.php:301 blocks/spelhubben-weather/index.js:91
 msgid "Display"
 msgstr "Fremvisning"
 
-#: admin/page-shortcodes.php:296
+#: admin/page-shortcodes.php:310
 msgid "Attribute"
 msgstr "Attributt"
 
-#: admin/page-shortcodes.php:297
+#: admin/page-shortcodes.php:311
 msgid "Description"
 msgstr "Beskrivelse"
 
-#: admin/page-shortcodes.php:298
+#: admin/page-shortcodes.php:312
 msgid "Example"
 msgstr "Eksempel"
 
-#: admin/page-shortcodes.php:302
+#: admin/page-shortcodes.php:316
 msgid "Place name to geocode (used if lat/lon are missing)."
-msgstr "Stedsnavn som skal geokodes (brukes hvis breddegrad/lengdegrad mangler)."
+msgstr ""
+"Stedsnavn som skal geokodes (brukes hvis breddegrad/lengdegrad mangler)."
 
-#: admin/page-shortcodes.php:303
+#: admin/page-shortcodes.php:317
 msgid "Coordinates take precedence over place."
 msgstr "Koordinater prioriteres fremfor sted."
 
-#: admin/page-shortcodes.php:305
+#: admin/page-shortcodes.php:319
 msgid "Fields to display: temp,wind,wind_dir,icon"
 msgstr "Felt som skal vises: temp, wind, wind_dir, icon"
 
-#: admin/page-shortcodes.php:306
+#: admin/page-shortcodes.php:320
 msgid "inline | compact | card | detailed"
 msgstr "innebygd | kompakt | kort | detaljert"
 
-#: admin/page-shortcodes.php:307
+#: admin/page-shortcodes.php:321
 msgid "1/0 to show/hide map"
 msgstr "1/0 for å vise/skjule kart"
 
-#: admin/page-shortcodes.php:308
+#: admin/page-shortcodes.php:322
 msgid "Map height in px (min 120)."
 msgstr "Karthøyde i piksler (min. 120)."
 
-#: admin/page-shortcodes.php:309
+#: admin/page-shortcodes.php:323
 msgid "auto | openlayers | leaflet | static"
 msgstr "auto | openlayers | leaflet | static"
 
 #. translators: %s: comma-separated provider identifiers.
-#: admin/page-shortcodes.php:311
+#: admin/page-shortcodes.php:325
 #, php-format
 msgid "%s (comma-separated). Quick Builder checkboxes below use the same list."
-msgstr "%s (kommaseparert). Avmerkingsboksene i Quick Builder nedenfor bruker samme liste."
+msgstr ""
+"%s (kommaseparert). Avmerkingsboksene i Quick Builder nedenfor bruker samme "
+"liste."
 
-#: admin/page-shortcodes.php:312
+#: admin/page-shortcodes.php:326
 msgid "1/0 – subtle animations"
 msgstr "1/0 – subtile animasjoner"
 
-#: admin/page-shortcodes.php:313
+#: admin/page-shortcodes.php:330
 msgid "mini | hero | sidebar | dashboard | forecast-strip"
 msgstr "mini | hero | sidebar | dashboard | forecast-strip"
 
-#: admin/page-shortcodes.php:315
+#: admin/page-shortcodes.php:332
 msgid "none | daily"
 msgstr "ingen | daglig"
 
-#: admin/page-shortcodes.php:316
+#: admin/page-shortcodes.php:333
 msgid "Number of days in the forecast (3–10)"
 msgstr "Antall dager i værmeldingen (3–10)"
 
-#: admin/page-shortcodes.php:317
+#: admin/page-shortcodes.php:334
 msgid "1/0 to show compact hourly forecast"
 msgstr "1/0 for å vise kompakt timesvarsel"
 
-#: admin/page-shortcodes.php:318
+#: admin/page-shortcodes.php:335
 msgid "Number of hours in hourly forecast (3–24)"
 msgstr "Antall timer i timeprognosen (3–24)"
 
-#: admin/page-shortcodes.php:320
+#: admin/page-shortcodes.php:337
 msgid "Preset: metric | metric_kmh | imperial"
 msgstr "Forhåndsinnstilling: metrisk | metrisk_kmt | britisk"
 
-#: admin/page-shortcodes.php:321
+#: admin/page-shortcodes.php:338
 msgid "Override temperature unit"
 msgstr "Overstyr temperaturenhet"
 
-#: admin/page-shortcodes.php:322
+#: admin/page-shortcodes.php:339
 msgid "Override wind unit"
 msgstr "Overstyr vindenheten"
 
-#: admin/page-shortcodes.php:323
+#: admin/page-shortcodes.php:340
 msgid "Override precipitation unit"
 msgstr "Overstyr nedbørsenhet"
 
-#: admin/page-shortcodes.php:324
+#: admin/page-shortcodes.php:341
 msgid "Forecast date label (PHP date)"
 msgstr "Prognose-datoetikett (PHP-dato)"
 
-#: admin/page-shortcodes.php:325
-msgid "auto | light | dark — force display theme (auto uses site/browser preference)"
-msgstr "auto | lys | mørk — tving frem visningstema (automatisk bruker nettsted-/nettleserpreferanser)"
+#: admin/page-shortcodes.php:342
+msgid ""
+"auto | light | dark — force display theme (auto uses site/browser preference)"
+msgstr ""
+"auto | lys | mørk — tving frem visningstema (automatisk bruker nettsted-/"
+"nettleserpreferanser)"
 
-#: admin/page-shortcodes.php:326
-msgid "Comma-separated extra features. Supported: moon, moon_daily, tides"
-msgstr "Kommaseparerte ekstrafunksjoner. Støttet: moon, moon_daily, tidevann"
+#: admin/page-shortcodes.php:343
+msgid ""
+"Comma-separated extra features. Supported: moon, moon_daily, tides, astro, "
+"insights"
+msgstr ""
+"Kommaseparerte ekstrafunksjoner. Støttes: moon, moon_daily, tides, astro, "
+"insights"
 
-#: admin/page-shortcodes.php:327
-msgid "Legacy boolean to show moon in meta area (1/0). Use extras=\"moon\" instead."
-msgstr "Eldre boolsk verdi for å vise månen i metaområdet (1/0). Bruk extras=\"moon\" i stedet."
+#: admin/page-shortcodes.php:344
+msgid ""
+"Legacy boolean to show moon in meta area (1/0). Use extras=\"moon\" instead."
+msgstr ""
+"Eldre boolsk verdi for å vise månen i metaområdet (1/0). Bruk "
+"extras=\"moon\" i stedet."
 
-#: includes/class-block.php:97
+#: includes/class-astro.php:29 includes/format.php:186
+msgid "New Moon"
+msgstr "Nymåne"
+
+#: includes/class-astro.php:30 includes/format.php:188
+msgid "First Quarter"
+msgstr "Første kvartal"
+
+#: includes/class-astro.php:31 includes/format.php:190
+msgid "Full Moon"
+msgstr "Fullmåne"
+
+#: includes/class-astro.php:32 includes/format.php:192
+msgid "Last Quarter"
+msgstr "Siste kvartal"
+
+#: includes/class-block.php:103
 msgid "Lumiri Weather (legacy)"
 msgstr "Lumiri Weather (arv)"
 
-#: includes/class-block.php:128
+#: includes/class-block.php:130
 msgid "Weather + Map"
 msgstr "Vær + Kart"
 
-#: includes/class-block.php:130
+#: includes/class-block.php:132
 msgid "Card layout with map and 5-day forecast."
 msgstr "Kortoppsett med kart og 5-dagers værmelding."
 
-#: includes/class-block.php:134
+#: includes/class-block.php:136
+msgid "Weather card"
+msgstr "Værkort"
+
+#: includes/class-block.php:141
+msgid "Forecast row"
+msgstr "Varselrad"
+
+#: includes/class-block.php:151
 msgid "Compact Weather"
 msgstr "Kompakt vær"
 
-#: includes/class-block.php:136
+#: includes/class-block.php:153
 msgid "Compact layout without map."
 msgstr "Kompakt layout uten kart."
 
-#: includes/class-block.php:140
+#: includes/class-block.php:157
 msgid "Detailed Forecast"
 msgstr "Detaljert prognose"
 
-#: includes/class-block.php:142
+#: includes/class-block.php:159
 msgid "Detailed layout with 7-day daily forecast."
 msgstr "Detaljert oppsett med 7-dagers daglig værmelding."
 
+#. translators: 1: hours, 2: minutes.
+#: includes/class-panels.php:10 includes/class-panels.php:28
+msgid "Unavailable"
+msgstr "Ikke tilgjengelig"
+
+#: includes/class-panels.php:19
+msgid "Midnight sun: the sun does not set on this date."
+msgstr "Midnattssol: solen går ikke ned denne datoen."
+
+#: includes/class-panels.php:19
+msgid "Polar night: the sun does not rise on this date."
+msgstr "Polarnatt: solen står ikke opp denne datoen."
+
+#: includes/class-panels.php:21
+msgid "Sun data is unavailable for this location."
+msgstr "Soldata er ikke tilgjengelige for dette stedet."
+
+#: includes/class-panels.php:24
+msgid "Sunrise"
+msgstr "Soloppgang"
+
+#: includes/class-panels.php:25
+msgid "Sunset"
+msgstr "Solnedgang"
+
+#: includes/class-panels.php:26
+msgid "Day length"
+msgstr "Daglengde"
+
+#: includes/class-panels.php:28
+#, php-format
+msgid "%1$d h %2$d min"
+msgstr "%1$d t %2$d min"
+
+#: includes/class-panels.php:30
+msgid "Moon phase"
+msgstr "Månefase"
+
+#: includes/class-panels.php:31
+msgid "Next major moon phase (approx.)"
+msgstr "Neste hovedmånefase (omtrentlig)"
+
+#. translators: %s: site timezone name.
+#: includes/class-panels.php:35
+#, php-format
+msgid "Times use the site timezone: %s. Moon phase dates are estimates."
+msgstr ""
+"Tidene vises i nettstedets tidssone: %s. Datoer for månefaser er anslag."
+
+#: includes/class-panels.php:50
+msgid "Not enough reliable hourly data to calculate an insight."
+msgstr "Det finnes ikke nok pålitelige timedata til å beregne værinnsikt."
+
+#. translators: 1: start time, 2: end time.
+#: includes/class-panels.php:54
+#, php-format
+msgid "Longest mostly dry period in the forecast: %1$s–%2$s."
+msgstr "Lengste for det meste tørre periode i varselet: %1$s–%2$s."
+
+#. translators: 1: start time, 2: wind speed and unit.
+#: includes/class-panels.php:57
+#, php-format
+msgid "Strongest wind in the forecast: %1$s, about %2$s."
+msgstr "Sterkest vind i varselet: %1$s, omtrent %2$s."
+
+#. translators: %s: forecast time.
+#: includes/class-panels.php:60
+#, php-format
+msgid "Rain is forecast later, from %s."
+msgstr "Regn er varslet senere, fra %s."
+
+#: includes/class-panels.php:63
+msgid ""
+"Based on the next available forecast hours, not a guarantee. Mostly dry "
+"means less than 0.1 mm per hour."
+msgstr ""
+"Basert på de neste tilgjengelige varseltimene, ingen garanti. For det meste "
+"tørt betyr mindre enn 0,1 mm per time."
+
 #. translators: 1: moon phase name, 2: illumination percentage.
-#: includes/class-renderer.php:129
+#: includes/class-renderer.php:147
 #, php-format
 msgid "Moon: %1$s (%2$s%%)"
 msgstr "Månen: %1$s (%2$s%%)"
 
-#: includes/class-renderer.php:132
+#: includes/class-renderer.php:150
 msgid "Moon data unavailable"
 msgstr "Månedata er ikke tilgjengelige"
 
+#: includes/class-renderer.php:234
+msgid "Lumiri Weather threshold alert"
+msgstr "Terskelvarsel fra Lumiri Weather"
+
 #. translators: 1: wind value, 2: wind unit (e.g. 5, km/h)
-#: includes/class-renderer.php:238
+#: includes/class-renderer.php:265
 #, php-format
 msgid "Wind %1$s %2$s"
 msgstr "Vind %1$s %2$s"
 
 #. translators: 1: wind value, 2: wind unit (e.g. 5, km/h)
-#: includes/class-renderer.php:269 includes/class-renderer.php:322
+#: includes/class-renderer.php:296 includes/class-renderer.php:349
 #, php-format
 msgid "Wind: %1$s %2$s"
 msgstr "Vind: %1$s %2$s"
 
 #. translators: 1: precipitation value, 2: precipitation unit (e.g. 1.2, mm)
-#: includes/class-renderer.php:290
+#: includes/class-renderer.php:317
 #, php-format
 msgid "Precipitation: %1$s %2$s"
 msgstr "Nedbør: %1$s %2$s"
 
 #. translators: %s: cloud cover percent (0–100)
-#: includes/class-renderer.php:297
+#: includes/class-renderer.php:324
 #, php-format
 msgid "Cloud cover: %s%%"
 msgstr "Skydekke: %s%%"
 
-#: includes/class-renderer.php:349
+#: includes/class-renderer.php:377
+msgid ""
+"Interactive map is unavailable or has not started. Use the location below."
+msgstr ""
+"Det interaktive kartet er utilgjengelig eller har ikke startet. Bruk "
+"stedsinformasjonen nedenfor."
+
+#. translators: %s: location name or coordinates.
+#: includes/class-renderer.php:381
+#, php-format
+msgid "Map of %s"
+msgstr "Kart over %s"
+
+#: includes/class-renderer.php:390 includes/i18n.php:85
+msgid "Map location"
+msgstr "Kartposisjon"
+
+#: includes/class-renderer.php:399
 msgctxt "aria label"
 msgid "Map data attribution"
 msgstr "Kartdataattribusjon"
 
-#: includes/class-renderer.php:354
+#: includes/class-renderer.php:405
 msgid "View on OpenStreetMap"
 msgstr "Vis på OpenStreetMap"
 
+#: includes/class-renderer.php:430
+msgid "Swipe or scroll for more hours"
+msgstr "Sveip eller rull for flere timer"
+
+#: includes/class-renderer.php:431
+msgid "Hourly forecast, scroll for more hours"
+msgstr "Timevarsel, rull for flere timer"
+
+#: includes/class-renderer.php:446
+msgid "Precipitation"
+msgstr "Nedbør"
+
 #. translators: 1: moon phase name, 2: illumination percentage.
-#: includes/class-renderer.php:416
+#: includes/class-renderer.php:475
 #, php-format
 msgid "Moon: %1$s — %2$s%%"
 msgstr "Månen: %1$s — %2$s%%"
 
-#: includes/class-renderer.php:456
+#: includes/class-renderer.php:515
 msgid "Provider Comparison"
 msgstr "Leverandørsammenligning"
 
-#: includes/class-renderer.php:456
+#: includes/class-renderer.php:515
 msgid "sources"
 msgstr "kilder"
 
-#: includes/class-renderer.php:491
+#: includes/class-renderer.php:550
 msgid "Wind:"
 msgstr "Vind:"
 
-#: includes/class-renderer.php:498
+#: includes/class-renderer.php:557
 msgid "Precip:"
 msgstr "Nedbør:"
 
-#: includes/class-renderer.php:501
+#: includes/class-renderer.php:560
 msgid "Cloud:"
 msgstr "Sky:"
 
-#: includes/class-renderer.php:512
+#: includes/class-renderer.php:571
 msgid "This provider did not return usable data for the current request."
-msgstr "Denne leverandøren returnerte ikke brukbare data for den gjeldende forespørselen."
+msgstr ""
+"Denne leverandøren returnerte ikke brukbare data for den gjeldende "
+"forespørselen."
 
-#: includes/class-renderer.php:520
+#: includes/class-renderer.php:579
 msgid "Note:"
 msgstr "Note:"
 
-#: includes/class-renderer.php:521
-msgid "Each provider may report different values due to different measuring stations or calculation methods. Use this view to compare accuracy and availability."
-msgstr "Hver leverandør kan rapportere forskjellige verdier på grunn av forskjellige målestasjoner eller beregningsmetoder. Bruk denne visningen til å sammenligne nøyaktighet og tilgjengelighet."
+#: includes/class-renderer.php:580
+msgid ""
+"Each provider may report different values due to different measuring "
+"stations or calculation methods. Use this view to compare accuracy and "
+"availability."
+msgstr ""
+"Hver leverandør kan rapportere forskjellige verdier på grunn av forskjellige "
+"målestasjoner eller beregningsmetoder. Bruk denne visningen til å "
+"sammenligne nøyaktighet og tilgjengelighet."
 
-#: includes/class-sv-vader.php:53
+#: includes/class-sv-vader.php:33 includes/class-sv-vader.php:61
+#: includes/class-sv-vader.php:295 includes/class-sv-vader.php:311
 msgid "Could not fetch weather data from the selected providers."
 msgstr "Kunne ikke hente værdata fra de valgte leverandørene."
 
-#: includes/class-sv-vader.php:294
+#: includes/class-sv-vader.php:294 includes/class-sv-vader.php:317
 msgid "Could not find the place."
 msgstr "Kunne ikke finne stedet."
 
-#: includes/class-wporg-plugins.php:193
+#: includes/class-wporg-plugins.php:194
 msgid "Could not fetch plugin list right now."
 msgstr "Kunne ikke hente listen over pluginer akkurat nå."
 
-#: includes/class-wporg-plugins.php:198
+#: includes/class-wporg-plugins.php:199
 msgid "Retry"
 msgstr "Prøv på nytt"
 
-#: includes/class-wporg-plugins.php:204
+#: includes/class-wporg-plugins.php:205
 msgid "No other plugins found."
 msgstr "Ingen andre programtillegg funnet."
 
-#: includes/class-wporg-plugins.php:227
+#: includes/class-wporg-plugins.php:228
 msgid "More plugins by Lumiri:"
 msgstr "Flere programtillegg fra Lumiri:"
 
-#: includes/class-wporg-plugins.php:285
+#: includes/class-wporg-plugins.php:286
 msgid "Details"
 msgstr "Detaljer"
 
-#: includes/class-wporg-plugins.php:286
+#: includes/class-wporg-plugins.php:287
 msgid "WP.org"
 msgstr "WP.org"
 
-#: includes/class-wporg-plugins.php:313
+#: includes/class-wporg-plugins.php:314
 msgid "Active:"
 msgstr "Aktiv:"
 
-#: includes/class-wporg-plugins.php:318
+#: includes/class-wporg-plugins.php:319
 msgid "Tested:"
 msgstr "Testet:"
 
@@ -1370,159 +1905,168 @@ msgstr "V"
 msgid "NW"
 msgstr "NV"
 
-#: includes/format.php:186
-msgid "New Moon"
-msgstr "Nymåne"
-
 #: includes/format.php:187
 msgid "Waxing Crescent"
 msgstr "Voksende halvmåne"
-
-#: includes/format.php:188
-msgid "First Quarter"
-msgstr "Første kvartal"
 
 #: includes/format.php:189
 msgid "Waxing Gibbous"
 msgstr "Voksende gibbous"
 
-#: includes/format.php:190
-msgid "Full Moon"
-msgstr "Fullmåne"
-
 #: includes/format.php:191
 msgid "Waning Gibbous"
 msgstr "Avtagende gibbous"
-
-#: includes/format.php:192
-msgid "Last Quarter"
-msgstr "Siste kvartal"
 
 #: includes/format.php:193
 msgid "Waning Crescent"
 msgstr "Avtagende halvmåne"
 
-#: includes/format.php:268
+#: includes/format.php:260
 msgid "Freezing Temperatures"
 msgstr "Frysetemperaturer"
 
-#: includes/format.php:269
+#: includes/format.php:261
 msgid "It is below freezing outside. Don't forget your gloves and hat!"
 msgstr "Det er minusgrader ute. Ikke glem hansker og lue!"
 
-#: includes/format.php:275
+#: includes/format.php:267
 msgid "Extreme Heat"
 msgstr "Ekstrem varme"
 
-#: includes/format.php:276
-msgid "Phew! It is really hot. Drink plenty of water and stay in the shade if you can."
-msgstr "Puh! Det er skikkelig varmt. Drikk rikelig med vann og hold deg i skyggen hvis du kan."
+#: includes/format.php:268
+msgid ""
+"Phew! It is really hot. Drink plenty of water and stay in the shade if you "
+"can."
+msgstr ""
+"Puh! Det er skikkelig varmt. Drikk rikelig med vann og hold deg i skyggen "
+"hvis du kan."
 
-#: includes/format.php:310
+#: includes/format.php:302
 msgid "Heavy Precipitation"
 msgstr "Kraftig nedbør"
 
-#: includes/format.php:311
-msgid "It looks like it will rain or snow quite a bit. Don't forget your umbrella!"
+#: includes/format.php:303
+msgid ""
+"It looks like it will rain or snow quite a bit. Don't forget your umbrella!"
 msgstr "Det ser ut til å bli en god del regn eller snø. Ikke glem paraplyen!"
 
-#: includes/i18n.php:48 includes/providers.php:499
+#: includes/i18n.php:86
+msgid "Map coordinates are missing or invalid."
+msgstr "Kartkoordinatene mangler eller er ugyldige."
+
+#: includes/i18n.php:87
+msgid "Interactive map is disabled for this weather block."
+msgstr "Interaktivt kart er deaktivert for denne værblokken."
+
+#: includes/i18n.php:88
+msgid "OpenLayers could not initialize on this page."
+msgstr "OpenLayers kunne ikke starte på denne siden."
+
+#: includes/i18n.php:89
+msgid "Leaflet could not initialize on this page."
+msgstr "Leaflet kunne ikke starte på denne siden."
+
+#: includes/i18n.php:90
+msgid "No local interactive map engine was available."
+msgstr "Ingen lokal motor for interaktive kart var tilgjengelig."
+
+#: includes/i18n.php:134 includes/providers.php:538
 msgid "Mostly clear"
 msgstr "Stort sett klart"
 
-#: includes/i18n.php:49 includes/providers.php:500 includes/providers.php:570
+#: includes/i18n.php:135 includes/providers.php:539
 msgid "Partly cloudy"
 msgstr "Delvis overskyet"
 
-#: includes/i18n.php:50 includes/providers.php:501 includes/providers.php:572
+#: includes/i18n.php:136 includes/providers.php:540
 msgid "Overcast"
 msgstr "Overskyet"
 
-#: includes/i18n.php:51 includes/providers.php:502
+#: includes/i18n.php:137 includes/providers.php:541
 msgid "Fog"
 msgstr "Tåke"
 
-#: includes/i18n.php:52
+#: includes/i18n.php:138
 msgid "Freezing fog"
 msgstr "Iskald tåke"
 
-#: includes/i18n.php:53
+#: includes/i18n.php:139
 msgid "Light drizzle"
 msgstr "Lett yr"
 
-#: includes/i18n.php:54
+#: includes/i18n.php:140
 msgid "Moderate drizzle"
 msgstr "Moderat yr"
 
-#: includes/i18n.php:55
+#: includes/i18n.php:141
 msgid "Dense drizzle"
 msgstr "Tett yr"
 
-#: includes/i18n.php:56
+#: includes/i18n.php:142
 msgid "Light rain"
 msgstr "Lett regn"
 
-#: includes/i18n.php:57
+#: includes/i18n.php:143
 msgid "Moderate rain"
 msgstr "Moderat regn"
 
-#: includes/i18n.php:58
+#: includes/i18n.php:144
 msgid "Heavy rain"
 msgstr "Kraftig regn"
 
-#: includes/i18n.php:59
+#: includes/i18n.php:145
 msgid "Light freezing rain"
 msgstr "Lett underkjølt regn"
 
-#: includes/i18n.php:60
+#: includes/i18n.php:146
 msgid "Heavy freezing rain"
 msgstr "Kraftig underkjølt regn"
 
-#: includes/i18n.php:61
+#: includes/i18n.php:147
 msgid "Light snowfall"
 msgstr "Lett snøfall"
 
-#: includes/i18n.php:62
+#: includes/i18n.php:148
 msgid "Moderate snowfall"
 msgstr "Moderat snøfall"
 
-#: includes/i18n.php:63
+#: includes/i18n.php:149
 msgid "Heavy snowfall"
 msgstr "Kraftig snøfall"
 
-#: includes/i18n.php:64 includes/providers.php:515
+#: includes/i18n.php:150 includes/providers.php:554
 msgid "Snow grains"
 msgstr "Snøkorn"
 
-#: includes/i18n.php:65
+#: includes/i18n.php:151
 msgid "Light rain showers"
 msgstr "Lett regnbyge"
 
-#: includes/i18n.php:66
+#: includes/i18n.php:152
 msgid "Moderate rain showers"
 msgstr "Moderate regnbyger"
 
-#: includes/i18n.php:67
+#: includes/i18n.php:153
 msgid "Violent rain showers"
 msgstr "Voldsomme regnbyger"
 
-#: includes/i18n.php:68
+#: includes/i18n.php:154
 msgid "Light snow showers"
 msgstr "Lette snøbyger"
 
-#: includes/i18n.php:69
+#: includes/i18n.php:155
 msgid "Heavy snow showers"
 msgstr "Kraftige snøbyger"
 
-#: includes/i18n.php:70 includes/providers.php:521
+#: includes/i18n.php:156 includes/providers.php:560
 msgid "Thunderstorm"
 msgstr "Tordenvær"
 
-#: includes/i18n.php:71
+#: includes/i18n.php:157
 msgid "Thunderstorm (slight hail)"
 msgstr "Tordenvær (lett hagl)"
 
-#: includes/i18n.php:72
+#: includes/i18n.php:158
 msgid "Thunderstorm (heavy hail)"
 msgstr "Tordenvær (kraftig hagl)"
 
@@ -1530,11 +2074,11 @@ msgstr "Tordenvær (kraftig hagl)"
 msgid "Content"
 msgstr "Innhold"
 
-#: includes/integrations/vc.php:16 blocks/spelhubben-weather/index.js:63
+#: includes/integrations/vc.php:16 blocks/spelhubben-weather/index.js:72
 msgid "Place (name)"
 msgstr "Sted (navn)"
 
-#: includes/integrations/vc.php:32 blocks/spelhubben-weather/index.js:84
+#: includes/integrations/vc.php:32 blocks/spelhubben-weather/index.js:93
 msgid "Layout"
 msgstr "Oppsett"
 
@@ -1542,7 +2086,8 @@ msgstr "Oppsett"
 msgid "Inline"
 msgstr "Inline"
 
-#: includes/integrations/vc.php:36 blocks/spelhubben-weather/index.js:11
+#: includes/integrations/vc.php:36 includes/presets.php:19
+#: blocks/spelhubben-weather/index.js:11 blocks/spelhubben-weather/index.js:52
 msgid "Compact"
 msgstr "Kompakt"
 
@@ -1566,16 +2111,16 @@ msgstr "f.eks. temp,vind,vind_dir,ikon"
 msgid "Units preset"
 msgstr "Forhåndsinnstilte enheter"
 
-#: includes/integrations/vc.php:61 blocks/spelhubben-weather/index.js:167
+#: includes/integrations/vc.php:61 blocks/spelhubben-weather/index.js:193
 msgid "Wind unit override"
 msgstr "Overstyring av vindenhet"
 
-#: includes/integrations/vc.php:64 blocks/spelhubben-weather/index.js:170
+#: includes/integrations/vc.php:64 blocks/spelhubben-weather/index.js:196
 msgid "(use preset)"
 msgstr "(bruk forhåndsinnstilling)"
 
 #: includes/integrations/vc.php:73 includes/integrations/vc.php:75
-#: includes/Widget/class-widget.php:267 blocks/spelhubben-weather/index.js:121
+#: includes/Widget/class-widget.php:289 blocks/spelhubben-weather/index.js:147
 msgid "Show map"
 msgstr "Vis kart"
 
@@ -1583,230 +2128,296 @@ msgstr "Vis kart"
 msgid "Set to \"daily\" to show daily forecast."
 msgstr "Sett til «daglig» for å vise daglig værmelding."
 
-#: includes/providers.php:31
+#: includes/map-diagnostics.php:9
+msgid "Interactive map started."
+msgstr "Interaktivt kart har startet."
+
+#: includes/map-diagnostics.php:15
+msgid ""
+"The visible map has not reported startup. Scripts may be delayed, "
+"unavailable or blocked."
+msgstr ""
+"Det synlige kartet har ikke rapportert oppstart. Skript kan være forsinket, "
+"utilgjengelige eller blokkert."
+
+#: includes/presets.php:14 includes/Widget/class-widget.php:268
+msgid "Default"
+msgstr "Standard"
+
+#: includes/presets.php:15 blocks/spelhubben-weather/index.js:48
+msgid "Light"
+msgstr "Lys"
+
+#: includes/presets.php:16 blocks/spelhubben-weather/index.js:49
+msgid "Dark"
+msgstr "Mørk"
+
+#: includes/presets.php:17 blocks/spelhubben-weather/index.js:50
+msgid "Neutral"
+msgstr "Nøytral"
+
+#: includes/presets.php:69 blocks/spelhubben-weather/index.js:39
+msgid "Mini"
+msgstr "Mini"
+
+#: includes/presets.php:70 blocks/spelhubben-weather/index.js:40
+msgid "Hero"
+msgstr "Hero"
+
+#: includes/presets.php:71 blocks/spelhubben-weather/index.js:41
+msgid "Sidebar"
+msgstr "Sidefelt"
+
+#: includes/presets.php:72 blocks/spelhubben-weather/index.js:42
+msgid "Dashboard"
+msgstr "Dashbord"
+
+#: includes/presets.php:73 blocks/spelhubben-weather/index.js:43
+msgid "Forecast strip"
+msgstr "Værmeldingsstripe"
+
+#: includes/providers.php:47
 msgid "Open-Meteo"
 msgstr "Open-Meteo"
 
-#: includes/providers.php:37 includes/providers.php:57
-#: includes/providers.php:87 includes/providers.php:97
+#: includes/providers.php:53 includes/providers.php:73
+#: includes/providers.php:103 includes/providers.php:113
 msgid "Global"
 msgstr "Global"
 
-#: includes/providers.php:41
+#: includes/providers.php:57
 msgid "SMHI"
 msgstr "SMHI"
 
-#: includes/providers.php:47
+#: includes/providers.php:63
 msgid "Sweden and nearby regions"
 msgstr "Sverige og nærliggende regioner"
 
-#: includes/providers.php:51
+#: includes/providers.php:67
 msgid "Yr (MET Norway)"
 msgstr "Yr (MET Norway)"
 
-#: includes/providers.php:61
+#: includes/providers.php:77
 msgid "MET Norway Nowcast"
 msgstr "MET Norway Nowcast"
 
-#: includes/providers.php:67
+#: includes/providers.php:83
 msgid "Nordic radar coverage"
 msgstr "Nordisk radardekning"
 
-#: includes/providers.php:71
+#: includes/providers.php:87
 msgid "FMI (Finland, Open Data)"
 msgstr "FMI (Finland, Open Data)"
 
-#: includes/providers.php:77
+#: includes/providers.php:93
 msgid "Finland and nearby regions"
 msgstr "Finland og nærliggende regioner"
 
-#: includes/providers.php:81
+#: includes/providers.php:97
 msgid "OpenWeatherMap"
 msgstr "OpenWeatherMap"
 
-#: includes/providers.php:91
+#: includes/providers.php:107
 msgid "WeatherAPI.com"
 msgstr "WeatherAPI.com"
 
-#: includes/providers.php:498 includes/providers.php:568
+#: includes/providers.php:537
 msgid "Clear sky"
 msgstr "Klar himmel"
 
-#: includes/providers.php:503
+#: includes/providers.php:542
 msgid "Depositing rime fog"
 msgstr "Avsetning av rimtåke"
 
-#: includes/providers.php:504
+#: includes/providers.php:543
 msgid "Drizzle: light"
 msgstr "Yrregn: lett"
 
-#: includes/providers.php:505
+#: includes/providers.php:544
 msgid "Drizzle: moderate"
 msgstr "Yr: moderat"
 
-#: includes/providers.php:506
+#: includes/providers.php:545
 msgid "Drizzle: dense"
 msgstr "Yr: tett"
 
-#: includes/providers.php:507
+#: includes/providers.php:546
 msgid "Rain: light"
 msgstr "Lett regn"
 
-#: includes/providers.php:508
+#: includes/providers.php:547
 msgid "Rain: moderate"
 msgstr "Regn: moderat"
 
-#: includes/providers.php:509
+#: includes/providers.php:548
 msgid "Rain: heavy"
 msgstr "Regn: kraftig"
 
-#: includes/providers.php:510
+#: includes/providers.php:549
 msgid "Freezing rain: light"
 msgstr "Underkjølt regn: lett"
 
-#: includes/providers.php:511
+#: includes/providers.php:550
 msgid "Freezing rain: heavy"
 msgstr "Underkjølt regn: kraftig"
 
-#: includes/providers.php:512
+#: includes/providers.php:551
 msgid "Snowfall: light"
 msgstr "Snøfall: lett"
 
-#: includes/providers.php:513
+#: includes/providers.php:552
 msgid "Snowfall: moderate"
 msgstr "Snøfall: moderat"
 
-#: includes/providers.php:514
+#: includes/providers.php:553
 msgid "Snowfall: heavy"
 msgstr "Snøfall: kraftig"
 
-#: includes/providers.php:516
+#: includes/providers.php:555
 msgid "Rain showers: slight"
 msgstr "Regnbyger: lett"
 
-#: includes/providers.php:517
+#: includes/providers.php:556
 msgid "Rain showers: moderate"
 msgstr "Regnbyger: moderat"
 
-#: includes/providers.php:518
+#: includes/providers.php:557
 msgid "Rain showers: violent"
 msgstr "Regnbyger: voldsomme"
 
-#: includes/providers.php:519
+#: includes/providers.php:558
 msgid "Snow showers: slight"
 msgstr "Snøbyger: lette"
 
-#: includes/providers.php:520
+#: includes/providers.php:559
 msgid "Snow showers: heavy"
 msgstr "Snøbyger: kraftig"
 
-#: includes/providers.php:522
+#: includes/providers.php:561
 msgid "Thunderstorm with slight hail"
 msgstr "Tordenvær med lett hagl"
 
-#: includes/providers.php:523
+#: includes/providers.php:562
 msgid "Thunderstorm with heavy hail"
 msgstr "Tordenvær med kraftig hagl"
 
-#: includes/providers.php:565
-msgid "Precipitation"
-msgstr "Nedbør"
-
-#: includes/providers.php:675
+#: includes/providers.php:717
 msgid "Missing API key"
 msgstr "Mangler API-nøkkel"
 
-#: includes/providers.php:676
+#: includes/providers.php:718
 msgid "No coverage"
 msgstr "Ingen dekning"
 
-#: includes/providers.php:677
+#: includes/providers.php:719
 msgid "Request failed"
 msgstr "Forespørselen mislyktes"
 
-#: includes/providers.php:678
+#: includes/providers.php:720
 msgid "No data"
 msgstr "Ingen data"
+
+#: includes/reviews.php:20 includes/reviews.php:69
+msgid "You do not have permission to dismiss this notice."
+msgstr "Du har ikke tilgang til å lukke denne meldingen."
+
+#: includes/reviews.php:41
+msgid "Thank you for a great year!"
+msgstr "Takk for et flott år!"
+
+#: includes/reviews.php:42
+msgid ""
+"Thank you for using Lumiri Weather. Every question, bug report, translation "
+"and idea has helped make it better. We wish you a happy new year with plenty "
+"of clear skies!"
+msgstr ""
+"Takk for at du bruker Lumiri Weather. Hvert spørsmål, hver feilrapport, "
+"oversettelse og idé har gjort det bedre. Vi ønsker deg et godt nytt år med "
+"masse klar himmel!"
+
+#: includes/reviews.php:46
+msgid "Thanks, close"
+msgstr "Takk, lukk"
+
+#: includes/reviews.php:61
+msgid "No thanks — do not show again"
+msgstr "Nei takk – ikke vis igjen"
 
 #: includes/Widget/class-widget.php:12
 msgid "Display current weather with an optional forecast."
 msgstr "Vis gjeldende vær med en valgfri værmelding."
 
 #. translators: %s: missing class name.
-#: includes/Widget/class-widget.php:123
+#: includes/Widget/class-widget.php:130
 #, php-format
 msgid "Could not load %s."
 msgstr "Kunne ikke laste %s."
 
-#: includes/Widget/class-widget.php:163
+#: includes/Widget/class-widget.php:173
 msgid "Title:"
 msgstr "Tittel:"
 
-#: includes/Widget/class-widget.php:170
+#: includes/Widget/class-widget.php:180
 msgid "Place (name):"
 msgstr "Sted (navn):"
 
-#: includes/Widget/class-widget.php:177
+#: includes/Widget/class-widget.php:187
 msgid "Coordinates (optional):"
 msgstr "Koordinater (valgfritt):"
 
-#: includes/Widget/class-widget.php:191
+#: includes/Widget/class-widget.php:201
 msgid "Show:"
 msgstr "Vise:"
 
-#: includes/Widget/class-widget.php:215
+#: includes/Widget/class-widget.php:225
 msgid "Choose which parts to display in the widget."
 msgstr "Velg hvilke deler som skal vises i widgeten."
 
-#: includes/Widget/class-widget.php:270
+#: includes/Widget/class-widget.php:292
 msgid "Map height (px):"
 msgstr "Karthøyde (px):"
 
-#: includes/Widget/class-widget.php:290 blocks/spelhubben-weather/index.js:140
+#: includes/Widget/class-widget.php:312 blocks/spelhubben-weather/index.js:166
 msgid "Animations"
 msgstr "Animasjoner"
 
-#: includes/Widget/class-widget.php:293
+#: includes/Widget/class-widget.php:315
 msgid "Forecast:"
 msgstr "Prognose:"
 
-#: includes/Widget/class-widget.php:297 blocks/spelhubben-weather/index.js:190
+#: includes/Widget/class-widget.php:319 blocks/spelhubben-weather/index.js:216
 msgid "None"
 msgstr "Ingen"
 
-#: includes/Widget/class-widget.php:298 blocks/spelhubben-weather/index.js:191
+#: includes/Widget/class-widget.php:320 blocks/spelhubben-weather/index.js:217
 msgid "Daily"
 msgstr "Daglig"
 
-#: includes/Widget/class-widget.php:302
+#: includes/Widget/class-widget.php:324
 msgid "Number of days (1–14):"
 msgstr "Antall dager (1–14):"
 
-#: includes/Widget/class-widget.php:315
+#: includes/Widget/class-widget.php:337
 msgid "Hours (3–24):"
 msgstr "Timer (3–24):"
 
-#: includes/Widget/class-widget.php:325
+#: includes/Widget/class-widget.php:347
 msgid "Show tides"
 msgstr "Vis tidevann"
 
-#: includes/Widget/class-widget.php:331 blocks/spelhubben-weather/index.js:145
-msgid "Show weather alerts"
-msgstr "Vis værvarsler"
-
-#: includes/Widget/class-widget.php:337
+#: includes/Widget/class-widget.php:359
 msgid "Show moon phase"
 msgstr "Vis månefase"
 
-#: includes/Widget/class-widget.php:343
+#: includes/Widget/class-widget.php:365
 msgid "Show moon in daily forecast"
 msgstr "Vis månen i den daglige værmeldingen"
 
-#: includes/Widget/class-widget.php:346
+#: includes/Widget/class-widget.php:368
 msgid "Wind unit:"
 msgstr "Vindenhet:"
 
-#: includes/Widget/class-widget.php:358
+#: includes/Widget/class-widget.php:380
 msgid "Extra CSS class:"
 msgstr "Ekstra CSS-klasse:"
 
@@ -1830,65 +2441,52 @@ msgstr "knt (knuter)"
 msgid "Auto"
 msgstr "Auto"
 
-#: blocks/spelhubben-weather/index.js:39
-msgid "Mini"
-msgstr "Mini"
-
-#: blocks/spelhubben-weather/index.js:40
-msgid "Hero"
-msgstr "Hero"
-
-#: blocks/spelhubben-weather/index.js:41
-msgid "Sidebar"
-msgstr "Sidefelt"
-
-#: blocks/spelhubben-weather/index.js:42
-msgid "Dashboard"
-msgstr "Dashbord"
-
-#: blocks/spelhubben-weather/index.js:43
-msgid "Forecast strip"
-msgstr "Værmeldingsstripe"
-
-#: blocks/spelhubben-weather/index.js:77
+#: blocks/spelhubben-weather/index.js:86
 msgid "Coordinates override place when set."
 msgstr "Koordinater overstyrer sted når de er angitt."
 
-#: blocks/spelhubben-weather/index.js:96
+#: blocks/spelhubben-weather/index.js:121
 msgid "Show fields"
 msgstr "Vis felt"
 
-#: blocks/spelhubben-weather/index.js:151
+#: blocks/spelhubben-weather/index.js:177
 msgid "Show tides (tidvatten)"
 msgstr "Vis tidevann"
 
-#: blocks/spelhubben-weather/index.js:154
-msgid "Requires tide support enabled in plugin settings. Provider and API key are configured under Settings → Lumiri Weather."
-msgstr "Krever at tidevannsstøtte er aktivert i plugin-innstillingene. Leverandør og API-nøkkel konfigureres under Innstillinger → Lumiri Weather."
+#: blocks/spelhubben-weather/index.js:180
+msgid ""
+"Requires tide support enabled in plugin settings. Provider and API key are "
+"configured under Settings → Lumiri Weather."
+msgstr ""
+"Krever at tidevannsstøtte er aktivert i plugin-innstillingene. Leverandør og "
+"API-nøkkel konfigureres under Innstillinger → Lumiri Weather."
 
-#: blocks/spelhubben-weather/index.js:176
+#: blocks/spelhubben-weather/index.js:202
 msgid "Date format (PHP date)"
 msgstr "Datoformat (PHP-dato)"
 
-#: blocks/spelhubben-weather/index.js:177
+#: blocks/spelhubben-weather/index.js:203
 msgid "Used for forecast labels (default: D j/n)"
 msgstr "Brukes for prognoseetiketter (standard: D j/n)"
 
-#: blocks/spelhubben-weather/index.js:187
+#: blocks/spelhubben-weather/index.js:213
 msgid "Type"
 msgstr "Type"
 
-#: blocks/spelhubben-weather/index.js:201
+#: blocks/spelhubben-weather/index.js:227
 msgid "Hours"
 msgstr "Timer"
 
-#: blocks/spelhubben-weather/index.js:208
+#: blocks/spelhubben-weather/index.js:234
 msgid "Days"
 msgstr "Dager"
 
-#: blocks/spelhubben-weather/index.js:221
-msgid "Lumiri Weather preview (ServerSideRender unavailable). Save/update to view."
-msgstr "Forhåndsvisning av Lumiri Weather (ServerSideRender utilgjengelig). Lagre/oppdater for visning."
+#: blocks/spelhubben-weather/index.js:247
+msgid ""
+"Lumiri Weather preview (ServerSideRender unavailable). Save/update to view."
+msgstr ""
+"Forhåndsvisning av Lumiri Weather (ServerSideRender utilgjengelig). Lagre/"
+"oppdater for visning."
 
 #: blocks/spelhubben-weather/block.json
 msgctxt "block title"
@@ -1897,8 +2495,12 @@ msgstr "Lumiri Weather"
 
 #: blocks/spelhubben-weather/block.json
 msgctxt "block description"
-msgid "Current weather and optional daily forecast with map, subtle animations, and multiple layouts."
-msgstr "Gjeldende vær og valgfritt dagsvarsel med kart, diskrete animasjoner og flere oppsett."
+msgid ""
+"Current weather and optional daily forecast with map, subtle animations, and "
+"multiple layouts."
+msgstr ""
+"Gjeldende vær og valgfritt dagsvarsel med kart, diskrete animasjoner og "
+"flere oppsett."
 
 #: blocks/spelhubben-weather/block.json
 msgctxt "block keyword"
@@ -1915,238 +2517,34 @@ msgctxt "block keyword"
 msgid "map"
 msgstr "kart"
 
-#: includes/class-assets.php
-msgid "Map location"
-msgstr "Kartposisjon"
-
-#: includes/class-assets.php
-msgid "Map coordinates are missing or invalid."
-msgstr "Kartkoordinatene mangler eller er ugyldige."
-
-#: includes/class-assets.php
-msgid "Interactive map is disabled for this weather block."
-msgstr "Interaktivt kart er deaktivert for denne værblokken."
-
-#: includes/class-assets.php
-msgid "OpenLayers could not initialize on this page."
-msgstr "OpenLayers kunne ikke starte på denne siden."
-
-#: includes/class-assets.php
-msgid "Leaflet could not initialize on this page."
-msgstr "Leaflet kunne ikke starte på denne siden."
-
-#: includes/class-assets.php
-msgid "No local interactive map engine was available."
-msgstr "Ingen lokal motor for interaktive kart var tilgjengelig."
-
-#: includes/map-diagnostics.php includes/class-renderer.php
-#: admin/page-performance.php
-msgid "Interactive map is unavailable or has not started. Use the location below."
-msgstr "Det interaktive kartet er utilgjengelig eller har ikke startet. Bruk stedsinformasjonen nedenfor."
-
-#: includes/map-diagnostics.php includes/class-renderer.php
-#: admin/page-performance.php
-msgid "Interactive map started."
-msgstr "Interaktivt kart har startet."
-
-#: includes/map-diagnostics.php includes/class-renderer.php
-#: admin/page-performance.php
-msgid "The visible map has not reported startup. Scripts may be delayed, unavailable or blocked."
-msgstr "Det synlige kartet har ikke rapportert oppstart. Skript kan være forsinket, utilgjengelige eller blokkert."
-
-#: includes/map-diagnostics.php includes/class-renderer.php
-#: admin/page-performance.php
-msgid "Last browser-reported engine"
-msgstr "Sist rapporterte motor fra nettleseren"
-
-#: includes/map-diagnostics.php includes/class-renderer.php
-#: admin/page-performance.php
-msgid "Not reported"
-msgstr "Ikke rapportert"
-
-#: includes/map-diagnostics.php includes/class-renderer.php
-#: admin/page-performance.php
-msgid "Latest reported map error"
-msgstr "Sist rapporterte kartfeil"
-
-#: includes/map-diagnostics.php includes/class-renderer.php
-#: admin/page-performance.php
-msgid "Latest browser report"
-msgstr "Siste nettleserrapport"
-
-#: includes/map-diagnostics.php includes/class-renderer.php
-#: admin/page-performance.php
-msgid "Reports come from administrator visits to the frontend, expire after seven days and may describe an instance-specific engine override. No report does not prove that maps work or fail. Cache or optimization rules may delay scripts; the exact blocking theme or plugin cannot be identified here."
-msgstr "Rapporter kommer fra administratorbesøk på nettstedet, utløper etter sju dager og kan gjelde et motorvalg for et enkelt kart. En manglende rapport beviser ikke at kart fungerer eller feiler. Hurtigbuffer- eller optimaliseringsregler kan forsinke skript; nøyaktig hvilket tema eller tillegg som blokkerer dem kan ikke identifiseres her."
-
-#: includes/class-panels.php:10
-msgid "Unavailable"
-msgstr "Ikke tilgjengelig"
-
-#: includes/class-panels.php:16 includes/class-block.php:146
-#: includes/Widget/class-widget.php:280 admin/page-shortcodes.php:55
-#: blocks/spelhubben-weather/index.js:111
-msgid "Sun and moon"
-msgstr "Sol og måne"
-
-#: includes/class-panels.php:19
-msgid "Midnight sun: the sun does not set on this date."
-msgstr "Midnattssol: solen går ikke ned denne datoen."
-
-#: includes/class-panels.php:19
-msgid "Polar night: the sun does not rise on this date."
-msgstr "Polarnatt: solen står ikke opp denne datoen."
-
-#: includes/class-panels.php:21
-msgid "Sun data is unavailable for this location."
-msgstr "Soldata er ikke tilgjengelige for dette stedet."
-
-#: includes/class-panels.php:24
-msgid "Sunrise"
-msgstr "Soloppgang"
-
-#: includes/class-panels.php:25
-msgid "Sunset"
-msgstr "Solnedgang"
-
-#: includes/class-panels.php:26
-msgid "Day length"
-msgstr "Daglengde"
-
-#: includes/class-panels.php:28
-msgid "%1$d h %2$d min"
-msgstr "%1$d t %2$d min"
-
-#: includes/class-panels.php:30
-msgid "Moon phase"
-msgstr "Månefase"
-
-#: includes/class-panels.php:31
-msgid "Next major moon phase (approx.)"
-msgstr "Neste hovedmånefase (omtrentlig)"
-
-#: includes/class-panels.php:35
-msgid "Times use the site timezone: %s. Moon phase dates are estimates."
-msgstr "Tidene vises i nettstedets tidssone: %s. Datoer for månefaser er anslag."
-
-#: includes/class-panels.php:47 includes/Widget/class-widget.php:280
-#: admin/page-shortcodes.php:56 blocks/spelhubben-weather/index.js:116
-msgid "Forecast insights"
-msgstr "Værinnsikt"
-
-#: includes/class-panels.php:50
-msgid "Not enough reliable hourly data to calculate an insight."
-msgstr "Det finnes ikke nok pålitelige timedata til å beregne værinnsikt."
-
-#: includes/class-panels.php:54
-msgid "Longest mostly dry period in the forecast: %1$s–%2$s."
-msgstr "Lengste for det meste tørre periode i varselet: %1$s–%2$s."
-
-#: includes/class-panels.php:57
-msgid "Strongest wind in the forecast: %1$s, about %2$s."
-msgstr "Sterkest vind i varselet: %1$s, omtrent %2$s."
-
-#: includes/class-panels.php:60
-msgid "Rain is forecast later, from %s."
-msgstr "Regn er varslet senere, fra %s."
-
-#: includes/class-panels.php:63
-msgid "Based on the next available forecast hours, not a guarantee. Mostly dry means less than 0.1 mm per hour."
-msgstr "Basert på de neste tilgjengelige varseltimene, ingen garanti. For det meste tørt betyr mindre enn 0,1 mm per time."
-
-#: includes/presets.php:14 includes/Widget/class-widget.php:267
-msgid "Default"
-msgstr "Standard"
-
-#: includes/presets.php:15 blocks/spelhubben-weather/index.js:48
-msgid "Light"
-msgstr "Lys"
-
-#: includes/presets.php:16 blocks/spelhubben-weather/index.js:49
-msgid "Dark"
-msgstr "Mørk"
-
-#: includes/presets.php:17 blocks/spelhubben-weather/index.js:50
-msgid "Neutral"
-msgstr "Nøytral"
-
-#: includes/class-block.php:136
-msgid "Weather card"
-msgstr "Værkort"
-
-#: includes/class-block.php:141
-msgid "Forecast row"
-msgstr "Varselrad"
-
-#: includes/class-renderer.php:414
-msgid "Hourly forecast, scroll for more hours"
-msgstr "Timevarsel, rull for flere timer"
-
-#: includes/Widget/class-widget.php:273 admin/page-shortcodes.php:236
-#: blocks/spelhubben-weather/index.js:105
-msgid "Style preset"
-msgstr "Stilprofil"
-
-#: admin/page-shortcodes.php:343
-msgid "Comma-separated extra features. Supported: moon, moon_daily, tides, astro, insights"
-msgstr "Kommaseparerte ekstrafunksjoner. Støttes: moon, moon_daily, tides, astro, insights"
-
-#: includes/reviews.php admin/page-settings.php
-msgid "Current weather and forecasts with smart maps, sun and moon information, forecast insights, layouts and style presets. Supports shortcodes, Gutenberg blocks and patterns, and classic widgets."
-msgstr "Gjeldende vær og varsler med smarte kart, sol- og måneinformasjon, værinnsikt, oppsett og stilprofiler. Støtter kortkoder, Gutenberg-blokker og blokkmønstre samt klassiske widgeter."
-
-#: includes/reviews.php admin/page-settings.php
-msgid "Share your experience"
-msgstr "Del din opplevelse"
-
-#: includes/reviews.php admin/page-settings.php
-msgid "Have you tried Lumiri Weather? We would appreciate an honest rating or review on WordPress.org. Your feedback helps us improve the plugin."
-msgstr "Har du prøvd Lumiri Weather? Vi setter pris på en ærlig vurdering eller omtale på WordPress.org. Tilbakemeldingen din hjelper oss å forbedre utvidelsen."
-
-#: includes/reviews.php admin/page-settings.php
-msgid "Leave a review"
-msgstr "Skriv en omtale"
-
-#: includes/reviews.php admin/page-settings.php
-msgid "No thanks — do not show again"
-msgstr "Nei takk – ikke vis igjen"
-
-#: includes/reviews.php admin/page-settings.php
-msgid "You do not have permission to dismiss this notice."
-msgstr "Du har ikke tilgang til å lukke denne meldingen."
-
+#: blocks/spelhubben-weather/block.json
 msgctxt "block keyword"
 msgid "lumiri"
 msgstr "lumiri"
 
+#: blocks/spelhubben-weather/block.json
 msgctxt "block keyword"
 msgid "spelhubben"
 msgstr "spelhubben"
 
-#. translators: %s: former plugin name, "Spelhubben Weather".
-#, php-format
-msgid "Formerly %s"
-msgstr "Tidligere %s"
+#~ msgid "Tides (tidvatten)"
+#~ msgstr "Tidevann"
 
-#: admin/admin.php
-msgid "The file is not a settings export."
-msgstr "Filen er ikke en innstillingseksport."
+#~ msgid "Comma-separated extra features. Supported: moon, moon_daily, tides"
+#~ msgstr ""
+#~ "Kommaseparerte ekstrafunksjoner. Støttet: moon, moon_daily, tidevann"
 
-#: admin/page-settings.php
-msgid "Include API keys, tokens and contact details"
-msgstr "Inkluder API-nøkler, tokener og kontaktinformasjon"
-
-#: admin/page-settings.php
-msgid "Only for moving settings to a site you control. Anyone who gets the file can use your API keys. Importing keeps the API keys already saved on a site when the file does not contain them."
-msgstr "Bare for å flytte innstillinger til et nettsted du selv kontrollerer. Alle som får filen, kan bruke API-nøklene dine. Ved import beholdes API-nøkler som allerede er lagret på nettstedet, hvis filen ikke inneholder dem."
-
-#~ msgid "Enable the Leaflet map to show station locations and interactive maps."
-#~ msgstr "Aktivera broschyrkartan för att visa stationsplatser och interaktiva kartor."
+#~ msgid ""
+#~ "Enable the Leaflet map to show station locations and interactive maps."
+#~ msgstr ""
+#~ "Aktivera broschyrkartan för att visa stationsplatser och interaktiva "
+#~ "kartor."
 
 #~ msgid "openmeteo,smhi,yr,metno_nowcast (comma-separated)"
 #~ msgstr "openmeteo,smhi,yr,metno_nowcast (kommaseparert)"
 
-#~ msgid "The attribution is locked to comply with OpenStreetMap/ODbL requirements."
+#~ msgid ""
+#~ "The attribution is locked to comply with OpenStreetMap/ODbL requirements."
 #~ msgstr "Attribusjonen er låst for å overholde OpenStreetMap/ODbL-kravene."
 
 #~ msgid "Comma-separated: temp,wind,icon"
@@ -2175,127 +2573,3 @@ msgstr "Bare for å flytte innstillinger til et nettsted du selv kontrollerer. A
 
 #~ msgid "legacy"
 #~ msgstr "legacy"
-
-#: admin/page-setup.php
-msgid "%s needs an API key"
-msgstr "%s trenger en API-nøkkel"
-
-#: admin/page-setup.php
-msgid "At least one weather provider is enabled"
-msgstr "Minst én værleverandør er aktivert"
-
-#: admin/page-setup.php
-msgid "Block: edit a page, click Add block and search for \"Lumiri Weather\"."
-msgstr "Blokk: rediger en side, klikk på Legg til blokk og søk etter «Lumiri Weather»."
-
-#: admin/page-setup.php
-msgid "Contact for Yr / MET Norway is empty"
-msgstr "Kontaktinformasjon for Yr / MET Norge er tom"
-
-#: admin/page-setup.php
-msgid "Enable a provider under Providers below. Open-Meteo, SMHI and Yr need no API key."
-msgstr "Aktiver en leverandør under Leverandører nedenfor. Open-Meteo, SMHI og Yr trenger ingen API-nøkkel."
-
-#: admin/page-setup.php
-msgid "Everything the plugin needs is in place."
-msgstr "Alt utvidelsen trenger er på plass."
-
-#: admin/page-setup.php
-msgid "Fix the items marked below so the weather can be shown."
-msgstr "Rett punktene som er merket nedenfor, slik at været kan vises."
-
-#: admin/page-setup.php
-msgid "Get started"
-msgstr "Kom i gang"
-
-#: admin/page-setup.php
-msgid "Getting started & requirements"
-msgstr "Kom i gang og krav"
-
-#: admin/page-setup.php
-msgid "Good to know: maps need no API key, but visitors load map tiles from OpenStreetMap. If you use a caching or optimization plugin, clear its cache after changing settings. Your theme must call wp_footer() for scripts to load."
-msgstr "Greit å vite: kart trenger ingen API-nøkkel, men besøkende laster kartfliser fra OpenStreetMap. Hvis du bruker en hurtigbuffer- eller optimaliseringsutvidelse, tøm hurtigbufferen etter at du har endret innstillinger. Temaet må kalle wp_footer() for at skript skal lastes."
-
-#: admin/page-setup.php
-msgid "MET Norway asks API users to identify themselves. Enter an email or website URL in \"Yr contact\" to avoid being rate limited."
-msgstr "MET Norge ber API-brukere om å identifisere seg. Oppgi en e-postadresse eller nettadresse i «Yr-kontakt» for å unngå begrensning av antall forespørsler."
-
-#: admin/page-setup.php
-msgid "No default place set"
-msgstr "Ingen standardplass er angitt"
-
-#: admin/page-setup.php
-msgid "Open the settings to check the requirements, pick your place and providers, and see how to add the weather to your site."
-msgstr "Åpne innstillingene for å kontrollere kravene, velge sted og leverandører og se hvordan du legger til været på nettstedet."
-
-#: admin/page-setup.php
-msgid "Open-Meteo, SMHI, Yr, MET Nowcast and FMI need no API key."
-msgstr "Open-Meteo, SMHI, Yr, MET Nowcast og FMI trenger ingen API-nøkkel."
-
-#: admin/page-setup.php
-msgid "PHP %s"
-msgstr "PHP %s"
-
-#: admin/page-setup.php
-msgid "Requires PHP 7.4 or newer."
-msgstr "Krever PHP 7.4 eller nyere."
-
-#: admin/page-setup.php
-msgid "Requires WordPress 6.8 or newer."
-msgstr "Krever WordPress 6.8 eller nyere."
-
-#: admin/page-setup.php
-msgid "Server can reach weather services"
-msgstr "Serveren kan nå værtjenester"
-
-#: admin/page-setup.php
-msgid "Set a default place, or always give place or lat/lon in the block, shortcode or widget."
-msgstr "Angi et standardsted, eller oppgi alltid sted eller lat/lon i blokken, kortkoden eller widgeten."
-
-#: admin/page-setup.php
-msgid "Shortcode: paste <code>[lumiri_weather place=\"Stockholm\"]</code> in a page, post or text widget."
-msgstr "Kortkode: lim inn <code>[lumiri_weather place=\"Stockholm\"]</code> på en side, i et innlegg eller i en tekstwidget."
-
-#: admin/page-setup.php
-msgid "Show the weather on your site"
-msgstr "Vis været på nettstedet ditt"
-
-#: admin/page-setup.php
-msgid "Lumiri Weather is installed."
-msgstr "Lumiri Weather er installert."
-
-#: admin/page-setup.php
-msgid "The plugin requires PHP 7.4 or newer. Ask your host to upgrade PHP."
-msgstr "Utvidelsen krever PHP 7.4 eller nyere. Be vertstjenesten oppgradere PHP."
-
-#: admin/page-setup.php
-msgid "The plugin requires WordPress 6.8 or newer."
-msgstr "Utvidelsen krever WordPress 6.8 eller nyere."
-
-#: admin/page-setup.php
-msgid "The provider is enabled but no API key is saved, so it is skipped. Add the key or disable the provider."
-msgstr "Leverandøren er aktivert, men ingen API-nøkkel er lagret, så den hoppes over. Legg til nøkkelen eller deaktiver leverandøren."
-
-#: admin/page-setup.php
-msgid "WP_HTTP_BLOCK_EXTERNAL is enabled, which blocks all weather requests. Allow the provider hosts via WP_ACCESSIBLE_HOSTS or disable the block."
-msgstr "WP_HTTP_BLOCK_EXTERNAL er aktivert og blokkerer alle værforespørsler. Tillat leverandørenes verter via WP_ACCESSIBLE_HOSTS, eller deaktiver blokkeringen."
-
-#: admin/page-setup.php
-msgid "Weather data is fetched from your server, so it needs outgoing HTTPS access (firewalls may block it)."
-msgstr "Værdata hentes fra serveren din, som derfor trenger utgående HTTPS-tilgang (brannmurer kan blokkere den)."
-
-#: admin/page-setup.php
-msgid "Widget: go to Appearance → Widgets and add \"Lumiri Weather\" to a sidebar."
-msgstr "Widget: gå til Utseende → Widgeter og legg til «Lumiri Weather» i et sidefelt."
-
-#: admin/page-setup.php
-msgid "WordPress %s"
-msgstr "WordPress %s"
-
-#: includes/class-renderer.php:222
-msgid "Lumiri Weather threshold alert"
-msgstr "Terskelvarsel fra Lumiri Weather"
-
-#: includes/class-renderer.php
-msgid "Swipe or scroll for more hours"
-msgstr "Sveip eller rull for flere timer"

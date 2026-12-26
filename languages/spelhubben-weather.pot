@@ -1,504 +1,519 @@
-# Copyright (C) 2026 Spelhubben
+# Copyright (C) 2026 Lumiri
 # This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Lumiri Weather 2.1.6\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/spelhubben-weather\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-09-07T13:50:22+00:00\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
+"POT-Creation-Date: 2026-12-26T14:56:34+00:00\n"
+"Project-Id-Version: Lumiri Weather 2.3.1\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/spelhubben-weather\n"
 "X-Domain: spelhubben-weather\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
-#: spelhubben-weather.php
-#: admin/admin.php:277
-#: admin/admin.php:278
-#: includes/class-block.php:115
+#: spelhubben-weather.php:3
+#: admin/admin.php:308
+#: admin/admin.php:309
+#: includes/class-block.php:117
 #: includes/integrations/vc.php:9
 #: includes/Widget/class-widget.php:19
 msgid "Lumiri Weather"
 msgstr ""
 
 #. Description of the plugin
-#: spelhubben-weather.php
+#: spelhubben-weather.php:4
 msgid "Current weather and forecasts with smart maps, sun and moon information, forecast insights, layouts and style presets. Supports shortcodes, Gutenberg blocks and patterns, and classic widgets."
 msgstr ""
 
 #. Author of the plugin
-#: spelhubben-weather.php
+#: spelhubben-weather.php:6
+#: includes/presets.php:18
+#: blocks/spelhubben-weather/index.js:51
 msgid "Lumiri"
 msgstr ""
 
-#: admin/admin.php:68
+#: admin/admin.php:69
 msgid "Copied!"
 msgstr ""
 
-#: admin/admin.php:69
-#: admin/page-shortcodes.php:113
-#: admin/page-shortcodes.php:125
-#: admin/page-shortcodes.php:153
+#: admin/admin.php:70
+#: admin/page-shortcodes.php:117
+#: admin/page-shortcodes.php:129
+#: admin/page-shortcodes.php:157
 msgid "Copy"
 msgstr ""
 
-#: admin/admin.php:70
-#: admin/page-shortcodes.php:159
+#: admin/admin.php:71
+#: admin/page-shortcodes.php:163
 msgid "Expand"
 msgstr ""
 
-#: admin/admin.php:71
+#: admin/admin.php:72
 msgid "Collapse"
 msgstr ""
 
-#: admin/admin.php:72
+#: admin/admin.php:73
 msgid "Rendering…"
 msgstr ""
 
-#: admin/admin.php:73
-#: admin/page-performance.php:104
-#: admin/page-performance.php:105
-#: includes/providers.php:666
+#: admin/admin.php:74
+#: admin/page-performance.php:107
+#: admin/page-performance.php:108
+#: includes/providers.php:716
 msgid "OK"
 msgstr ""
 
-#: admin/admin.php:74
+#: admin/admin.php:75
 msgid "Failed"
 msgstr ""
 
-#: admin/admin.php:75
+#: admin/admin.php:76
 msgid "Preview failed"
 msgstr ""
 
-#: admin/admin.php:78
-#: admin/page-settings.php:113
+#: admin/admin.php:79
+#: admin/page-settings.php:119
 msgid "Show HTML"
 msgstr ""
 
-#: admin/admin.php:79
+#: admin/admin.php:80
 msgid "Hide HTML"
 msgstr ""
 
-#: admin/admin.php:82
-#: admin/page-settings.php:116
+#: admin/admin.php:83
+#: admin/page-settings.php:122
 msgid "Check attribution"
 msgstr ""
 
-#: admin/admin.php:83
+#: admin/admin.php:84
 msgid "Checking…"
 msgstr ""
 
 #. translators: %s: URL where attribution was found
-#: admin/admin.php:85
+#: admin/admin.php:86
 #, php-format
 msgid "Attribution found on %s"
 msgstr ""
 
-#: admin/admin.php:86
+#: admin/admin.php:87
 msgid "Attribution not found on recent pages"
 msgstr ""
 
-#: admin/admin.php:87
+#: admin/admin.php:88
 msgid "Check failed"
 msgstr ""
 
-#: admin/admin.php:118
-#: admin/admin.php:145
-#: admin/admin.php:373
+#: admin/admin.php:119
+#: admin/admin.php:170
+#: admin/admin.php:404
 msgid "Insufficient permissions."
 msgstr ""
 
-#: admin/admin.php:153
-#: admin/admin.php:164
+#: admin/admin.php:155
 msgid "No file uploaded."
 msgstr ""
 
-#: admin/admin.php:170
+#: admin/admin.php:156
 msgid "Invalid upload."
 msgstr ""
 
-#: admin/admin.php:178
+#: admin/admin.php:157
 msgid "Invalid file type."
 msgstr ""
 
-#: admin/admin.php:183
+#: admin/admin.php:158
 msgid "Upload failed."
 msgstr ""
 
-#: admin/admin.php:189
+#: admin/admin.php:159
 msgid "Invalid file size."
 msgstr ""
 
-#: admin/admin.php:195
+#: admin/admin.php:160
 msgid "Could not read file."
 msgstr ""
 
-#: admin/admin.php:201
+#: admin/admin.php:161
 msgid "Invalid JSON."
 msgstr ""
 
-#: admin/admin.php:289
-#: admin/admin.php:290
-#: includes/class-plugin.php:103
+#: admin/admin.php:162
+msgid "The file is not a settings export."
+msgstr ""
+
+#: admin/admin.php:320
+#: admin/admin.php:321
+#: includes/class-plugin.php:107
 msgid "Settings"
 msgstr ""
 
-#: admin/admin.php:299
-#: admin/admin.php:300
-#: admin/page-settings.php:142
+#: admin/admin.php:330
+#: admin/admin.php:331
+#: admin/page-settings.php:148
 msgid "Alerts"
 msgstr ""
 
-#: admin/admin.php:309
-#: admin/admin.php:310
-#: admin/page-settings.php:141
+#: admin/admin.php:340
+#: admin/admin.php:341
+#: admin/page-settings.php:147
 msgid "Shortcodes"
 msgstr ""
 
-#: admin/admin.php:319
-#: admin/admin.php:320
-#: admin/page-settings.php:143
+#: admin/admin.php:350
+#: admin/admin.php:351
+#: admin/page-settings.php:149
 msgid "Performance"
 msgstr ""
 
-#: admin/admin.php:342
+#: admin/admin.php:373
 msgid "Default settings"
 msgstr ""
 
-#: admin/admin.php:344
+#: admin/admin.php:375
 msgid "Default place"
 msgstr ""
 
-#: admin/admin.php:345
-#: admin/admin.php:585
+#: admin/admin.php:376
+#: admin/admin.php:618
 msgid "Cache TTL (minutes)"
 msgstr ""
 
-#: admin/admin.php:346
+#: admin/admin.php:377
 msgid "Default fields"
 msgstr ""
 
-#: admin/admin.php:347
+#: admin/admin.php:378
 msgid "Default layout"
 msgstr ""
 
-#: admin/admin.php:348
+#: admin/admin.php:379
 msgid "Show map by default"
 msgstr ""
 
-#: admin/admin.php:349
-#: blocks/spelhubben-weather/index.js:126
+#: admin/admin.php:380
+#: blocks/spelhubben-weather/index.js:152
 msgid "Map height (px)"
 msgstr ""
 
-#: admin/admin.php:350
-#: blocks/spelhubben-weather/index.js:134
+#: admin/admin.php:381
+#: blocks/spelhubben-weather/index.js:160
 msgid "Map engine"
 msgstr ""
 
-#: admin/admin.php:351
+#: admin/admin.php:382
 msgid "Icon style"
 msgstr ""
 
-#: admin/admin.php:352
+#: admin/admin.php:383
 msgid "Data providers"
 msgstr ""
 
-#: admin/admin.php:353
+#: admin/admin.php:384
 msgid "Yr contact/UA"
 msgstr ""
 
-#: admin/admin.php:358
-#: admin/page-shortcodes.php:289
-#: blocks/spelhubben-weather/index.js:159
+#: admin/admin.php:386
+#: admin/page-shortcodes.php:207
+#: includes/class-renderer.php:413
+msgid "Tides"
+msgstr ""
+
+#: admin/admin.php:389
+#: admin/page-shortcodes.php:303
+#: blocks/spelhubben-weather/index.js:185
 msgid "Units & format"
 msgstr ""
 
-#: admin/admin.php:359
-#: blocks/spelhubben-weather/index.js:90
-#: blocks/spelhubben-weather/index.js:161
+#: admin/admin.php:390
+#: blocks/spelhubben-weather/index.js:99
+#: blocks/spelhubben-weather/index.js:187
 msgid "Preset"
 msgstr ""
 
-#: admin/admin.php:360
+#: admin/admin.php:391
 msgid "Overrides (optional)"
 msgstr ""
 
-#: admin/admin.php:361
+#: admin/admin.php:392
 msgid "Date format (PHP)"
 msgstr ""
 
-#: admin/admin.php:362
+#: admin/admin.php:393
 msgid "Tide provider"
 msgstr ""
 
-#: admin/admin.php:364
+#: admin/admin.php:395
 msgid "Tide admin UI"
 msgstr ""
 
-#: admin/admin.php:394
-#: blocks/spelhubben-weather/index.js:66
+#: admin/admin.php:427
+#: blocks/spelhubben-weather/index.js:75
 msgid "e.g. Stockholm"
 msgstr ""
 
-#: admin/admin.php:408
+#: admin/admin.php:441
 msgid "How long weather data is cached (transients)."
 msgstr ""
 
-#: admin/admin.php:415
-#: includes/Widget/class-widget.php:194
-#: blocks/spelhubben-weather/index.js:98
+#: admin/admin.php:448
+#: includes/Widget/class-widget.php:204
+#: blocks/spelhubben-weather/index.js:123
 msgid "Temperature"
 msgstr ""
 
-#: admin/admin.php:416
-#: includes/Widget/class-widget.php:195
-#: blocks/spelhubben-weather/index.js:99
+#: admin/admin.php:449
+#: includes/Widget/class-widget.php:205
+#: blocks/spelhubben-weather/index.js:124
 msgid "Wind speed"
 msgstr ""
 
-#: admin/admin.php:417
-#: includes/Widget/class-widget.php:196
-#: blocks/spelhubben-weather/index.js:100
+#: admin/admin.php:450
+#: includes/Widget/class-widget.php:206
+#: blocks/spelhubben-weather/index.js:125
 msgid "Wind direction"
 msgstr ""
 
-#: admin/admin.php:418
-#: includes/Widget/class-widget.php:197
-#: blocks/spelhubben-weather/index.js:101
+#: admin/admin.php:451
+#: includes/Widget/class-widget.php:207
+#: blocks/spelhubben-weather/index.js:126
 msgid "Weather icon"
 msgstr ""
 
-#: admin/admin.php:433
+#: admin/admin.php:466
 msgid "Choose which fields to show by default."
 msgstr ""
 
-#: admin/admin.php:439
+#: admin/admin.php:472
 msgctxt "layout label"
 msgid "Inline"
 msgstr ""
 
-#: admin/admin.php:440
+#: admin/admin.php:473
 msgctxt "layout label"
 msgid "Compact"
 msgstr ""
 
-#: admin/admin.php:441
+#: admin/admin.php:474
 msgctxt "layout label"
 msgid "Card"
 msgstr ""
 
-#: admin/admin.php:442
+#: admin/admin.php:475
 msgctxt "layout label"
 msgid "Detailed"
 msgstr ""
 
-#: admin/admin.php:461
+#: admin/admin.php:494
 msgid "Enable map as default."
 msgstr ""
 
-#: admin/admin.php:476
+#: admin/admin.php:509
 msgid "Auto (OpenLayers first, Leaflet legacy fallback)"
 msgstr ""
 
-#: admin/admin.php:477
+#: admin/admin.php:510
 #: blocks/spelhubben-weather/index.js:32
 msgid "OpenLayers"
 msgstr ""
 
-#: admin/admin.php:478
+#: admin/admin.php:511
 #: blocks/spelhubben-weather/index.js:33
 msgid "Leaflet legacy"
 msgstr ""
 
-#: admin/admin.php:479
+#: admin/admin.php:512
 #: blocks/spelhubben-weather/index.js:34
 msgid "Static fallback"
 msgstr ""
 
-#: admin/admin.php:491
+#: admin/admin.php:524
 msgid "Auto uses the new OpenLayers engine first and falls back to legacy Leaflet or a static map status if an engine is unavailable."
 msgstr ""
 
-#: admin/admin.php:497
+#: admin/admin.php:530
 msgid "Classic"
 msgstr ""
 
-#: admin/admin.php:498
+#: admin/admin.php:531
 msgid "Modern Flat"
 msgstr ""
 
-#: admin/admin.php:499
+#: admin/admin.php:532
 msgid "Modern Gradient"
 msgstr ""
 
-#: admin/admin.php:500
+#: admin/admin.php:533
 msgid "Modern 2026"
 msgstr ""
 
-#: admin/admin.php:501
+#: admin/admin.php:534
 msgid "Modern 3D"
 msgstr ""
 
-#: admin/admin.php:513
+#: admin/admin.php:546
 msgid "Choose your preferred weather icon theme."
 msgstr ""
 
-#: admin/admin.php:528
+#: admin/admin.php:561
 msgid "OpenWeatherMap and WeatherAPI require API keys and are disabled by default on fresh installs. Keys are stored server-side and never exposed to frontend visitors."
 msgstr ""
 
-#: admin/admin.php:531
+#: admin/admin.php:564
 msgid "OpenWeatherMap API key"
 msgstr ""
 
-#: admin/admin.php:536
+#: admin/admin.php:569
 msgid "WeatherAPI key"
 msgstr ""
 
-#: admin/admin.php:547
+#: admin/admin.php:580
 msgid "Recommended by MET Norway: include an email or URL in your User-Agent."
 msgstr ""
 
-#: admin/admin.php:556
+#: admin/admin.php:589
 msgid "Enable tide data (experimental)."
 msgstr ""
 
-#: admin/admin.php:558
+#: admin/admin.php:591
 msgid "Tide data requires a provider or a custom API endpoint. Some providers may require an API key and/or paid plan."
 msgstr ""
 
-#: admin/admin.php:567
+#: admin/admin.php:600
 msgid "Tide provider settings are hidden. Enable \"Tide admin UI\" to configure."
 msgstr ""
 
-#: admin/admin.php:573
+#: admin/admin.php:606
 msgid "WorldTides (global, often paid)"
 msgstr ""
 
-#: admin/admin.php:574
+#: admin/admin.php:607
 msgid "NOAA Tides (US only)"
 msgstr ""
 
-#: admin/admin.php:575
-#: admin/admin.php:582
+#: admin/admin.php:608
+#: admin/admin.php:615
 msgid "Custom endpoint"
 msgstr ""
 
-#: admin/admin.php:577
+#: admin/admin.php:610
 msgid "Choose a tide provider or use a custom API endpoint."
 msgstr ""
 
-#: admin/admin.php:579
+#: admin/admin.php:612
 msgid "API key (if required)"
 msgstr ""
 
 #. translators: 1: WorldTides URL, 2: NOAA Tides & Currents API URL.
-#: admin/admin.php:590
+#: admin/admin.php:623
 #, php-format
 msgid "Need an API key? See <a href=\"%1$s\" target=\"_blank\" rel=\"noopener noreferrer\">WorldTides</a> (commercial) or NOAA docs for US stations: <a href=\"%2$s\" target=\"_blank\" rel=\"noopener noreferrer\">NOAA Tides & Currents API</a>."
 msgstr ""
 
-#: admin/admin.php:602
+#: admin/admin.php:635
 msgid "Show tide examples & notices in admin (for testing)"
 msgstr ""
 
-#: admin/admin.php:604
+#: admin/admin.php:637
 msgid "Toggle visibility of experimental tide UI elements in the admin pages. Useful to hide notices/examples while testing with selected users."
 msgstr ""
 
-#: admin/admin.php:610
+#: admin/admin.php:643
 #: includes/integrations/vc.php:53
 #: blocks/spelhubben-weather/index.js:17
 msgid "Metric (°C, m/s, mm)"
 msgstr ""
 
-#: admin/admin.php:611
+#: admin/admin.php:644
 #: includes/integrations/vc.php:54
 #: blocks/spelhubben-weather/index.js:18
 msgid "Metric (°C, km/h, mm)"
 msgstr ""
 
-#: admin/admin.php:612
+#: admin/admin.php:645
 #: includes/integrations/vc.php:55
 #: blocks/spelhubben-weather/index.js:19
 msgid "Metric (°C, knt, mm)"
 msgstr ""
 
-#: admin/admin.php:613
+#: admin/admin.php:646
 #: includes/integrations/vc.php:56
 #: blocks/spelhubben-weather/index.js:20
 msgid "Imperial (°F, mph, in)"
 msgstr ""
 
-#: admin/admin.php:631
+#: admin/admin.php:664
 msgid "Temp unit"
 msgstr ""
 
-#: admin/admin.php:636
+#: admin/admin.php:669
 msgid "Wind unit"
 msgstr ""
 
-#: admin/admin.php:641
+#: admin/admin.php:674
 msgid "Precip unit"
 msgstr ""
 
-#: admin/admin.php:652
+#: admin/admin.php:685
 msgid "Used for forecast day labels."
 msgstr ""
 
-#: admin/page-alerts.php:21
+#. translators: %s: former plugin name, "Spelhubben Weather".
+#: admin/admin.php:787
+#, php-format
+msgid "Formerly %s"
+msgstr ""
+
+#: admin/page-alerts.php:40
 msgid "Alert settings saved."
 msgstr ""
 
-#: admin/page-alerts.php:38
+#: admin/page-alerts.php:59
 msgid "Lumiri Weather – Alerts"
 msgstr ""
 
-#: admin/page-alerts.php:39
+#: admin/page-alerts.php:60
 msgid "Lumiri Weather generates alerts from weather data and the thresholds below. Check your local weather authority for official warnings."
 msgstr ""
 
 #. translators: %s: place name, e.g. "Stockholm"
-#: admin/page-alerts.php:48
+#: admin/page-alerts.php:69
 #, php-format
 msgid "Current Alerts for %s"
 msgstr ""
 
-#: admin/page-alerts.php:55
+#: admin/page-alerts.php:76
 msgid "No threshold alerts for this location."
 msgstr ""
 
-#: admin/page-alerts.php:77
+#: admin/page-alerts.php:98
 msgid "How it works"
 msgstr ""
 
-#: admin/page-alerts.php:79
+#: admin/page-alerts.php:100
 msgid "An alert appears when temperature, wind speed, or precipitation crosses a configured threshold."
 msgstr ""
 
-#: admin/page-alerts.php:81
+#: admin/page-alerts.php:102
 msgid "Extreme Cold:"
 msgstr ""
 
 #. translators: %s: temperature with unit, e.g. "-20°C"
 #. translators: %s: temperature with unit, e.g. "0°C"
-#: admin/page-alerts.php:81
-#: admin/page-alerts.php:82
+#: admin/page-alerts.php:102
+#: admin/page-alerts.php:103
 #, php-format
 msgid "Below %s"
 msgstr ""
 
-#. translators: %s: temperature with unit, e.g. "-20°C"
-#: admin/page-alerts.php:82
+#: admin/page-alerts.php:103
 msgid "Freezing:"
 msgstr ""
 
-#. translators: %s: temperature with unit, e.g. "0°C"
-#: admin/page-alerts.php:83
+#: admin/page-alerts.php:104
 msgid "Extreme Heat:"
 msgstr ""
 
@@ -506,142 +521,145 @@ msgstr ""
 #. translators: %s: wind speed with unit, e.g. "25 m/s"
 #. translators: %s: wind speed with unit, e.g. "15 m/s"
 #. translators: %s: precipitation with unit, e.g. "10 mm"
-#: admin/page-alerts.php:83
-#: admin/page-alerts.php:84
-#: admin/page-alerts.php:85
-#: admin/page-alerts.php:86
+#: admin/page-alerts.php:104
+#: admin/page-alerts.php:105
+#: admin/page-alerts.php:106
+#: admin/page-alerts.php:107
 #, php-format
 msgid "Above %s"
 msgstr ""
 
-#. translators: %s: temperature with unit, e.g. "35°C"
-#: admin/page-alerts.php:84
+#: admin/page-alerts.php:105
 msgid "Storm:"
 msgstr ""
 
-#. translators: %s: wind speed with unit, e.g. "25 m/s"
-#: admin/page-alerts.php:85
+#: admin/page-alerts.php:106
 msgid "Strong Wind:"
 msgstr ""
 
-#. translators: %s: wind speed with unit, e.g. "15 m/s"
-#: admin/page-alerts.php:86
+#: admin/page-alerts.php:107
 msgid "Heavy Rain:"
 msgstr ""
 
-#: admin/page-alerts.php:95
+#: admin/page-alerts.php:116
 msgid "Alert Thresholds"
 msgstr ""
 
+#: admin/page-alerts.php:121
+#: includes/Widget/class-widget.php:353
+#: blocks/spelhubben-weather/index.js:171
+msgid "Show weather alerts"
+msgstr ""
+
 #. translators: %s: temperature unit symbol, e.g. "°C" or "°F"
-#: admin/page-alerts.php:102
+#: admin/page-alerts.php:126
 #, php-format
 msgid "Temperature (%s)"
 msgstr ""
 
-#: admin/page-alerts.php:104
+#: admin/page-alerts.php:128
 msgid "Extreme Cold (Danger)"
 msgstr ""
 
-#: admin/page-alerts.php:108
+#: admin/page-alerts.php:132
 msgid "Freezing (Warning)"
 msgstr ""
 
-#: admin/page-alerts.php:112
+#: admin/page-alerts.php:136
 msgid "Extreme Heat (Danger)"
 msgstr ""
 
-#: admin/page-alerts.php:116
+#: admin/page-alerts.php:140
 msgid "Warm/Nice (Info)"
 msgstr ""
 
-#: admin/page-alerts.php:122
+#: admin/page-alerts.php:146
 msgid "Wind & Rain"
 msgstr ""
 
 #. translators: %s: wind unit, e.g. "m/s" or "km/h"
-#: admin/page-alerts.php:125
+#: admin/page-alerts.php:149
 #, php-format
 msgid "Storm Wind (%s)"
 msgstr ""
 
 #. translators: %s: wind unit, e.g. "m/s" or "km/h"
-#: admin/page-alerts.php:130
+#: admin/page-alerts.php:154
 #, php-format
 msgid "Strong Wind (%s)"
 msgstr ""
 
 #. translators: %s: precipitation unit, e.g. "mm" or "in"
-#: admin/page-alerts.php:135
+#: admin/page-alerts.php:159
 #, php-format
 msgid "Heavy Rain (%s)"
 msgstr ""
 
-#: admin/page-alerts.php:142
+#: admin/page-alerts.php:166
 msgid "Save Alert Settings"
 msgstr ""
 
-#: admin/page-alerts.php:151
+#: admin/page-alerts.php:175
 msgid "Preview Messages"
 msgstr ""
 
-#: admin/page-alerts.php:153
+#: admin/page-alerts.php:177
 msgid "Here are some examples of messages that can appear:"
 msgstr ""
 
-#: admin/page-alerts.php:158
-#: includes/format.php:293
+#: admin/page-alerts.php:182
+#: includes/format.php:285
 msgid "Wind above storm threshold"
 msgstr ""
 
-#: admin/page-alerts.php:159
-#: includes/format.php:294
+#: admin/page-alerts.php:183
+#: includes/format.php:286
 msgid "Storm force winds detected! Stay indoors if possible and secure loose objects."
 msgstr ""
 
-#: admin/page-alerts.php:164
-#: includes/format.php:261
+#: admin/page-alerts.php:188
+#: includes/format.php:253
 msgid "Extreme Cold"
 msgstr ""
 
-#: admin/page-alerts.php:165
-#: includes/format.php:262
+#: admin/page-alerts.php:189
+#: includes/format.php:254
 msgid "It is freezing cold outside! Dress warmly, preferably in layers, or you might turn into an icicle."
 msgstr ""
 
-#: admin/page-alerts.php:170
-#: includes/format.php:300
+#: admin/page-alerts.php:194
+#: includes/format.php:292
 msgid "Strong Wind"
 msgstr ""
 
-#: admin/page-alerts.php:171
-#: includes/format.php:301
+#: admin/page-alerts.php:195
+#: includes/format.php:293
 msgid "It is very windy outside. Hold on to your hat!"
 msgstr ""
 
-#: admin/page-alerts.php:176
+#: admin/page-alerts.php:200
 msgid "Heavy Rain"
 msgstr ""
 
-#: admin/page-alerts.php:177
+#: admin/page-alerts.php:201
 msgid "It is pouring down! Don't forget your umbrella or stay inside with a cup of coffee."
 msgstr ""
 
-#: admin/page-alerts.php:182
+#: admin/page-alerts.php:206
 msgid "Icy Conditions"
 msgstr ""
 
-#: admin/page-alerts.php:183
+#: admin/page-alerts.php:207
 msgid "The temperature has dropped below freezing. Watch out for icy patches!"
 msgstr ""
 
-#: admin/page-alerts.php:188
-#: includes/format.php:282
+#: admin/page-alerts.php:212
+#: includes/format.php:274
 msgid "Lovely Weather"
 msgstr ""
 
-#: admin/page-alerts.php:189
-#: includes/format.php:283
+#: admin/page-alerts.php:213
+#: includes/format.php:275
 msgid "It is warm and pleasant outside. Don't forget the sunscreen!"
 msgstr ""
 
@@ -653,95 +671,116 @@ msgstr ""
 msgid "Statistics cleared."
 msgstr ""
 
-#: admin/page-performance.php:54
+#: admin/page-performance.php:57
 msgid "Lumiri Weather – Performance"
 msgstr ""
 
-#: admin/page-performance.php:55
+#: admin/page-performance.php:58
 msgid "Cache efficiency, API usage and recent updates."
 msgstr ""
 
-#: admin/page-performance.php:62
+#: admin/page-performance.php:65
 msgid "Clear cache (transients)"
 msgstr ""
 
-#: admin/page-performance.php:67
+#: admin/page-performance.php:70
 msgid "Are you sure you want to clear all statistics?"
 msgstr ""
 
-#: admin/page-performance.php:69
+#: admin/page-performance.php:72
 msgid "Clear statistics"
 msgstr ""
 
-#: admin/page-performance.php:77
+#: admin/page-performance.php:80
 msgid "Cache & API"
 msgstr ""
 
-#: admin/page-performance.php:79
+#: admin/page-performance.php:82
 msgid "Cache hit rate"
 msgstr ""
 
-#: admin/page-performance.php:80
+#: admin/page-performance.php:83
 msgid "Total hits"
 msgstr ""
 
-#: admin/page-performance.php:81
+#: admin/page-performance.php:84
 msgid "Total misses"
 msgstr ""
 
-#: admin/page-performance.php:82
+#: admin/page-performance.php:85
 msgid "API calls today"
 msgstr ""
 
-#: admin/page-performance.php:87
+#: admin/page-performance.php:90
 msgid "Active providers"
 msgstr ""
 
-#: admin/page-performance.php:93
+#: admin/page-performance.php:96
 msgid "(missing key)"
 msgstr ""
 
-#: admin/page-performance.php:101
+#: admin/page-performance.php:104
 msgid "Map diagnostics"
 msgstr ""
 
-#: admin/page-performance.php:103
+#: admin/page-performance.php:106
 msgid "Configured engine"
 msgstr ""
 
-#: admin/page-performance.php:104
+#: admin/page-performance.php:107
 msgid "OpenLayers assets"
 msgstr ""
 
-#: admin/page-performance.php:104
-#: admin/page-performance.php:105
+#: admin/page-performance.php:107
+#: admin/page-performance.php:108
 msgid "Missing"
 msgstr ""
 
-#: admin/page-performance.php:105
+#: admin/page-performance.php:108
 msgid "Leaflet legacy assets"
 msgstr ""
 
-#: admin/page-performance.php:107
-msgid "If a cache or optimization plugin delays scripts, set the map engine to Static fallback temporarily or exclude Lumiri Weather map assets from delay/defer rules."
+#: admin/page-performance.php:109
+msgid "Last browser-reported engine"
 msgstr ""
 
+#: admin/page-performance.php:109
 #: admin/page-performance.php:113
-msgid "Recent updates"
+msgid "Not reported"
+msgstr ""
+
+#: admin/page-performance.php:112
+msgid "Latest reported map error"
+msgstr ""
+
+#: admin/page-performance.php:112
+msgid "Latest browser report"
 msgstr ""
 
 #: admin/page-performance.php:115
+msgid "Reports come from administrator visits to the frontend, expire after seven days and may describe an instance-specific engine override. No report does not prove that maps work or fail. Cache or optimization rules may delay scripts; the exact blocking theme or plugin cannot be identified here."
+msgstr ""
+
+#: admin/page-performance.php:116
+msgid "If a cache or optimization plugin delays scripts, set the map engine to Static fallback temporarily or exclude Lumiri Weather map assets from delay/defer rules."
+msgstr ""
+
+#: admin/page-performance.php:122
+msgid "Recent updates"
+msgstr ""
+
+#: admin/page-performance.php:124
 msgid "No recent misses recorded yet."
 msgstr ""
 
-#: admin/page-performance.php:120
-#: includes/class-wporg-plugins.php:319
-#: includes/providers.php:672
+#: admin/page-performance.php:129
+#: includes/class-wporg-plugins.php:320
+#: includes/providers.php:722
 msgid "Unknown"
 msgstr ""
 
 #. translators: %s: human-readable time difference, e.g. "2 hours"
-#: admin/page-performance.php:123
+#: admin/page-performance.php:132
 #, php-format
 msgid "%s ago"
 msgstr ""
@@ -750,7 +789,7 @@ msgstr ""
 msgid "Settings imported."
 msgstr ""
 
-#: admin/page-settings.php:22
+#: admin/page-settings.php:25
 msgid "Import failed."
 msgstr ""
 
@@ -758,648 +797,960 @@ msgstr ""
 msgid "Settings reset to defaults."
 msgstr ""
 
-#: admin/page-settings.php:37
+#: admin/page-settings.php:35
 msgid "Lumiri Weather – Settings"
 msgstr ""
 
-#: admin/page-settings.php:38
+#: admin/page-settings.php:36
 msgid "Tune defaults, providers and formatting. Shortcodes now live on their own page."
 msgstr ""
 
-#: admin/page-settings.php:46
+#: admin/page-settings.php:44
 msgid "Export Settings"
 msgstr ""
 
-#: admin/page-settings.php:55
+#: admin/page-settings.php:48
+msgid "Include API keys, tokens and contact details"
+msgstr ""
+
+#: admin/page-settings.php:51
+msgid "Only for moving settings to a site you control. Anyone who gets the file can use your API keys. Importing keeps the API keys already saved on a site when the file does not contain them."
+msgstr ""
+
+#: admin/page-settings.php:60
 msgid "Choose File"
 msgstr ""
 
-#: admin/page-settings.php:58
+#: admin/page-settings.php:63
 msgid "No file chosen"
 msgstr ""
 
-#: admin/page-settings.php:61
+#: admin/page-settings.php:66
 msgid "Import Settings"
 msgstr ""
 
-#: admin/page-settings.php:66
+#: admin/page-settings.php:71
+#: admin/page-setup.php:143
 msgid "Open Shortcodes"
 msgstr ""
 
-#: admin/page-settings.php:75
+#: admin/page-settings.php:81
 msgid "General"
 msgstr ""
 
-#: admin/page-settings.php:79
+#: admin/page-settings.php:82
+msgid "Reset all settings? This also deletes your API keys."
+msgstr ""
+
+#: admin/page-settings.php:85
 msgid "Reset to defaults"
 msgstr ""
 
-#: admin/page-settings.php:95
+#: admin/page-settings.php:101
 msgid "Attribution"
 msgstr ""
 
-#: admin/page-settings.php:98
+#: admin/page-settings.php:104
 msgid "License requirements"
 msgstr ""
 
-#: admin/page-settings.php:102
+#: admin/page-settings.php:108
 msgid "Locked"
 msgstr ""
 
-#: admin/page-settings.php:103
+#: admin/page-settings.php:109
 msgid "OSM / ODbL"
 msgstr ""
 
-#: admin/page-settings.php:109
+#: admin/page-settings.php:115
 msgctxt "aria label"
 msgid "Attribution (HTML)"
 msgstr ""
 
-#: admin/page-settings.php:111
+#: admin/page-settings.php:117
 msgid "Copy attribution (HTML)"
 msgstr ""
 
-#: admin/page-settings.php:112
+#: admin/page-settings.php:118
 msgid "Copy plain text"
 msgstr ""
 
-#: admin/page-settings.php:126
+#: admin/page-settings.php:132
 msgid "Why locked?"
 msgstr ""
 
-#: admin/page-settings.php:127
+#: admin/page-settings.php:133
 msgid "To ensure proper crediting of data sources per ODbL and respective API policies."
 msgstr ""
 
-#: admin/page-settings.php:136
+#: admin/page-settings.php:142
 msgid "Tips"
 msgstr ""
 
-#: admin/page-settings.php:138
-#: admin/page-settings.php:154
+#: admin/page-settings.php:144
+#: admin/page-settings.php:160
 msgid "Use the Shortcodes page to quickly copy examples and see supported attributes."
 msgstr ""
 
-#: admin/page-settings.php:146
+#: admin/page-settings.php:152
 msgid "Shortcode"
 msgstr ""
 
-#: admin/page-settings.php:147
-#: admin/page-shortcodes.php:288
+#: admin/page-settings.php:153
+#: admin/page-shortcodes.php:302
 #: includes/integrations/vc.php:79
-#: blocks/spelhubben-weather/index.js:185
+#: blocks/spelhubben-weather/index.js:211
 msgid "Forecast"
 msgstr ""
 
-#: admin/page-settings.php:148
+#: admin/page-settings.php:154
 msgid "Smart map"
 msgstr ""
 
-#: admin/page-settings.php:155
+#: admin/page-settings.php:161
 msgid "Change icon style in Settings → Lumiri Weather → Icon style to try different themes."
 msgstr ""
 
-#: admin/page-settings.php:156
+#: admin/page-settings.php:162
 msgid "Enable the smart map to use OpenLayers first, Leaflet legacy when selected, or a static fallback if scripts are blocked."
 msgstr ""
 
-#: admin/page-settings.php:157
+#: admin/page-settings.php:163
 msgid "Shortcodes support a `layout` attribute to switch between compact and detailed views."
 msgstr ""
 
-#: admin/page-settings.php:179
+#: admin/page-settings.php:183
+#: includes/reviews.php:55
+msgid "Share your experience"
+msgstr ""
+
+#: admin/page-settings.php:184
+#: includes/reviews.php:56
+msgid "Have you tried Lumiri Weather? We would appreciate an honest rating or review on WordPress.org. Your feedback helps us improve the plugin."
+msgstr ""
+
+#: admin/page-settings.php:185
+#: includes/reviews.php:60
+msgid "Leave a review"
+msgstr ""
+
+#: admin/page-settings.php:191
 msgid "Loading more plugins by Lumiri…"
 msgstr ""
 
-#: admin/page-settings.php:200
+#: admin/page-settings.php:212
 msgid "Could not load plugin showcase."
 msgstr ""
 
-#: admin/page-shortcodes.php:42
-msgid "Basic example"
+#. translators: %s: PHP version number.
+#: admin/page-setup.php:26
+#, php-format
+msgid "PHP %s"
 msgstr ""
 
-#: admin/page-shortcodes.php:43
-msgid "Compact with map & animation"
+#: admin/page-setup.php:27
+msgid "Requires PHP 7.4 or newer."
+msgstr ""
+
+#: admin/page-setup.php:27
+msgid "The plugin requires PHP 7.4 or newer. Ask your host to upgrade PHP."
+msgstr ""
+
+#. translators: %s: WordPress version number.
+#: admin/page-setup.php:35
+#, php-format
+msgid "WordPress %s"
+msgstr ""
+
+#: admin/page-setup.php:36
+msgid "Requires WordPress 6.8 or newer."
+msgstr ""
+
+#: admin/page-setup.php:36
+msgid "The plugin requires WordPress 6.8 or newer."
+msgstr ""
+
+#: admin/page-setup.php:43
+msgid "Server can reach weather services"
+msgstr ""
+
+#: admin/page-setup.php:45
+msgid "WP_HTTP_BLOCK_EXTERNAL is enabled, which blocks all weather requests. Allow the provider hosts via WP_ACCESSIBLE_HOSTS or disable the block."
+msgstr ""
+
+#: admin/page-setup.php:46
+msgid "Weather data is fetched from your server, so it needs outgoing HTTPS access (firewalls may block it)."
+msgstr ""
+
+#: admin/page-setup.php:53
+msgid "At least one weather provider is enabled"
+msgstr ""
+
+#: admin/page-setup.php:55
+msgid "Enable a provider under Providers below. Open-Meteo, SMHI and Yr need no API key."
+msgstr ""
+
+#: admin/page-setup.php:56
+msgid "Open-Meteo, SMHI, Yr, MET Nowcast and FMI need no API key."
+msgstr ""
+
+#. translators: %s: weather provider name.
+#: admin/page-setup.php:69
+#, php-format
+msgid "%s needs an API key"
+msgstr ""
+
+#: admin/page-setup.php:70
+msgid "The provider is enabled but no API key is saved, so it is skipped. Add the key or disable the provider."
+msgstr ""
+
+#: admin/page-setup.php:80
+msgid "Contact for Yr / MET Norway is empty"
+msgstr ""
+
+#: admin/page-setup.php:81
+msgid "MET Norway asks API users to identify themselves. Enter an email or website URL in \"Yr contact\" to avoid being rate limited."
+msgstr ""
+
+#: admin/page-setup.php:89
+msgid "No default place set"
+msgstr ""
+
+#: admin/page-setup.php:90
+msgid "Set a default place, or always give place or lat/lon in the block, shortcode or widget."
+msgstr ""
+
+#: admin/page-setup.php:114
+msgid "Getting started & requirements"
+msgstr ""
+
+#: admin/page-setup.php:119
+msgid "Everything the plugin needs is in place."
+msgstr ""
+
+#: admin/page-setup.php:120
+msgid "Fix the items marked below so the weather can be shown."
+msgstr ""
+
+#: admin/page-setup.php:135
+msgid "Show the weather on your site"
+msgstr ""
+
+#: admin/page-setup.php:137
+msgid "Block: edit a page, click Add block and search for \"Lumiri Weather\"."
+msgstr ""
+
+#: admin/page-setup.php:138
+msgid "Shortcode: paste <code>[lumiri_weather place=\"Stockholm\"]</code> in a page, post or text widget."
+msgstr ""
+
+#: admin/page-setup.php:139
+msgid "Widget: go to Appearance → Widgets and add \"Lumiri Weather\" to a sidebar."
+msgstr ""
+
+#: admin/page-setup.php:142
+msgid "Good to know: maps need no API key, but visitors load map tiles from OpenStreetMap. If you use a caching or optimization plugin, clear its cache after changing settings. Your theme must call wp_footer() for scripts to load."
+msgstr ""
+
+#: admin/page-setup.php:167
+msgid "Lumiri Weather is installed."
+msgstr ""
+
+#: admin/page-setup.php:168
+msgid "Open the settings to check the requirements, pick your place and providers, and see how to add the weather to your site."
+msgstr ""
+
+#: admin/page-setup.php:169
+msgid "Get started"
 msgstr ""
 
 #: admin/page-shortcodes.php:44
-msgid "Inline without map"
+msgid "Basic example"
 msgstr ""
 
 #: admin/page-shortcodes.php:45
-msgid "Detailed with daily forecast & km/h"
+msgid "Compact with map & animation"
 msgstr ""
 
 #: admin/page-shortcodes.php:46
-msgid "Only temperature + wind, imperial"
+msgid "Inline without map"
 msgstr ""
 
 #: admin/page-shortcodes.php:47
-msgid "Show temperature, wind speed & direction"
+msgid "Detailed with daily forecast & km/h"
 msgstr ""
 
 #: admin/page-shortcodes.php:48
-msgid "Force dark theme (example)"
+msgid "Only temperature + wind, imperial"
 msgstr ""
 
 #: admin/page-shortcodes.php:49
-msgid "Show moon phase (example)"
+msgid "Show temperature, wind speed & direction"
 msgstr ""
 
 #: admin/page-shortcodes.php:50
-msgid "Show moon in daily forecast (example)"
+msgid "Force dark theme (example)"
 msgstr ""
 
 #: admin/page-shortcodes.php:51
-msgid "Hourly forecast (24h)"
+msgid "Show moon phase (example)"
 msgstr ""
 
 #: admin/page-shortcodes.php:52
-msgid "OpenLayers map engine"
+msgid "Show moon in daily forecast (example)"
 msgstr ""
 
 #: admin/page-shortcodes.php:53
-msgid "Dashboard preset"
+msgid "Hourly forecast (24h)"
 msgstr ""
 
 #: admin/page-shortcodes.php:54
-msgid "Provider comparison mode"
+msgid "OpenLayers map engine"
 msgstr ""
 
 #: admin/page-shortcodes.php:55
-msgid "With weather alerts enabled"
+#: admin/page-shortcodes.php:204
+#: admin/page-shortcodes.php:328
+#: includes/class-block.php:146
+#: includes/class-panels.php:16
+#: includes/class-panels.php:17
+#: includes/Widget/class-widget.php:281
+#: blocks/spelhubben-weather/index.js:111
+msgid "Sun and moon"
 msgstr ""
 
 #: admin/page-shortcodes.php:56
-msgid "Custom map height (400px)"
+#: admin/page-shortcodes.php:205
+#: admin/page-shortcodes.php:329
+#: includes/class-panels.php:47
+#: includes/class-panels.php:48
+#: includes/Widget/class-widget.php:281
+#: blocks/spelhubben-weather/index.js:116
+msgid "Forecast insights"
 msgstr ""
 
 #: admin/page-shortcodes.php:57
-msgid "Long forecast (10 days)"
+msgid "Dashboard preset"
 msgstr ""
 
 #: admin/page-shortcodes.php:58
-msgid "Specific providers only (SMHI, Yr & MET Nowcast)"
+msgid "Provider comparison mode"
+msgstr ""
+
+#: admin/page-shortcodes.php:59
+msgid "With weather alerts enabled"
+msgstr ""
+
+#: admin/page-shortcodes.php:60
+msgid "Custom map height (400px)"
+msgstr ""
+
+#: admin/page-shortcodes.php:61
+msgid "Long forecast (10 days)"
 msgstr ""
 
 #: admin/page-shortcodes.php:62
-msgid "Tide events (experimental)"
+msgid "Specific providers only (SMHI, Yr & MET Nowcast)"
 msgstr ""
 
 #: admin/page-shortcodes.php:66
+msgid "Tide events (experimental)"
+msgstr ""
+
+#: admin/page-shortcodes.php:70
 msgid "Lumiri Weather – Shortcodes"
 msgstr ""
 
-#: admin/page-shortcodes.php:67
+#: admin/page-shortcodes.php:71
 msgid "Copy & paste ready-made snippets. Click “Copy” to put a shortcode on your clipboard."
 msgstr ""
 
-#: admin/page-shortcodes.php:72
-#: admin/page-shortcodes.php:273
+#: admin/page-shortcodes.php:76
+#: admin/page-shortcodes.php:287
 msgid "Tide data (experimental)"
 msgstr ""
 
-#: admin/page-shortcodes.php:72
+#: admin/page-shortcodes.php:76
 msgid "Tide support is experimental. Enable and configure under Settings → Lumiri Weather → Tide provider. Use extras=\"tides\" or tides=\"1\" in shortcodes to display tide events."
 msgstr ""
 
-#: admin/page-shortcodes.php:80
-#: admin/page-shortcodes.php:335
+#: admin/page-shortcodes.php:84
+#: admin/page-shortcodes.php:352
 msgid "Back to Settings"
 msgstr ""
 
-#: admin/page-shortcodes.php:85
+#: admin/page-shortcodes.php:89
 msgid "Search examples… e.g. inline, map, imperial"
 msgstr ""
 
-#: admin/page-shortcodes.php:91
+#: admin/page-shortcodes.php:95
 msgid "Copy all (visible)"
 msgstr ""
 
-#: admin/page-shortcodes.php:101
+#: admin/page-shortcodes.php:105
 msgid "Quick start – shortcodes"
 msgstr ""
 
-#: admin/page-shortcodes.php:121
-#: admin/page-shortcodes.php:123
+#: admin/page-shortcodes.php:125
+#: admin/page-shortcodes.php:127
 msgid "Wind unit examples"
 msgstr ""
 
-#: admin/page-shortcodes.php:145
+#: admin/page-shortcodes.php:149
 msgid "Preview"
 msgstr ""
 
-#: admin/page-shortcodes.php:148
+#: admin/page-shortcodes.php:152
 msgid "Click a snippet to send it here. You can edit, copy or expand the box."
 msgstr ""
 
-#: admin/page-shortcodes.php:156
+#: admin/page-shortcodes.php:160
 #: includes/i18n.php:133
 msgid "Clear"
 msgstr ""
 
-#: admin/page-shortcodes.php:163
+#: admin/page-shortcodes.php:167
 msgid "Shortcode preview"
 msgstr ""
 
-#: admin/page-shortcodes.php:167
+#: admin/page-shortcodes.php:171
 msgid "Quick Builder"
 msgstr ""
 
-#: admin/page-shortcodes.php:170
+#: admin/page-shortcodes.php:174
 msgid "Show fields:"
 msgstr ""
 
-#: admin/page-shortcodes.php:172
+#: admin/page-shortcodes.php:176
 msgid "Temp"
 msgstr ""
 
-#: admin/page-shortcodes.php:173
+#: admin/page-shortcodes.php:177
+#: includes/class-renderer.php:447
 msgid "Wind"
 msgstr ""
 
-#: admin/page-shortcodes.php:174
+#: admin/page-shortcodes.php:178
 msgid "Wind Dir"
 msgstr ""
 
-#: admin/page-shortcodes.php:175
+#: admin/page-shortcodes.php:179
 msgid "Icon"
 msgstr ""
 
-#: admin/page-shortcodes.php:179
-#: includes/Widget/class-widget.php:220
+#: admin/page-shortcodes.php:183
+#: includes/Widget/class-widget.php:230
 msgid "Layout:"
 msgstr ""
 
-#: admin/page-shortcodes.php:188
-#: includes/Widget/class-widget.php:237
+#: admin/page-shortcodes.php:192
+#: includes/Widget/class-widget.php:247
 msgid "Theme:"
 msgstr ""
 
-#: admin/page-shortcodes.php:196
+#: admin/page-shortcodes.php:200
 msgid "Extras:"
 msgstr ""
 
-#: admin/page-shortcodes.php:198
+#: admin/page-shortcodes.php:202
 msgid "Map"
 msgstr ""
 
-#: admin/page-shortcodes.php:199
+#: admin/page-shortcodes.php:203
 msgid "Animate"
 msgstr ""
 
-#: admin/page-shortcodes.php:200
-#: includes/Widget/class-widget.php:312
-#: blocks/spelhubben-weather/index.js:196
+#: admin/page-shortcodes.php:206
+#: includes/class-renderer.php:429
+#: includes/Widget/class-widget.php:334
+#: blocks/spelhubben-weather/index.js:222
 msgid "Hourly forecast"
 msgstr ""
 
-#: admin/admin.php:386
-#: admin/page-shortcodes.php:201
-#: includes/class-renderer.php:361
-msgid "Tides"
-msgstr ""
-
-#: admin/page-shortcodes.php:202
+#: admin/page-shortcodes.php:208
 msgid "Moon (meta)"
 msgstr ""
 
-#: admin/page-shortcodes.php:203
+#: admin/page-shortcodes.php:209
 msgid "Moon (daily forecast)"
 msgstr ""
 
-#: admin/page-shortcodes.php:207
+#: admin/page-shortcodes.php:213
 msgid "Hours:"
 msgstr ""
 
-#: admin/page-shortcodes.php:211
+#: admin/page-shortcodes.php:217
 msgid "Providers:"
 msgstr ""
 
-#: admin/page-shortcodes.php:219
-#: includes/Widget/class-widget.php:254
+#: admin/page-shortcodes.php:225
+#: includes/Widget/class-widget.php:264
 msgid "Preset:"
 msgstr ""
 
-#: admin/page-shortcodes.php:221
+#: admin/page-shortcodes.php:227
 #: blocks/spelhubben-weather/index.js:38
+#: blocks/spelhubben-weather/index.js:47
 msgid "(none)"
 msgstr ""
 
-#: admin/page-shortcodes.php:230
-#: includes/Widget/class-widget.php:277
+#: admin/page-shortcodes.php:236
+#: includes/Widget/class-widget.php:274
+#: blocks/spelhubben-weather/index.js:105
+msgid "Style preset"
+msgstr ""
+
+#: admin/page-shortcodes.php:244
+#: includes/Widget/class-widget.php:299
 msgid "Map engine:"
 msgstr ""
 
-#: admin/page-shortcodes.php:239
+#: admin/page-shortcodes.php:253
 msgid "Wind unit (override):"
 msgstr ""
 
-#: admin/page-shortcodes.php:241
-#: includes/Widget/class-widget.php:350
+#: admin/page-shortcodes.php:255
+#: includes/Widget/class-widget.php:372
 msgid "(use site default)"
 msgstr ""
 
-#: admin/page-shortcodes.php:249
+#: admin/page-shortcodes.php:263
 msgid "Update Shortcode"
 msgstr ""
 
-#: admin/page-shortcodes.php:255
+#: admin/page-shortcodes.php:269
 msgid "Live preview"
 msgstr ""
 
-#: admin/page-shortcodes.php:259
+#: admin/page-shortcodes.php:273
 msgid "Shortcode live preview"
 msgstr ""
 
-#: admin/page-shortcodes.php:267
+#: admin/page-shortcodes.php:281
 msgid "Attributes – overview"
 msgstr ""
 
-#: admin/page-shortcodes.php:274
+#: admin/page-shortcodes.php:288
 msgid "Enable tide data in Settings → Lumiri Weather. Supported providers: WorldTides (global), NOAA (US only) or a custom endpoint."
 msgstr ""
 
-#: admin/page-shortcodes.php:275
+#: admin/page-shortcodes.php:289
 msgid "Shortcode examples:"
 msgstr ""
 
-#: admin/page-shortcodes.php:277
+#: admin/page-shortcodes.php:291
 msgid "Show tide events for a place."
 msgstr ""
 
-#: admin/page-shortcodes.php:278
+#: admin/page-shortcodes.php:292
 msgid "Show tide events using coordinates."
 msgstr ""
 
-#: admin/page-shortcodes.php:279
+#: admin/page-shortcodes.php:293
 msgid "Combine tides with forecast and moon extras."
 msgstr ""
 
-#: admin/page-shortcodes.php:281
+#: admin/page-shortcodes.php:295
 msgid "Tide responses are cached; if nothing appears verify provider settings and API key. NOAA is US-only; prefer WorldTides or a custom endpoint for non-US locations."
 msgstr ""
 
-#: admin/page-shortcodes.php:286
-#: blocks/spelhubben-weather/index.js:61
+#: admin/page-shortcodes.php:300
+#: blocks/spelhubben-weather/index.js:70
 msgid "Location"
 msgstr ""
 
-#: admin/page-shortcodes.php:287
-#: blocks/spelhubben-weather/index.js:82
+#: admin/page-shortcodes.php:301
+#: blocks/spelhubben-weather/index.js:91
 msgid "Display"
 msgstr ""
 
-#: admin/page-shortcodes.php:296
+#: admin/page-shortcodes.php:310
 msgid "Attribute"
 msgstr ""
 
-#: admin/page-shortcodes.php:297
+#: admin/page-shortcodes.php:311
 msgid "Description"
 msgstr ""
 
-#: admin/page-shortcodes.php:298
+#: admin/page-shortcodes.php:312
 msgid "Example"
 msgstr ""
 
-#: admin/page-shortcodes.php:302
+#: admin/page-shortcodes.php:316
 msgid "Place name to geocode (used if lat/lon are missing)."
 msgstr ""
 
-#: admin/page-shortcodes.php:303
+#: admin/page-shortcodes.php:317
 msgid "Coordinates take precedence over place."
 msgstr ""
 
-#: admin/page-shortcodes.php:305
+#: admin/page-shortcodes.php:319
 msgid "Fields to display: temp,wind,wind_dir,icon"
 msgstr ""
 
-#: admin/page-shortcodes.php:306
+#: admin/page-shortcodes.php:320
 msgid "inline | compact | card | detailed"
 msgstr ""
 
-#: admin/page-shortcodes.php:307
+#: admin/page-shortcodes.php:321
 msgid "1/0 to show/hide map"
 msgstr ""
 
-#: admin/page-shortcodes.php:308
+#: admin/page-shortcodes.php:322
 msgid "Map height in px (min 120)."
 msgstr ""
 
-#: admin/page-shortcodes.php:309
+#: admin/page-shortcodes.php:323
 msgid "auto | openlayers | leaflet | static"
 msgstr ""
 
 #. translators: %s: comma-separated provider identifiers.
-#: admin/page-shortcodes.php:311
+#: admin/page-shortcodes.php:325
 #, php-format
 msgid "%s (comma-separated). Quick Builder checkboxes below use the same list."
 msgstr ""
 
-#: admin/page-shortcodes.php:312
+#: admin/page-shortcodes.php:326
 msgid "1/0 – subtle animations"
 msgstr ""
 
-#: admin/page-shortcodes.php:313
+#: admin/page-shortcodes.php:330
 msgid "mini | hero | sidebar | dashboard | forecast-strip"
 msgstr ""
 
-#: admin/page-shortcodes.php:315
+#: admin/page-shortcodes.php:332
 msgid "none | daily"
 msgstr ""
 
-#: admin/page-shortcodes.php:316
+#: admin/page-shortcodes.php:333
 msgid "Number of days in the forecast (3–10)"
 msgstr ""
 
-#: admin/page-shortcodes.php:317
+#: admin/page-shortcodes.php:334
 msgid "1/0 to show compact hourly forecast"
 msgstr ""
 
-#: admin/page-shortcodes.php:318
+#: admin/page-shortcodes.php:335
 msgid "Number of hours in hourly forecast (3–24)"
 msgstr ""
 
-#: admin/page-shortcodes.php:320
+#: admin/page-shortcodes.php:337
 msgid "Preset: metric | metric_kmh | imperial"
 msgstr ""
 
-#: admin/page-shortcodes.php:321
+#: admin/page-shortcodes.php:338
 msgid "Override temperature unit"
 msgstr ""
 
-#: admin/page-shortcodes.php:322
+#: admin/page-shortcodes.php:339
 msgid "Override wind unit"
 msgstr ""
 
-#: admin/page-shortcodes.php:323
+#: admin/page-shortcodes.php:340
 msgid "Override precipitation unit"
 msgstr ""
 
-#: admin/page-shortcodes.php:324
+#: admin/page-shortcodes.php:341
 msgid "Forecast date label (PHP date)"
 msgstr ""
 
-#: admin/page-shortcodes.php:325
+#: admin/page-shortcodes.php:342
 msgid "auto | light | dark — force display theme (auto uses site/browser preference)"
 msgstr ""
 
-#: admin/page-shortcodes.php:326
-msgid "Comma-separated extra features. Supported: moon, moon_daily, tides"
+#: admin/page-shortcodes.php:343
+msgid "Comma-separated extra features. Supported: moon, moon_daily, tides, astro, insights"
 msgstr ""
 
-#: admin/page-shortcodes.php:327
+#: admin/page-shortcodes.php:344
 msgid "Legacy boolean to show moon in meta area (1/0). Use extras=\"moon\" instead."
 msgstr ""
 
-#: includes/class-block.php:97
+#: includes/class-astro.php:29
+#: includes/format.php:186
+msgid "New Moon"
+msgstr ""
+
+#: includes/class-astro.php:30
+#: includes/format.php:188
+msgid "First Quarter"
+msgstr ""
+
+#: includes/class-astro.php:31
+#: includes/format.php:190
+msgid "Full Moon"
+msgstr ""
+
+#: includes/class-astro.php:32
+#: includes/format.php:192
+msgid "Last Quarter"
+msgstr ""
+
+#: includes/class-block.php:103
 msgid "Lumiri Weather (legacy)"
 msgstr ""
 
-#: includes/class-block.php:128
+#: includes/class-block.php:130
 msgid "Weather + Map"
 msgstr ""
 
-#: includes/class-block.php:130
+#: includes/class-block.php:132
 msgid "Card layout with map and 5-day forecast."
 msgstr ""
 
-#: includes/class-block.php:134
+#: includes/class-block.php:136
+msgid "Weather card"
+msgstr ""
+
+#: includes/class-block.php:141
+msgid "Forecast row"
+msgstr ""
+
+#: includes/class-block.php:151
 msgid "Compact Weather"
 msgstr ""
 
-#: includes/class-block.php:136
+#: includes/class-block.php:153
 msgid "Compact layout without map."
 msgstr ""
 
-#: includes/class-block.php:140
+#: includes/class-block.php:157
 msgid "Detailed Forecast"
 msgstr ""
 
-#: includes/class-block.php:142
+#: includes/class-block.php:159
 msgid "Detailed layout with 7-day daily forecast."
 msgstr ""
 
+#. translators: 1: hours, 2: minutes.
+#: includes/class-panels.php:10
+#: includes/class-panels.php:28
+msgid "Unavailable"
+msgstr ""
+
+#: includes/class-panels.php:19
+msgid "Midnight sun: the sun does not set on this date."
+msgstr ""
+
+#: includes/class-panels.php:19
+msgid "Polar night: the sun does not rise on this date."
+msgstr ""
+
+#: includes/class-panels.php:21
+msgid "Sun data is unavailable for this location."
+msgstr ""
+
+#: includes/class-panels.php:24
+msgid "Sunrise"
+msgstr ""
+
+#: includes/class-panels.php:25
+msgid "Sunset"
+msgstr ""
+
+#: includes/class-panels.php:26
+msgid "Day length"
+msgstr ""
+
+#: includes/class-panels.php:28
+#, php-format
+msgid "%1$d h %2$d min"
+msgstr ""
+
+#: includes/class-panels.php:30
+msgid "Moon phase"
+msgstr ""
+
+#: includes/class-panels.php:31
+msgid "Next major moon phase (approx.)"
+msgstr ""
+
+#. translators: %s: site timezone name.
+#: includes/class-panels.php:35
+#, php-format
+msgid "Times use the site timezone: %s. Moon phase dates are estimates."
+msgstr ""
+
+#: includes/class-panels.php:50
+msgid "Not enough reliable hourly data to calculate an insight."
+msgstr ""
+
+#. translators: 1: start time, 2: end time.
+#: includes/class-panels.php:54
+#, php-format
+msgid "Longest mostly dry period in the forecast: %1$s–%2$s."
+msgstr ""
+
+#. translators: 1: start time, 2: wind speed and unit.
+#: includes/class-panels.php:57
+#, php-format
+msgid "Strongest wind in the forecast: %1$s, about %2$s."
+msgstr ""
+
+#. translators: %s: forecast time.
+#: includes/class-panels.php:60
+#, php-format
+msgid "Rain is forecast later, from %s."
+msgstr ""
+
+#: includes/class-panels.php:63
+msgid "Based on the next available forecast hours, not a guarantee. Mostly dry means less than 0.1 mm per hour."
+msgstr ""
+
 #. translators: 1: moon phase name, 2: illumination percentage.
-#: includes/class-renderer.php:129
+#: includes/class-renderer.php:147
 #, php-format
 msgid "Moon: %1$s (%2$s%%)"
 msgstr ""
 
-#: includes/class-renderer.php:132
+#: includes/class-renderer.php:150
 msgid "Moon data unavailable"
 msgstr ""
 
+#: includes/class-renderer.php:234
+msgid "Lumiri Weather threshold alert"
+msgstr ""
+
 #. translators: 1: wind value, 2: wind unit (e.g. 5, km/h)
-#: includes/class-renderer.php:238
+#: includes/class-renderer.php:265
 #, php-format
 msgid "Wind %1$s %2$s"
 msgstr ""
 
 #. translators: 1: wind value, 2: wind unit (e.g. 5, km/h)
-#: includes/class-renderer.php:269
-#: includes/class-renderer.php:322
+#: includes/class-renderer.php:296
+#: includes/class-renderer.php:349
 #, php-format
 msgid "Wind: %1$s %2$s"
 msgstr ""
 
 #. translators: 1: precipitation value, 2: precipitation unit (e.g. 1.2, mm)
-#: includes/class-renderer.php:290
+#: includes/class-renderer.php:317
 #, php-format
 msgid "Precipitation: %1$s %2$s"
 msgstr ""
 
 #. translators: %s: cloud cover percent (0–100)
-#: includes/class-renderer.php:297
+#: includes/class-renderer.php:324
 #, php-format
 msgid "Cloud cover: %s%%"
 msgstr ""
 
-#: includes/class-renderer.php:349
+#: includes/class-renderer.php:377
+msgid "Interactive map is unavailable or has not started. Use the location below."
+msgstr ""
+
+#. translators: %s: location name or coordinates.
+#: includes/class-renderer.php:381
+#, php-format
+msgid "Map of %s"
+msgstr ""
+
+#: includes/class-renderer.php:390
+#: includes/i18n.php:85
+msgid "Map location"
+msgstr ""
+
+#: includes/class-renderer.php:399
 msgctxt "aria label"
 msgid "Map data attribution"
 msgstr ""
 
-#: includes/class-renderer.php:354
+#: includes/class-renderer.php:405
 msgid "View on OpenStreetMap"
 msgstr ""
 
+#: includes/class-renderer.php:430
+msgid "Swipe or scroll for more hours"
+msgstr ""
+
+#: includes/class-renderer.php:431
+msgid "Hourly forecast, scroll for more hours"
+msgstr ""
+
+#: includes/class-renderer.php:446
+msgid "Precipitation"
+msgstr ""
+
 #. translators: 1: moon phase name, 2: illumination percentage.
-#: includes/class-renderer.php:416
+#: includes/class-renderer.php:475
 #, php-format
 msgid "Moon: %1$s — %2$s%%"
 msgstr ""
 
-#: includes/class-renderer.php:456
+#: includes/class-renderer.php:515
 msgid "Provider Comparison"
 msgstr ""
 
-#: includes/class-renderer.php:456
+#: includes/class-renderer.php:515
 msgid "sources"
 msgstr ""
 
-#: includes/class-renderer.php:491
+#: includes/class-renderer.php:550
 msgid "Wind:"
 msgstr ""
 
-#: includes/class-renderer.php:498
+#: includes/class-renderer.php:557
 msgid "Precip:"
 msgstr ""
 
-#: includes/class-renderer.php:501
+#: includes/class-renderer.php:560
 msgid "Cloud:"
 msgstr ""
 
-#: includes/class-renderer.php:512
+#: includes/class-renderer.php:571
 msgid "This provider did not return usable data for the current request."
 msgstr ""
 
-#: includes/class-renderer.php:520
+#: includes/class-renderer.php:579
 msgid "Note:"
 msgstr ""
 
-#: includes/class-renderer.php:521
+#: includes/class-renderer.php:580
 msgid "Each provider may report different values due to different measuring stations or calculation methods. Use this view to compare accuracy and availability."
 msgstr ""
 
-#: includes/class-sv-vader.php:53
+#: includes/class-sv-vader.php:33
+#: includes/class-sv-vader.php:61
+#: includes/class-sv-vader.php:295
+#: includes/class-sv-vader.php:311
 msgid "Could not fetch weather data from the selected providers."
 msgstr ""
 
 #: includes/class-sv-vader.php:294
+#: includes/class-sv-vader.php:317
 msgid "Could not find the place."
 msgstr ""
 
-#: includes/class-wporg-plugins.php:193
+#: includes/class-wporg-plugins.php:194
 msgid "Could not fetch plugin list right now."
 msgstr ""
 
-#: includes/class-wporg-plugins.php:198
+#: includes/class-wporg-plugins.php:199
 msgid "Retry"
 msgstr ""
 
-#: includes/class-wporg-plugins.php:204
+#: includes/class-wporg-plugins.php:205
 msgid "No other plugins found."
 msgstr ""
 
-#: includes/class-wporg-plugins.php:227
+#: includes/class-wporg-plugins.php:228
 msgid "More plugins by Lumiri:"
 msgstr ""
 
-#: includes/class-wporg-plugins.php:285
+#: includes/class-wporg-plugins.php:286
 msgid "Details"
 msgstr ""
 
-#: includes/class-wporg-plugins.php:286
+#: includes/class-wporg-plugins.php:287
 msgid "WP.org"
 msgstr ""
 
-#: includes/class-wporg-plugins.php:313
+#: includes/class-wporg-plugins.php:314
 msgid "Active:"
 msgstr ""
 
-#: includes/class-wporg-plugins.php:318
+#: includes/class-wporg-plugins.php:319
 msgid "Tested:"
 msgstr ""
 
@@ -1435,64 +1786,44 @@ msgstr ""
 msgid "NW"
 msgstr ""
 
-#: includes/format.php:186
-msgid "New Moon"
-msgstr ""
-
 #: includes/format.php:187
 msgid "Waxing Crescent"
-msgstr ""
-
-#: includes/format.php:188
-msgid "First Quarter"
 msgstr ""
 
 #: includes/format.php:189
 msgid "Waxing Gibbous"
 msgstr ""
 
-#: includes/format.php:190
-msgid "Full Moon"
-msgstr ""
-
 #: includes/format.php:191
 msgid "Waning Gibbous"
-msgstr ""
-
-#: includes/format.php:192
-msgid "Last Quarter"
 msgstr ""
 
 #: includes/format.php:193
 msgid "Waning Crescent"
 msgstr ""
 
-#: includes/format.php:268
+#: includes/format.php:260
 msgid "Freezing Temperatures"
 msgstr ""
 
-#: includes/format.php:269
+#: includes/format.php:261
 msgid "It is below freezing outside. Don't forget your gloves and hat!"
 msgstr ""
 
-#: includes/format.php:275
+#: includes/format.php:267
 msgid "Extreme Heat"
 msgstr ""
 
-#: includes/format.php:276
+#: includes/format.php:268
 msgid "Phew! It is really hot. Drink plenty of water and stay in the shade if you can."
 msgstr ""
 
-#: includes/format.php:310
+#: includes/format.php:302
 msgid "Heavy Precipitation"
 msgstr ""
 
-#: includes/format.php:311
+#: includes/format.php:303
 msgid "It looks like it will rain or snow quite a bit. Don't forget your umbrella!"
-msgstr ""
-
-#: includes/i18n.php:85
-msgid "Map location"
 msgstr ""
 
 #: includes/i18n.php:86
@@ -1516,24 +1847,22 @@ msgid "No local interactive map engine was available."
 msgstr ""
 
 #: includes/i18n.php:134
-#: includes/providers.php:491
+#: includes/providers.php:538
 msgid "Mostly clear"
 msgstr ""
 
 #: includes/i18n.php:135
-#: includes/providers.php:492
-#: includes/providers.php:562
+#: includes/providers.php:539
 msgid "Partly cloudy"
 msgstr ""
 
 #: includes/i18n.php:136
-#: includes/providers.php:493
-#: includes/providers.php:564
+#: includes/providers.php:540
 msgid "Overcast"
 msgstr ""
 
 #: includes/i18n.php:137
-#: includes/providers.php:494
+#: includes/providers.php:541
 msgid "Fog"
 msgstr ""
 
@@ -1586,7 +1915,7 @@ msgid "Heavy snowfall"
 msgstr ""
 
 #: includes/i18n.php:150
-#: includes/providers.php:507
+#: includes/providers.php:554
 msgid "Snow grains"
 msgstr ""
 
@@ -1611,7 +1940,7 @@ msgid "Heavy snow showers"
 msgstr ""
 
 #: includes/i18n.php:156
-#: includes/providers.php:513
+#: includes/providers.php:560
 msgid "Thunderstorm"
 msgstr ""
 
@@ -1628,12 +1957,12 @@ msgid "Content"
 msgstr ""
 
 #: includes/integrations/vc.php:16
-#: blocks/spelhubben-weather/index.js:63
+#: blocks/spelhubben-weather/index.js:72
 msgid "Place (name)"
 msgstr ""
 
 #: includes/integrations/vc.php:32
-#: blocks/spelhubben-weather/index.js:84
+#: blocks/spelhubben-weather/index.js:93
 msgid "Layout"
 msgstr ""
 
@@ -1643,7 +1972,9 @@ msgid "Inline"
 msgstr ""
 
 #: includes/integrations/vc.php:36
+#: includes/presets.php:19
 #: blocks/spelhubben-weather/index.js:11
+#: blocks/spelhubben-weather/index.js:52
 msgid "Compact"
 msgstr ""
 
@@ -1670,19 +2001,19 @@ msgid "Units preset"
 msgstr ""
 
 #: includes/integrations/vc.php:61
-#: blocks/spelhubben-weather/index.js:167
+#: blocks/spelhubben-weather/index.js:193
 msgid "Wind unit override"
 msgstr ""
 
 #: includes/integrations/vc.php:64
-#: blocks/spelhubben-weather/index.js:170
+#: blocks/spelhubben-weather/index.js:196
 msgid "(use preset)"
 msgstr ""
 
 #: includes/integrations/vc.php:73
 #: includes/integrations/vc.php:75
-#: includes/Widget/class-widget.php:267
-#: blocks/spelhubben-weather/index.js:121
+#: includes/Widget/class-widget.php:289
+#: blocks/spelhubben-weather/index.js:147
 msgid "Show map"
 msgstr ""
 
@@ -1690,152 +2021,221 @@ msgstr ""
 msgid "Set to \"daily\" to show daily forecast."
 msgstr ""
 
-#: includes/providers.php:31
-msgid "Open-Meteo"
+#: includes/map-diagnostics.php:9
+msgid "Interactive map started."
 msgstr ""
 
-#: includes/providers.php:37
-#: includes/providers.php:57
-#: includes/providers.php:87
-#: includes/providers.php:97
-msgid "Global"
+#: includes/map-diagnostics.php:15
+msgid "The visible map has not reported startup. Scripts may be delayed, unavailable or blocked."
 msgstr ""
 
-#: includes/providers.php:41
-msgid "SMHI"
+#: includes/presets.php:14
+#: includes/Widget/class-widget.php:268
+msgid "Default"
+msgstr ""
+
+#: includes/presets.php:15
+#: blocks/spelhubben-weather/index.js:48
+msgid "Light"
+msgstr ""
+
+#: includes/presets.php:16
+#: blocks/spelhubben-weather/index.js:49
+msgid "Dark"
+msgstr ""
+
+#: includes/presets.php:17
+#: blocks/spelhubben-weather/index.js:50
+msgid "Neutral"
+msgstr ""
+
+#: includes/presets.php:69
+#: blocks/spelhubben-weather/index.js:39
+msgid "Mini"
+msgstr ""
+
+#: includes/presets.php:70
+#: blocks/spelhubben-weather/index.js:40
+msgid "Hero"
+msgstr ""
+
+#: includes/presets.php:71
+#: blocks/spelhubben-weather/index.js:41
+msgid "Sidebar"
+msgstr ""
+
+#: includes/presets.php:72
+#: blocks/spelhubben-weather/index.js:42
+msgid "Dashboard"
+msgstr ""
+
+#: includes/presets.php:73
+#: blocks/spelhubben-weather/index.js:43
+msgid "Forecast strip"
 msgstr ""
 
 #: includes/providers.php:47
+msgid "Open-Meteo"
+msgstr ""
+
+#: includes/providers.php:53
+#: includes/providers.php:73
+#: includes/providers.php:103
+#: includes/providers.php:113
+msgid "Global"
+msgstr ""
+
+#: includes/providers.php:57
+msgid "SMHI"
+msgstr ""
+
+#: includes/providers.php:63
 msgid "Sweden and nearby regions"
 msgstr ""
 
-#: includes/providers.php:51
+#: includes/providers.php:67
 msgid "Yr (MET Norway)"
 msgstr ""
 
-#: includes/providers.php:61
+#: includes/providers.php:77
 msgid "MET Norway Nowcast"
 msgstr ""
 
-#: includes/providers.php:67
+#: includes/providers.php:83
 msgid "Nordic radar coverage"
 msgstr ""
 
-#: includes/providers.php:71
+#: includes/providers.php:87
 msgid "FMI (Finland, Open Data)"
 msgstr ""
 
-#: includes/providers.php:77
+#: includes/providers.php:93
 msgid "Finland and nearby regions"
 msgstr ""
 
-#: includes/providers.php:81
+#: includes/providers.php:97
 msgid "OpenWeatherMap"
 msgstr ""
 
-#: includes/providers.php:91
+#: includes/providers.php:107
 msgid "WeatherAPI.com"
 msgstr ""
 
-#: includes/providers.php:490
-#: includes/providers.php:560
+#: includes/providers.php:537
 msgid "Clear sky"
 msgstr ""
 
-#: includes/providers.php:495
+#: includes/providers.php:542
 msgid "Depositing rime fog"
 msgstr ""
 
-#: includes/providers.php:496
+#: includes/providers.php:543
 msgid "Drizzle: light"
 msgstr ""
 
-#: includes/providers.php:497
+#: includes/providers.php:544
 msgid "Drizzle: moderate"
 msgstr ""
 
-#: includes/providers.php:498
+#: includes/providers.php:545
 msgid "Drizzle: dense"
 msgstr ""
 
-#: includes/providers.php:499
+#: includes/providers.php:546
 msgid "Rain: light"
 msgstr ""
 
-#: includes/providers.php:500
+#: includes/providers.php:547
 msgid "Rain: moderate"
 msgstr ""
 
-#: includes/providers.php:501
+#: includes/providers.php:548
 msgid "Rain: heavy"
 msgstr ""
 
-#: includes/providers.php:502
+#: includes/providers.php:549
 msgid "Freezing rain: light"
 msgstr ""
 
-#: includes/providers.php:503
+#: includes/providers.php:550
 msgid "Freezing rain: heavy"
 msgstr ""
 
-#: includes/providers.php:504
+#: includes/providers.php:551
 msgid "Snowfall: light"
 msgstr ""
 
-#: includes/providers.php:505
+#: includes/providers.php:552
 msgid "Snowfall: moderate"
 msgstr ""
 
-#: includes/providers.php:506
+#: includes/providers.php:553
 msgid "Snowfall: heavy"
 msgstr ""
 
-#: includes/providers.php:508
+#: includes/providers.php:555
 msgid "Rain showers: slight"
 msgstr ""
 
-#: includes/providers.php:509
+#: includes/providers.php:556
 msgid "Rain showers: moderate"
 msgstr ""
 
-#: includes/providers.php:510
+#: includes/providers.php:557
 msgid "Rain showers: violent"
 msgstr ""
 
-#: includes/providers.php:511
+#: includes/providers.php:558
 msgid "Snow showers: slight"
 msgstr ""
 
-#: includes/providers.php:512
+#: includes/providers.php:559
 msgid "Snow showers: heavy"
 msgstr ""
 
-#: includes/providers.php:514
+#: includes/providers.php:561
 msgid "Thunderstorm with slight hail"
 msgstr ""
 
-#: includes/providers.php:515
+#: includes/providers.php:562
 msgid "Thunderstorm with heavy hail"
 msgstr ""
 
-#: includes/providers.php:557
-msgid "Precipitation"
-msgstr ""
-
-#: includes/providers.php:667
+#: includes/providers.php:717
 msgid "Missing API key"
 msgstr ""
 
-#: includes/providers.php:668
+#: includes/providers.php:718
 msgid "No coverage"
 msgstr ""
 
-#: includes/providers.php:669
+#: includes/providers.php:719
 msgid "Request failed"
 msgstr ""
 
-#: includes/providers.php:670
+#: includes/providers.php:720
 msgid "No data"
+msgstr ""
+
+#: includes/reviews.php:20
+#: includes/reviews.php:69
+msgid "You do not have permission to dismiss this notice."
+msgstr ""
+
+#: includes/reviews.php:41
+msgid "Thank you for a great year!"
+msgstr ""
+
+#: includes/reviews.php:42
+msgid "Thank you for using Lumiri Weather. Every question, bug report, translation and idea has helped make it better. We wish you a happy new year with plenty of clear skies!"
+msgstr ""
+
+#: includes/reviews.php:46
+msgid "Thanks, close"
+msgstr ""
+
+#: includes/reviews.php:61
+msgid "No thanks — do not show again"
 msgstr ""
 
 #: includes/Widget/class-widget.php:12
@@ -1843,84 +2243,79 @@ msgid "Display current weather with an optional forecast."
 msgstr ""
 
 #. translators: %s: missing class name.
-#: includes/Widget/class-widget.php:123
+#: includes/Widget/class-widget.php:130
 #, php-format
 msgid "Could not load %s."
 msgstr ""
 
-#: includes/Widget/class-widget.php:163
+#: includes/Widget/class-widget.php:173
 msgid "Title:"
 msgstr ""
 
-#: includes/Widget/class-widget.php:170
+#: includes/Widget/class-widget.php:180
 msgid "Place (name):"
 msgstr ""
 
-#: includes/Widget/class-widget.php:177
+#: includes/Widget/class-widget.php:187
 msgid "Coordinates (optional):"
 msgstr ""
 
-#: includes/Widget/class-widget.php:191
+#: includes/Widget/class-widget.php:201
 msgid "Show:"
 msgstr ""
 
-#: includes/Widget/class-widget.php:215
+#: includes/Widget/class-widget.php:225
 msgid "Choose which parts to display in the widget."
 msgstr ""
 
-#: includes/Widget/class-widget.php:270
+#: includes/Widget/class-widget.php:292
 msgid "Map height (px):"
 msgstr ""
 
-#: includes/Widget/class-widget.php:290
-#: blocks/spelhubben-weather/index.js:140
+#: includes/Widget/class-widget.php:312
+#: blocks/spelhubben-weather/index.js:166
 msgid "Animations"
 msgstr ""
 
-#: includes/Widget/class-widget.php:293
+#: includes/Widget/class-widget.php:315
 msgid "Forecast:"
 msgstr ""
 
-#: includes/Widget/class-widget.php:297
-#: blocks/spelhubben-weather/index.js:190
+#: includes/Widget/class-widget.php:319
+#: blocks/spelhubben-weather/index.js:216
 msgid "None"
 msgstr ""
 
-#: includes/Widget/class-widget.php:298
-#: blocks/spelhubben-weather/index.js:191
+#: includes/Widget/class-widget.php:320
+#: blocks/spelhubben-weather/index.js:217
 msgid "Daily"
 msgstr ""
 
-#: includes/Widget/class-widget.php:302
+#: includes/Widget/class-widget.php:324
 msgid "Number of days (1–14):"
 msgstr ""
 
-#: includes/Widget/class-widget.php:315
+#: includes/Widget/class-widget.php:337
 msgid "Hours (3–24):"
 msgstr ""
 
-#: includes/Widget/class-widget.php:325
+#: includes/Widget/class-widget.php:347
 msgid "Show tides"
 msgstr ""
 
-#: includes/Widget/class-widget.php:331
-#: blocks/spelhubben-weather/index.js:145
-msgid "Show weather alerts"
-msgstr ""
-
-#: includes/Widget/class-widget.php:337
+#: includes/Widget/class-widget.php:359
 msgid "Show moon phase"
 msgstr ""
 
-#: includes/Widget/class-widget.php:343
+#: includes/Widget/class-widget.php:365
 msgid "Show moon in daily forecast"
 msgstr ""
 
-#: includes/Widget/class-widget.php:346
+#: includes/Widget/class-widget.php:368
 msgid "Wind unit:"
 msgstr ""
 
-#: includes/Widget/class-widget.php:358
+#: includes/Widget/class-widget.php:380
 msgid "Extra CSS class:"
 msgstr ""
 
@@ -1944,63 +2339,43 @@ msgstr ""
 msgid "Auto"
 msgstr ""
 
-#: blocks/spelhubben-weather/index.js:39
-msgid "Mini"
-msgstr ""
-
-#: blocks/spelhubben-weather/index.js:40
-msgid "Hero"
-msgstr ""
-
-#: blocks/spelhubben-weather/index.js:41
-msgid "Sidebar"
-msgstr ""
-
-#: blocks/spelhubben-weather/index.js:42
-msgid "Dashboard"
-msgstr ""
-
-#: blocks/spelhubben-weather/index.js:43
-msgid "Forecast strip"
-msgstr ""
-
-#: blocks/spelhubben-weather/index.js:77
+#: blocks/spelhubben-weather/index.js:86
 msgid "Coordinates override place when set."
 msgstr ""
 
-#: blocks/spelhubben-weather/index.js:96
+#: blocks/spelhubben-weather/index.js:121
 msgid "Show fields"
 msgstr ""
 
-#: blocks/spelhubben-weather/index.js:151
+#: blocks/spelhubben-weather/index.js:177
 msgid "Show tides (tidvatten)"
 msgstr ""
 
-#: blocks/spelhubben-weather/index.js:154
+#: blocks/spelhubben-weather/index.js:180
 msgid "Requires tide support enabled in plugin settings. Provider and API key are configured under Settings → Lumiri Weather."
 msgstr ""
 
-#: blocks/spelhubben-weather/index.js:176
+#: blocks/spelhubben-weather/index.js:202
 msgid "Date format (PHP date)"
 msgstr ""
 
-#: blocks/spelhubben-weather/index.js:177
+#: blocks/spelhubben-weather/index.js:203
 msgid "Used for forecast labels (default: D j/n)"
 msgstr ""
 
-#: blocks/spelhubben-weather/index.js:187
+#: blocks/spelhubben-weather/index.js:213
 msgid "Type"
 msgstr ""
 
-#: blocks/spelhubben-weather/index.js:201
+#: blocks/spelhubben-weather/index.js:227
 msgid "Hours"
 msgstr ""
 
-#: blocks/spelhubben-weather/index.js:208
+#: blocks/spelhubben-weather/index.js:234
 msgid "Days"
 msgstr ""
 
-#: blocks/spelhubben-weather/index.js:221
+#: blocks/spelhubben-weather/index.js:247
 msgid "Lumiri Weather preview (ServerSideRender unavailable). Save/update to view."
 msgstr ""
 
@@ -2029,312 +2404,12 @@ msgctxt "block keyword"
 msgid "map"
 msgstr ""
 
-#: admin/page-setup.php
-msgid "PHP %s"
-msgstr ""
-
-#: admin/page-setup.php
-msgid "Requires PHP 7.4 or newer."
-msgstr ""
-
-#: admin/page-setup.php
-msgid "The plugin requires PHP 7.4 or newer. Ask your host to upgrade PHP."
-msgstr ""
-
-#: admin/page-setup.php
-msgid "WordPress %s"
-msgstr ""
-
-#: admin/page-setup.php
-msgid "Requires WordPress 6.8 or newer."
-msgstr ""
-
-#: admin/page-setup.php
-msgid "The plugin requires WordPress 6.8 or newer."
-msgstr ""
-
-#: admin/page-setup.php
-msgid "Server can reach weather services"
-msgstr ""
-
-#: admin/page-setup.php
-msgid "WP_HTTP_BLOCK_EXTERNAL is enabled, which blocks all weather requests. Allow the provider hosts via WP_ACCESSIBLE_HOSTS or disable the block."
-msgstr ""
-
-#: admin/page-setup.php
-msgid "Weather data is fetched from your server, so it needs outgoing HTTPS access (firewalls may block it)."
-msgstr ""
-
-#: admin/page-setup.php
-msgid "At least one weather provider is enabled"
-msgstr ""
-
-#: admin/page-setup.php
-msgid "Enable a provider under Providers below. Open-Meteo, SMHI and Yr need no API key."
-msgstr ""
-
-#: admin/page-setup.php
-msgid "Open-Meteo, SMHI, Yr, MET Nowcast and FMI need no API key."
-msgstr ""
-
-#: admin/page-setup.php
-msgid "%s needs an API key"
-msgstr ""
-
-#: admin/page-setup.php
-msgid "The provider is enabled but no API key is saved, so it is skipped. Add the key or disable the provider."
-msgstr ""
-
-#: admin/page-setup.php
-msgid "Contact for Yr / MET Norway is empty"
-msgstr ""
-
-#: admin/page-setup.php
-msgid "MET Norway asks API users to identify themselves. Enter an email or website URL in \"Yr contact\" to avoid being rate limited."
-msgstr ""
-
-#: admin/page-setup.php
-msgid "No default place set"
-msgstr ""
-
-#: admin/page-setup.php
-msgid "Set a default place, or always give place or lat/lon in the block, shortcode or widget."
-msgstr ""
-
-#: admin/page-setup.php
-msgid "Getting started & requirements"
-msgstr ""
-
-#: admin/page-setup.php
-msgid "Everything the plugin needs is in place."
-msgstr ""
-
-#: admin/page-setup.php
-msgid "Fix the items marked below so the weather can be shown."
-msgstr ""
-
-#: admin/page-setup.php
-msgid "Show the weather on your site"
-msgstr ""
-
-#: admin/page-setup.php
-msgid "Block: edit a page, click Add block and search for \"Lumiri Weather\"."
-msgstr ""
-
-#: admin/page-setup.php
-msgid "Shortcode: paste <code>[lumiri_weather place=\"Stockholm\"]</code> in a page, post or text widget."
-msgstr ""
-
-#: admin/page-setup.php
-msgid "Widget: go to Appearance → Widgets and add \"Lumiri Weather\" to a sidebar."
-msgstr ""
-
-#: admin/page-setup.php
-msgid "Good to know: maps need no API key, but visitors load map tiles from OpenStreetMap. If you use a caching or optimization plugin, clear its cache after changing settings. Your theme must call wp_footer() for scripts to load."
-msgstr ""
-
-#: admin/page-setup.php
-msgid "Lumiri Weather is installed."
-msgstr ""
-
-#: admin/page-setup.php
-msgid "Open the settings to check the requirements, pick your place and providers, and see how to add the weather to your site."
-msgstr ""
-
-#: admin/page-setup.php
-msgid "Get started"
-msgstr ""
-
-#: includes/map-diagnostics.php includes/class-renderer.php admin/page-performance.php
-msgid "Interactive map is unavailable or has not started. Use the location below."
-msgstr ""
-
-#: includes/map-diagnostics.php includes/class-renderer.php admin/page-performance.php
-msgid "Interactive map started."
-msgstr ""
-
-#: includes/map-diagnostics.php includes/class-renderer.php admin/page-performance.php
-msgid "The visible map has not reported startup. Scripts may be delayed, unavailable or blocked."
-msgstr ""
-
-#: includes/map-diagnostics.php includes/class-renderer.php admin/page-performance.php
-msgid "Last browser-reported engine"
-msgstr ""
-
-#: includes/map-diagnostics.php includes/class-renderer.php admin/page-performance.php
-msgid "Not reported"
-msgstr ""
-
-#: includes/map-diagnostics.php includes/class-renderer.php admin/page-performance.php
-msgid "Latest reported map error"
-msgstr ""
-
-#: includes/map-diagnostics.php includes/class-renderer.php admin/page-performance.php
-msgid "Latest browser report"
-msgstr ""
-
-#: includes/map-diagnostics.php includes/class-renderer.php admin/page-performance.php
-msgid "Reports come from administrator visits to the frontend, expire after seven days and may describe an instance-specific engine override. No report does not prove that maps work or fail. Cache or optimization rules may delay scripts; the exact blocking theme or plugin cannot be identified here."
-msgstr ""
-
-#: includes/class-panels.php:10
-msgid "Unavailable"
-msgstr ""
-
-#: includes/class-panels.php:16 includes/class-block.php:146 includes/Widget/class-widget.php:280 admin/page-shortcodes.php:55 blocks/spelhubben-weather/index.js:111
-msgid "Sun and moon"
-msgstr ""
-
-#: includes/class-panels.php:19
-msgid "Midnight sun: the sun does not set on this date."
-msgstr ""
-
-#: includes/class-panels.php:19
-msgid "Polar night: the sun does not rise on this date."
-msgstr ""
-
-#: includes/class-panels.php:21
-msgid "Sun data is unavailable for this location."
-msgstr ""
-
-#: includes/class-panels.php:24
-msgid "Sunrise"
-msgstr ""
-
-#: includes/class-panels.php:25
-msgid "Sunset"
-msgstr ""
-
-#: includes/class-panels.php:26
-msgid "Day length"
-msgstr ""
-
-#: includes/class-panels.php:28
-msgid "%1$d h %2$d min"
-msgstr ""
-
-#: includes/class-panels.php:30
-msgid "Moon phase"
-msgstr ""
-
-#: includes/class-panels.php:31
-msgid "Next major moon phase (approx.)"
-msgstr ""
-
-#: includes/class-panels.php:35
-msgid "Times use the site timezone: %s. Moon phase dates are estimates."
-msgstr ""
-
-#: includes/class-panels.php:47 includes/Widget/class-widget.php:280 admin/page-shortcodes.php:56 blocks/spelhubben-weather/index.js:116
-msgid "Forecast insights"
-msgstr ""
-
-#: includes/class-panels.php:50
-msgid "Not enough reliable hourly data to calculate an insight."
-msgstr ""
-
-#: includes/class-panels.php:54
-msgid "Longest mostly dry period in the forecast: %1$s–%2$s."
-msgstr ""
-
-#: includes/class-panels.php:57
-msgid "Strongest wind in the forecast: %1$s, about %2$s."
-msgstr ""
-
-#: includes/class-panels.php:60
-msgid "Rain is forecast later, from %s."
-msgstr ""
-
-#: includes/class-panels.php:63
-msgid "Based on the next available forecast hours, not a guarantee. Mostly dry means less than 0.1 mm per hour."
-msgstr ""
-
-#: includes/presets.php:14 includes/Widget/class-widget.php:267
-msgid "Default"
-msgstr ""
-
-#: includes/presets.php:15 blocks/spelhubben-weather/index.js:48
-msgid "Light"
-msgstr ""
-
-#: includes/presets.php:16 blocks/spelhubben-weather/index.js:49
-msgid "Dark"
-msgstr ""
-
-#: includes/presets.php:17 blocks/spelhubben-weather/index.js:50
-msgid "Neutral"
-msgstr ""
-
-#: includes/class-block.php:136
-msgid "Weather card"
-msgstr ""
-
-#: includes/class-block.php:141
-msgid "Forecast row"
-msgstr ""
-
-#: includes/class-renderer.php:414
-msgid "Hourly forecast, scroll for more hours"
-msgstr ""
-
-#: includes/Widget/class-widget.php:273 admin/page-shortcodes.php:236 blocks/spelhubben-weather/index.js:105
-msgid "Style preset"
-msgstr ""
-
-#: admin/page-shortcodes.php:343
-msgid "Comma-separated extra features. Supported: moon, moon_daily, tides, astro, insights"
-msgstr ""
-
-#: includes/reviews.php admin/page-settings.php
-msgid "Share your experience"
-msgstr ""
-
-#: includes/reviews.php admin/page-settings.php
-msgid "Have you tried Lumiri Weather? We would appreciate an honest rating or review on WordPress.org. Your feedback helps us improve the plugin."
-msgstr ""
-
-#: includes/reviews.php admin/page-settings.php
-msgid "Leave a review"
-msgstr ""
-
-#: includes/reviews.php admin/page-settings.php
-msgid "No thanks — do not show again"
-msgstr ""
-
-#: includes/reviews.php admin/page-settings.php
-msgid "You do not have permission to dismiss this notice."
-msgstr ""
-
-
+#: blocks/spelhubben-weather/block.json
 msgctxt "block keyword"
 msgid "lumiri"
 msgstr ""
 
+#: blocks/spelhubben-weather/block.json
 msgctxt "block keyword"
 msgid "spelhubben"
-msgstr ""
-
-#. translators: %s: former plugin name, "Spelhubben Weather".
-#, php-format
-msgid "Formerly %s"
-msgstr ""
-
-#: admin/admin.php
-msgid "The file is not a settings export."
-msgstr ""
-
-#: admin/page-settings.php
-msgid "Include API keys, tokens and contact details"
-msgstr ""
-
-#: admin/page-settings.php
-msgid "Only for moving settings to a site you control. Anyone who gets the file can use your API keys. Importing keeps the API keys already saved on a site when the file does not contain them."
-msgstr ""
-
-#: includes/class-renderer.php:222
-msgid "Lumiri Weather threshold alert"
-msgstr ""
-
-#: includes/class-renderer.php
-msgid "Swipe or scroll for more hours"
 msgstr ""
