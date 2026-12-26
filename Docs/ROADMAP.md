@@ -37,16 +37,13 @@ change.
 All of the above were checked against the code on 2.2.5: each feature is present and covered
 by `tests/` (regression, astro, insights, presets, map diagnostics, map runtime, maintenance).
 
-### 2.3.0 – Lumiri Weather (release candidate)
+### 2.3.0 – Lumiri Weather (released)
 
-- [x] New identity, [WordPress.org documentation](../readme.txt) and [brand assets](BRAND.md).
-- [x] Existing installations retain the WordPress.org slug, settings, blocks, widgets and previous shortcode. New examples use `[lumiri_weather]`.
-- [x] 13 approved screenshots, including the dark Lumiri preset, and a reproducible capture workflow. [Screenshot gallery](SCREENSHOTS.md)
-- [x] Compatibility, package and regression checks completed. The release workflow and environment approval were verified with a run that did not publish.
-- [ ] Publish the approved candidate through the [release runbook](RELEASING.md) and verify that WordPress.org offers the update.
-- [ ] Confirm the published assets, publish the GitHub release notes and close issue #42 and its milestone.
+Published on WordPress.org with the new identity, [13 screenshots](SCREENSHOTS.md), compatible settings, blocks, widgets and shortcodes, and safer settings exports.
 
-The 2.3.0 feature freeze remains in effect. New functionality belongs to 2.4.0 or later.
+### 2.3.1 – Year-end maintenance (in review)
+
+Alert units, station selection, local tide times, short failure caches, map reliability, accessible labels, reset and uninstall fixes, and a seasonal thank-you. See [release history](CHANGELOG.md). Configuration and fallback data remain scheduled for 2.4.0.
 
 ### Later: admin interface modernization (separate, future version)
 
@@ -100,7 +97,6 @@ approval first.
 
 | Area | Finding (with location) | Issue | Priority |
 |---|---|---|---|
-| Security | Settings export/import handling of secrets; investigated 2026-12-06, backward-compatible proposal prepared, scheduling (2.3.1 or 2.4.0) pending owner decision | New, not yet filed | High |
 | Security | Admin AJAX actions check capability and nonce (`admin/admin.php`, `includes/map-diagnostics.php`); custom tide endpoint uses `wp_safe_remote_get`. No action needed | – | – |
 | Performance | Weather icons use `loading="eager" fetchpriority="high"` for every instance (`includes/class-renderer.php`), also below the fold and in hourly rows. Use it for the first instance only | New | Low |
 | Performance | Hidden maps retry every 300 ms (`assets/map.js`) | #41 | High |

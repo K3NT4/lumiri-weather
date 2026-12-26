@@ -4,6 +4,16 @@ This archive preserves the GitHub changelog and the fuller WordPress.org entries
 
 ## GitHub changelog
 
+### 2.3.1 (Unreleased)
+- **Added** A dismissible thank-you on plugin administration screens through January 31, 2027. The review reminder waits until the message is dismissed or expires.
+- **Fixed** Alert fields and explanations use the selected units. Saved thresholds remain metric and unchanged fields retain their precision. Check existing limits after upgrading. The Alerts page now includes a visibility checkbox.
+- **Fixed** NOAA uses a weekly station index and skips locations more than 50 km from a prediction station. Tide panels show up to five upcoming events in the site timezone.
+- **Fixed** Failed tide requests, empty forecasts and provider comparisons with request failures retry after two minutes. Tide caches distinguish providers and custom endpoints.
+- **Fixed** FMI readings come from the closest station. Missing readings and observations older than two hours are ignored.
+- **Fixed** Yr symbols and precipitation or cloud cover supply missing icons. Even samples use the midpoint and wind direction uses a circular mean. OpenWeatherMap precipitation includes snow. Inches display two decimals.
+- **Improved** Maps survive DOM moves and reinitialize after removal. OpenLayers is minified and leaves wheel scrolling to the page. Maps and standalone weather icons have accessible names.
+- **Fixed** Reset confirms API key removal, rotates the cache salt and shows a success notice. Uninstall clears each site on multisite. The block asset version follows the plugin version.
+
 ### 2.3.0 (Released)
 - **Changed:** Spelhubben Weather is now **Lumiri Weather** (*Multiple sources. One weather experience.*). Admin menu, page titles, block, widget, pattern category and WPBakery element use the new name. New icons and banners; branded admin header with a "Formerly Spelhubben Weather" note during the transition (filter `sv_vader_show_former_name` to hide it).
 - **Kept:** WordPress.org slug `spelhubben-weather`, plugin folder and main file, text domain, `sv_vader_options` and all other options, `[spelhubben_weather]`, block `spelhubben-weather/spelhubben-weather`, block patterns, widget, the `spelhubben` style preset key and CSS class, hooks, AJAX actions, admin page slugs and transient keys. No migration runs.

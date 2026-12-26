@@ -116,6 +116,21 @@ See the [user FAQ](https://github.com/K3NT4/lumiri-weather/blob/main/Docs/FAQ.md
 
 == Changelog ==
 
+= 2.3.1 =
+
+- Thank you to everyone who used, tested, translated and gave feedback on Lumiri Weather this year. Happy new year!
+- Fixes alert thresholds on sites that use °F, km/h, mph, knots or inches. Please check your saved limits.
+- Tides (experimental) use a nearby NOAA station or none at all, show the site's local time and skip past events.
+- FMI uses the nearest weather station and the latest valid readings.
+- Short outages no longer hide forecasts for the full cache time or slow down pages with tides.
+- Maps keep working when a slider or page builder moves the weather card.
+- Settings ask for confirmation before a reset.
+- Improves weather icons, wind direction and median readings across providers.
+- Shows hundredths of an inch and includes OpenWeatherMap snow in precipitation.
+- Reduces map download size and lets the page scroll over maps.
+- Adds an alert visibility setting and accessible labels for maps and icons.
+- Clears saved settings across multisite on uninstall.
+
 = 2.3.0 =
 
 - Spelhubben Weather becomes Lumiri Weather. Includes the new visual identity, Lumiri card style and primary `[lumiri_weather]` shortcode.
@@ -125,6 +140,9 @@ See the [user FAQ](https://github.com/K3NT4/lumiri-weather/blob/main/Docs/FAQ.md
 - For earlier releases, see the [release history](https://github.com/K3NT4/lumiri-weather/blob/main/Docs/CHANGELOG.md).
 
 == Upgrade Notice ==
+
+= 2.3.1 =
+Fixes alert limits for °F, km/h, mph, knots and inches. Check your limits under Lumiri Weather → Alerts after updating. Also improves tides, FMI data and maps. Thank you for using Lumiri Weather this year!
 
 = 2.3.0 =
 Spelhubben Weather is now Lumiri Weather. Existing settings, blocks, widgets and shortcodes still work. Settings exports omit sensitive values by default.
