@@ -839,36 +839,42 @@ if (!function_exists('sv_vader_provider_status_label')) {
         }
     }
 
+    function sv_vader_distance_km($lat, $lon, $other_lat, $other_lon) {
+        $a = sin(deg2rad($other_lat - $lat) / 2) ** 2
+            + cos(deg2rad($lat)) * cos(deg2rad($other_lat)) * sin(deg2rad($other_lon - $lon) / 2) ** 2;
+        return 12742 * asin(sqrt(min(1, $a)));
+    }
+
     if (!function_exists('sv_vader_tide_noaa')) {
         function sv_vader_tide_noaa($lat, $lon) {
             $lat = floatval($lat); $lon = floatval($lon);
             if (!$lat && !$lon) return null;
 
-            // Try to find nearby NOAA stations using MDAPI (bounding box).
-            $d = 0.5; // ~50 km box
-            $minlon = $lon - $d; $minlat = $lat - $d; $maxlon = $lon + $d; $maxlat = $lat + $d;
-            $mdapi = add_query_arg([
-                'bbox' => sprintf('%s,%s,%s,%s', $minlon, $minlat, $maxlon, $maxlat),
-            ], 'https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations.json');
-
-            $res = sv_vader_http_get($mdapi, []);
-            if (is_wp_error($res) || wp_remote_retrieve_response_code($res) !== 200) return null;
-            $j = json_decode(wp_remote_retrieve_body($res), true);
-            if (empty($j['stations']) || !is_array($j['stations'])) return null;
-
-            // Find nearest station that supports tides (type contains 'TIDE' or has id)
-            $best = null; $bestd = PHP_INT_MAX;
-            foreach ($j['stations'] as $s) {
-                if (empty($s['id']) || empty($s['lat']) || empty($s['lng'])) continue;
-                // prefer tidal stations
-                $stype = strtoupper($s['type'] ?? '');
-                $slat = floatval($s['lat']); $slon = floatval($s['lng']);
-                $dist = pow($slat - $lat, 2) + pow($slon - $lon, 2);
-                if ($dist < $bestd) { $bestd = $dist; $best = $s; }
+            $key = 'sv_vader_noaa_prediction_stations';
+            $stations = get_transient($key);
+            if ($stations === false) {
+                $res = sv_vader_http_get('https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations.json?type=tidepredictions', []);
+                if (is_wp_error($res) || wp_remote_retrieve_response_code($res) !== 200) return null;
+                $data = json_decode(wp_remote_retrieve_body($res), true);
+                $stations = [];
+                foreach ($data['stations'] ?? [] as $s) {
+                    if (empty($s['id']) || !is_numeric($s['lat'] ?? null) || !is_numeric($s['lng'] ?? null)) continue;
+                    $stations[] = [(string)$s['id'], (float)$s['lat'], (float)$s['lng']];
+                }
+                if (!$stations) return null;
+                set_transient($key, $stations, 7 * DAY_IN_SECONDS);
             }
-            if (!$best || empty($best['id'])) return null;
 
-            $station = $best['id'];
+            $station = null;
+            $nearest = 50;
+            foreach ($stations as [$id, $slat, $slon]) {
+                $distance = sv_vader_distance_km($lat, $lon, $slat, $slon);
+                if ($distance <= $nearest) {
+                    $nearest = $distance;
+                    $station = $id;
+                }
+            }
+            if ($station === null) return null;
             // Request high/low predictions for today..+2 days
             $start = gmdate('Ymd', time());
             $end = gmdate('Ymd', time() + 2 * DAY_IN_SECONDS);
