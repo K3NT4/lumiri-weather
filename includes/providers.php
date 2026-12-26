@@ -411,33 +411,44 @@ if (!function_exists('sv_vader_fmi_current')) {
         $xml = wp_remote_retrieve_body($res);
         if (!is_string($xml) || $xml==='') return ['_status' => 'no_data'];
 
-        // Safely load XML with LIBXML_NOCDATA to avoid entity expansion attacks
+        // Merge CDATA into text nodes for SimpleXML.
         $old_errors = libxml_use_internal_errors(true);
-        $sx = simplexml_load_string($xml, null, LIBXML_NOCDATA);
+        $sx = simplexml_load_string($xml, 'SimpleXMLElement', LIBXML_NOCDATA | LIBXML_NONET);
         libxml_use_internal_errors($old_errors);
         
-        if (!$sx) return ['_status' => 'no_data'];
+        if ($sx === false) return ['_status' => 'no_data'];
         $sx->registerXPathNamespace('wml2','http://www.opengis.net/waterml/2.0');
         $sx->registerXPathNamespace('gml', 'http://www.opengis.net/gml/3.2');
 
         $out = ['temp'=>null,'wind'=>null,'wind_dir'=>null,'precip'=>null,'cloud'=>null,'code'=>null,'desc'=>null];
-        $series = $sx->xpath('//wml2:MeasurementTimeseries');
-        if (is_array($series)) {
-            foreach ($series as $ts) {
-                $attrs = $ts->attributes('gml', true);
-                $gid   = isset($attrs['id']) ? strtolower((string)$attrs['id']) : '';
-                $vals  = $ts->xpath('.//wml2:point/wml2:MeasurementTVP/wml2:value');
-                if (!$vals || !count($vals)) continue;
-                $val = (string)$vals[count($vals)-1];
-
-                if (strpos($gid,'t2m')!==false)          $out['temp']     = is_numeric($val)?(float)$val:null;
-                elseif (strpos($gid,'ws_10min')!==false) $out['wind']     = is_numeric($val)?(float)$val:null;
-                elseif (strpos($gid,'wd_10min')!==false) $out['wind_dir'] = is_numeric($val)?(float)$val:null;
-                elseif (strpos($gid,'r_1h')!==false)     $out['precip']   = is_numeric($val)?(float)$val:null;
-                elseif (strpos($gid,'n_man')!==false) {
-                    $oktas = is_numeric($val)?(float)$val:null;
-                    $out['cloud'] = ($oktas!==null) ? (int)round(($oktas/8)*100) : null;
-                }
+        $stations = [];
+        foreach ($sx->xpath('//wml2:MeasurementTimeseries') as $ts) {
+            $feature = $ts->xpath('../../om:featureOfInterest')[0] ?? null;
+            if ($feature === null) continue;
+            $id = (string)($feature->xpath('.//gml:identifier')[0] ?? '');
+            $position = trim((string)($feature->xpath('.//gml:pos')[0] ?? ''));
+            $coords = preg_split('/\s+/', $position);
+            if ($id === '' || !is_numeric($coords[0]) || !is_numeric($coords[1] ?? null)) continue;
+            $stations[$id]['distance'] = sv_vader_distance_km($lat, $lon, $coords[0], $coords[1]);
+            $stations[$id]['series'][] = $ts;
+        }
+        if (!$stations) return ['_status' => 'no_data'];
+        $distances = array_column($stations, 'distance');
+        $nearest = array_values($stations)[array_search(min($distances), $distances, true)];
+        $fields = ['t2m'=>'temp','ws_10min'=>'wind','wd_10min'=>'wind_dir','r_1h'=>'precip','n_man'=>'cloud'];
+        $latest = [];
+        $now = time();
+        foreach ($nearest['series'] as $ts) {
+            $gid = (string)$ts->attributes('gml', true)['id'];
+            $field = $fields[substr(strrchr($gid, '-'), 1)] ?? null;
+            if (!$field) continue;
+            foreach ($ts->xpath('.//wml2:MeasurementTVP') as $point) {
+                $reading = $point->children('wml2', true);
+                $value = trim((string)$reading->value);
+                $time = strtotime((string)$reading->time);
+                if (!is_numeric($value) || !$time || $time > $now || $time < $now - 7200 || $time <= ($latest[$field] ?? 0)) continue;
+                $latest[$field] = $time;
+                $out[$field] = $field === 'cloud' ? (int)round((float)$value * 12.5) : (float)$value;
             }
         }
         return ($out['temp']===null && $out['wind']===null && $out['wind_dir']===null && $out['precip']===null && $out['cloud']===null) ? ['_status' => 'no_data'] : $out;

@@ -57,3 +57,28 @@ $api->get_tides('',1,2);
 $options['tide_custom_endpoint'] = 'https://example.test/secret';
 $api->get_tides('',1,2);
 check($calls === 10 && strpos(implode(array_keys($cache)), 'secret') === false, 'Hashed tide settings');
+
+function add_query_arg($args, $url) { return $url; }
+function sv_vader_http_get($url) { return $GLOBALS['xml']; }
+function is_wp_error($r) { return false; }
+function wp_remote_retrieve_response_code($r) { return 200; }
+function wp_remote_retrieve_body($r) { return $r; }
+// Reduced FMI timevaluepair observations with relative timestamps.
+function observation($id, $pos, $param, $values) {
+    $points = '';
+    foreach ($values as $age => $value) {
+        $date = gmdate('c', time() - $age);
+        $points .= "<wml2:point><wml2:MeasurementTVP><wml2:time>$date</wml2:time><wml2:value>$value</wml2:value></wml2:MeasurementTVP></wml2:point>";
+    }
+    return "<obs><om:featureOfInterest><gml:identifier>$id</gml:identifier><gml:pos>$pos</gml:pos></om:featureOfInterest><om:result><wml2:MeasurementTimeseries gml:id='obs-1-$param'>$points</wml2:MeasurementTimeseries></om:result></obs>";
+}
+$near = observation('Kaisaniemi','60.17523 24.94459','t2m',[600=>5.3,1200=>4])
+      . observation('Kaisaniemi','60.17523 24.94459','r_1h',[3600=>1,60=>'NaN'])
+      . observation('Kaisaniemi','60.17523 24.94459','ws_10min',[7300=>5]);
+$far = observation('Kumpula','60.20307 24.96131','t2m',[60=>8])
+     . observation('Kumpula','60.20307 24.96131','ws_10min',[60=>7]);
+foreach ([$near.$far,$far.$near] as $body) {
+    $xml = '<root xmlns:om="http://www.opengis.net/om/2.0" xmlns:gml="http://www.opengis.net/gml/3.2" xmlns:wml2="http://www.opengis.net/waterml/2.0">'.$body.'</root>';
+    $fmi = sv_vader_fmi_current(60.175,24.944);
+    check($fmi['temp'] === 5.3 && $fmi['precip'] === 1.0 && $fmi['wind'] === null, 'Nearest station and latest fresh numeric values only');
+}
