@@ -731,7 +731,7 @@ if (!function_exists('sv_vader_provider_status_label')) {
             if (empty($opts['tides_enabled'])) return null;
 
             $prov = $opts['tide_provider'] ?? 'custom';
-            $cache_key = 'sv_vader_tides_' . md5($lat . '|' . $lon . '|' . $prov . '|' . sv_vader_cache_salt());
+            $cache_key = 'sv_vader_tides_' . md5($lat . '|' . $lon . '|' . $prov . '|' . ($opts['tide_custom_endpoint'] ?? '') . '|' . sv_vader_cache_salt());
             $cached = sv_vader_cache_get($cache_key);
             if ($cached !== false) return $cached;
 
