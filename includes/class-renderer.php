@@ -314,7 +314,7 @@ class SV_Vader_Renderer {
 								<?php if ($p_val !== null): ?>
 									<?php
 									/* translators: 1: precipitation value, 2: precipitation unit (e.g. 1.2, mm) */
-									$precip_str = sprintf( __( 'Precipitation: %1$s %2$s', 'spelhubben-weather' ), sv_vader_num($p_val, 1), $p_u );
+									$precip_str = sprintf( __( 'Precipitation: %1$s %2$s', 'spelhubben-weather' ), sv_vader_num($p_val, $p_u === 'in' ? 2 : 1), $p_u );
 									?>
 									<span class="svv-precip"><?php echo esc_html( $precip_str ); ?></span>
 								<?php endif; ?>
@@ -441,7 +441,7 @@ class SV_Vader_Renderer {
 								<?php if ($icon): ?><img class="svv-hour-icon" src="<?php echo esc_url($icon); ?>" alt="" width="28" height="28"><?php endif; ?>
 								<?php if ($h_temp !== null): ?><div class="svv-hour-temp"><?php echo esc_html(sv_vader_num($h_temp)); ?><?php echo esc_html($h_temp_sym); ?></div><?php endif; ?>
 								<div class="svv-hour-meta">
-									<?php if ($h_precip !== null): ?><span><?php echo esc_html(__('Precipitation', 'spelhubben-weather') . ': ' . sv_vader_num($h_precip, 1) . ' ' . $h_precip_unit); ?></span><?php endif; ?>
+									<?php if ($h_precip !== null): ?><span><?php echo esc_html(__('Precipitation', 'spelhubben-weather') . ': ' . sv_vader_num($h_precip, $h_precip_unit === 'in' ? 2 : 1) . ' ' . $h_precip_unit); ?></span><?php endif; ?>
 									<?php if ($h_wind !== null): ?><span><?php echo esc_html(__('Wind', 'spelhubben-weather') . ': ' . sv_vader_num($h_wind) . ' ' . $h_wind_unit); ?></span><?php endif; ?>
 								</div>
 							</div>
@@ -552,7 +552,7 @@ class SV_Vader_Renderer {
 								</div>
 							<?php endif; ?>
 							<?php if ($p_val !== null): ?>
-								<div><?php esc_html_e('Precip:', 'spelhubben-weather'); ?> <?php echo esc_html(sv_vader_num($p_val, 1)); ?> <?php echo esc_html($p_u); ?></div>
+								<div><?php esc_html_e('Precip:', 'spelhubben-weather'); ?> <?php echo esc_html(sv_vader_num($p_val, $p_u === 'in' ? 2 : 1)); ?> <?php echo esc_html($p_u); ?></div>
 								<?php endif; ?>
 								<?php if ($cloud !== null): ?>
 									<div><?php esc_html_e('Cloud:', 'spelhubben-weather'); ?> <?php echo esc_html($cloud); ?>%</div>

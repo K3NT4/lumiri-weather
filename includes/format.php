@@ -101,7 +101,7 @@ if (!function_exists('sv_vader_precip')) {
 		if ($mm === null) return [null, $unit];
 		if ($unit === 'in') {
 			$val = $mm / 25.4;
-			return [ (float) round($val, $dec), 'in' ];
+			return [ (float) round($val, max(2, $dec)), 'in' ];
 		}
 		return [ (float) round($mm, $dec), 'mm' ];
 	}
